@@ -136,6 +136,10 @@ VertexDataBufferDimensions TrailVertexGenerator::buildGeometry(
 void TrailVertexGenerator::generateVertexData(const VertexDataBufferCollection& dataBuffers,
 	ParticleCollection::ReadPtr particles, std::uint32_t particleCount,
 	const EffectRuntimeContext& runtimeContext, const SceneContext& sceneContext) const {
+	if(generatorTotalSegmentVertexCount == 0) {
+		return;
+	}
+
 	for(const VertexAttribute& attribute : generatorVertexFormat.attributes()) {
 		if(attribute.bufferIndex >= dataBuffers.size()) {
 			continue;
