@@ -71,7 +71,7 @@ VertexDataBufferDimensions TrailVertexGenerator::buildGeometry(
 
 	generatorTangents[generatorTotalSegmentVertexCount - 1] = generatorTangents[generatorTotalSegmentVertexCount - 2];
 
-	if(generatorEffect.is3d() && particleType.alignmentMode() == AlignmentMode::camera) {
+	if(generatorEffect.is3d() && particleType.alignmentMode() == AlignmentMode::view_position) {
 		math::vector3<float> cameraPosition(sceneContext.cameraPosition);
 
 		for(std::uint32_t s = 0; s < generatorTotalSegmentVertexCount; s++) {

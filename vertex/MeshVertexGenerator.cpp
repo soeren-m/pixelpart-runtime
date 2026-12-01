@@ -393,17 +393,23 @@ matrix4_t MeshVertexGenerator::particleTransformationMatrix(AlignmentMode alignm
 	ParticleCollection::ReadPtr particles, std::uint32_t particleIndex) {
 	matrix4_t alignmentMatrix(1.0);
 	switch(alignmentMode) {
-		case AlignmentMode::camera:
-			alignmentMatrix = matrix4_t(cameraAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
+		case AlignmentMode::view_direction:
+			alignmentMatrix = matrix4_t(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
+			break;
+		case AlignmentMode::view_position:
+			alignmentMatrix = matrix4_t(viewPositionAlignmentMatrix(particles.globalPosition[particleIndex], sceneContext.cameraPosition));
 			break;
 		case AlignmentMode::motion:
-			alignmentMatrix = matrix4_t(motionAlignmentMatrix(simulationSpaceToGlobalMatrix * particles.velocity[particleIndex]));
+			alignmentMatrix = matrix4_t(motionAlignmentMatrix(particles.globalPosition[particleIndex], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[particleIndex]));
 			break;
-		case AlignmentMode::emission:
-			alignmentMatrix = matrix4_t(emissionAlignmentMatrix(particles.globalPosition[particleIndex], emitterTransformMatrix));
+		case AlignmentMode::emission_direction:
+			alignmentMatrix = matrix4_t(emissionDirectionAlignmentMatrix(particles.globalPosition[particleIndex], sceneContext.cameraPosition, emitterTransformMatrix));
 			break;
-		case AlignmentMode::emitter:
-			alignmentMatrix = matrix4_t(emitterAlignmentMatrix(emitterTransformMatrix));
+		case AlignmentMode::emission_plane:
+			alignmentMatrix = matrix4_t(emissionPlaneAlignmentMatrix(particles.globalPosition[particleIndex], emitterTransformMatrix));
+			break;
+		case AlignmentMode::emitter_orientation:
+			alignmentMatrix = matrix4_t(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 			break;
 		default:
 			break;

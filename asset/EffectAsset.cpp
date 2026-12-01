@@ -1015,7 +1015,39 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 
 	// Migration 1.10.x -> 1.11.x
 	if(version == 11) {
+		const auto jsonApplyTransformationToRotation = [](nlohmann::ordered_json& jRotationProperty, const Transform& transform) {
+			for(auto& keyframe : jRotationProperty["curve"]["points"]) {
+				Transform keyframeTransform(float3_t(0.0), keyframe[1].get<float3_t>(), float3_t(1.0));
+
+				float3_t newValue = (keyframeTransform * transform).rotation();
+				keyframe[1]["x"] = newValue.x;
+				keyframe[1]["y"] = newValue.y;
+				keyframe[1]["z"] = newValue.z;
+			}
+		};
+
+		bool effect3d = jsonData["effect"]["3d"];
+
 		for(nlohmann::ordered_json& jParticleType : jsonData["effect"]["particles"]) {
+			std::string alignmentMode = jParticleType["alignment_mode"];
+			if(alignmentMode == "camera") {
+				jParticleType["alignment_mode"] = "view_position";
+			}
+			else if(alignmentMode == "emission") {
+				jParticleType["alignment_mode"] = "emission_plane";
+			}
+			else if(alignmentMode == "emitter") {
+				jParticleType["alignment_mode"] = "emitter_orientation";
+			}
+			else if(alignmentMode == "motion" && effect3d) {
+				const Transform rotationCorrectionTransform(
+					float3_t(0.0),
+					float3_t(0.0, 0.0, 90.0),
+					float3_t(1.0));
+
+				jsonApplyTransformationToRotation(jParticleType["initial_rotation"], rotationCorrectionTransform);
+			}
+
 			jParticleType["linear_acceleration"] = jParticleType["acceleration"];
 			jParticleType.erase("acceleration");
 

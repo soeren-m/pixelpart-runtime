@@ -440,7 +440,7 @@ void from_json(const nlohmann::ordered_json& j, ParticleType& particleType) {
 	particleType.simulationSpace(j.value("simulation_space", ParticleSimulationSpace::global));
 	particleType.lodStrategy() = j.value("lod_strategy", std::vector<ParticleLodStrategy>());
 	particleType.rotationMode(j.value("rotation_mode", RotationMode::angle));
-	particleType.alignmentMode(j.value("alignment_mode", AlignmentMode::camera));
+	particleType.alignmentMode(j.value("alignment_mode", AlignmentMode::view_position));
 
 	particleType.pivot() = j.value("pivot", StaticProperty<float3_t>(float3_t(0.0)));
 	particleType.motionPathForce() = j.value("motion_path_force", StaticProperty<float_t>(0.0));

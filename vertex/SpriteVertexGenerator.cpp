@@ -256,11 +256,12 @@ void SpriteVertexGenerator::generatePosition2d(unsigned char* buffer, const Vert
 			case AlignmentMode::motion:
 				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix2d(simulationSpaceToGlobalMatrix * particles.velocity[p]));
 				break;
-			case AlignmentMode::emission:
-				particleAlignmentMatrix = math::matrix3x3<float>(emissionAlignmentMatrix2d(particles.globalPosition[p], emitterTransformMatrix));
+			case AlignmentMode::emission_direction:
+			case AlignmentMode::emission_plane:
+				particleAlignmentMatrix = math::matrix3x3<float>(emissionDirectionAlignmentMatrix2d(particles.globalPosition[p], emitterTransformMatrix));
 				break;
-			case AlignmentMode::emitter:
-				particleAlignmentMatrix = math::matrix3x3<float>(emitterAlignmentMatrix(emitterTransformMatrix));
+			case AlignmentMode::emitter_orientation:
+				particleAlignmentMatrix = math::matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 				break;
 			default:
 				break;
@@ -320,7 +321,6 @@ void SpriteVertexGenerator::generatePosition3d(unsigned char* buffer, const Vert
 	matrix3_t simulationSpaceToGlobalMatrix = particleType.simulationSpace() == ParticleSimulationSpace::local
 		? matrix3_t(emitterTransformMatrix)
 		: matrix3_t(1.0);
-	matrix3_t billboardMatrix = cameraAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp);
 
 	AlignmentMode alignmentMode = particleType.alignmentMode();
 	math::vector3<float> pivot(particleType.pivot().value());
@@ -339,17 +339,23 @@ void SpriteVertexGenerator::generatePosition3d(unsigned char* buffer, const Vert
 
 		math::matrix3x3<float> particleAlignmentMatrix(1.0f);
 		switch(alignmentMode) {
-			case AlignmentMode::camera:
-				particleAlignmentMatrix = math::matrix3x3<float>(billboardMatrix);
+			case AlignmentMode::view_direction:
+				particleAlignmentMatrix = math::matrix3x3<float>(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
+				break;
+			case AlignmentMode::view_position:
+				particleAlignmentMatrix = math::matrix3x3<float>(viewPositionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition));
 				break;
 			case AlignmentMode::motion:
-				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix(simulationSpaceToGlobalMatrix * particles.velocity[p]));
+				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[p]));
 				break;
-			case AlignmentMode::emission:
-				particleAlignmentMatrix = math::matrix3x3<float>(emissionAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
+			case AlignmentMode::emission_direction:
+				particleAlignmentMatrix = math::matrix3x3<float>(emissionDirectionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, emitterTransformMatrix));
 				break;
-			case AlignmentMode::emitter:
-				particleAlignmentMatrix = math::matrix3x3<float>(emitterAlignmentMatrix(emitterTransformMatrix));
+			case AlignmentMode::emission_plane:
+				particleAlignmentMatrix = math::matrix3x3<float>(emissionPlaneAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
+				break;
+			case AlignmentMode::emitter_orientation:
+				particleAlignmentMatrix = math::matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 				break;
 			default:
 				break;
@@ -409,7 +415,6 @@ void SpriteVertexGenerator::generateNormal(unsigned char* buffer, const VertexAt
 	matrix3_t simulationSpaceToGlobalMatrix = particleType.simulationSpace() == ParticleSimulationSpace::local
 		? matrix3_t(emitterTransformMatrix)
 		: matrix3_t(1.0);
-	matrix3_t billboardMatrix = cameraAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp);
 
 	AlignmentMode alignmentMode = particleType.alignmentMode();
 
@@ -420,17 +425,23 @@ void SpriteVertexGenerator::generateNormal(unsigned char* buffer, const VertexAt
 		math::matrix3x3<float> particleRotationMatrix(rotationMatrix3d(particles.rotation[p]));
 		math::matrix3x3<float> particleAlignmentMatrix(1.0f);
 		switch(alignmentMode) {
-			case AlignmentMode::camera:
-				particleAlignmentMatrix = math::matrix3x3<float>(billboardMatrix);
+			case AlignmentMode::view_direction:
+				particleAlignmentMatrix = math::matrix3x3<float>(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
+				break;
+			case AlignmentMode::view_position:
+				particleAlignmentMatrix = math::matrix3x3<float>(viewPositionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition));
 				break;
 			case AlignmentMode::motion:
-				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix(simulationSpaceToGlobalMatrix * particles.velocity[p]));
+				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[p]));
 				break;
-			case AlignmentMode::emission:
-				particleAlignmentMatrix = math::matrix3x3<float>(emissionAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
+			case AlignmentMode::emission_direction:
+				particleAlignmentMatrix = math::matrix3x3<float>(emissionDirectionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, emitterTransformMatrix));
 				break;
-			case AlignmentMode::emitter:
-				particleAlignmentMatrix = math::matrix3x3<float>(emitterAlignmentMatrix(emitterTransformMatrix));
+			case AlignmentMode::emission_plane:
+				particleAlignmentMatrix = math::matrix3x3<float>(emissionPlaneAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
+				break;
+			case AlignmentMode::emitter_orientation:
+				particleAlignmentMatrix = math::matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 				break;
 			default:
 				break;
