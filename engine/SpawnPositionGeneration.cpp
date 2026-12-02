@@ -6,14 +6,14 @@
 
 namespace pixelpart {
 namespace {
-float_t randomCentered(pcg32& rng, float_t min, float_t max) {
+float_t randomCentered(Pcg32& rng, float_t min, float_t max) {
 	float_t u1 = rng.next();
 	float_t u2 = rng.next();
 	float_t u3 = rng.next();
 
 	return (u1 + u2 + u3) / 3.0 * (max - min) + min;
 }
-float_t randomInverseCentered(pcg32& rng, float_t min, float_t max) {
+float_t randomInverseCentered(Pcg32& rng, float_t min, float_t max) {
 	float_t u1 = rng.next();
 	float_t u2 = rng.next();
 	float_t u3 = rng.next();
@@ -22,7 +22,7 @@ float_t randomInverseCentered(pcg32& rng, float_t min, float_t max) {
 
 	return (0.5 + std::copysign(0.5 - std::abs(x - 0.5), x - 0.5)) * (max - min) + min;
 }
-float_t randomUniformGrid(pcg32& rng, std::uint32_t size, float_t min, float_t max) {
+float_t randomUniformGrid(Pcg32& rng, std::uint32_t size, float_t min, float_t max) {
 	std::uniform_int_distribution<std::uint32_t> distrib(0, size - 1);
 
 	return static_cast<float_t>(distrib(rng)) / static_cast<float_t>(size - 1) * (max - min) + min;
@@ -42,7 +42,7 @@ float3_t generateLineSpawnPosition(float_t length,
 	ParticleEmitter::Distribution distribution,
 	ParticleEmitter::GridOrder gridOrder,
 	std::uint32_t gridSize, std::uint32_t& gridIndex,
-	pcg32& rng) {
+	Pcg32& rng) {
 	switch(distribution) {
 		case ParticleEmitter::Distribution::uniform:
 		case ParticleEmitter::Distribution::boundary: {
@@ -72,7 +72,7 @@ float3_t generateEllipseSpawnPosition(const float2_t& size,
 	ParticleEmitter::Distribution distribution,
 	ParticleEmitter::GridOrder gridOrder,
 	std::uint32_t gridSizeX, std::uint32_t gridSizeY, std::uint32_t& gridIndex,
-	pcg32& rng) {
+	Pcg32& rng) {
 	float_t r = 0.0;
 	float_t phi = 0.0;
 	float3_t point = float3_t(0.0);
@@ -169,7 +169,7 @@ float3_t generateRectangleSpawnPosition(const float2_t& size,
 	ParticleEmitter::Distribution distribution,
 	ParticleEmitter::GridOrder gridOrder,
 	std::uint32_t gridSizeX, std::uint32_t gridSizeY, std::uint32_t& gridIndex,
-	pcg32& rng) {
+	Pcg32& rng) {
 	float3_t point = float3_t(0.0);
 
 	switch(distribution) {
@@ -277,7 +277,7 @@ float3_t generatePathSpawnPosition(const float3_t& size,
 	ParticleEmitter::Distribution distribution,
 	ParticleEmitter::GridOrder gridOrder,
 	std::uint32_t gridSize, std::uint32_t& gridIndex,
-	pcg32& rng) {
+	Pcg32& rng) {
 	float_t d = 0.0;
 
 	switch(distribution) {
@@ -315,7 +315,7 @@ float3_t generateEllipsoidSpawnPosition(const float3_t& size,
 	ParticleEmitter::Distribution distribution,
 	ParticleEmitter::GridOrder gridOrder,
 	std::uint32_t gridSizeX, std::uint32_t gridSizeY, std::uint32_t gridSizeZ, std::uint32_t& gridIndex,
-	pcg32& rng) {
+	Pcg32& rng) {
 	float3_t point = float3_t(0.0);
 
 	switch(distribution) {
@@ -453,7 +453,7 @@ float3_t generateCuboidSpawnPosition(const float3_t& size,
 	ParticleEmitter::Distribution distribution,
 	ParticleEmitter::GridOrder gridOrder,
 	std::uint32_t gridSizeX, std::uint32_t gridSizeY, std::uint32_t gridSizeZ, std::uint32_t& gridIndex,
-	pcg32& rng) {
+	Pcg32& rng) {
 	float3_t point = float3_t(0.0);
 
 	switch(distribution) {
@@ -597,7 +597,7 @@ float3_t generateCylinderSpawnPosition(const float3_t& size,
 	ParticleEmitter::Distribution distribution,
 	ParticleEmitter::GridOrder gridOrder,
 	std::uint32_t gridSizeX, std::uint32_t gridSizeY, std::uint32_t gridSizeZ, std::uint32_t& gridIndex,
-	pcg32& rng) {
+	Pcg32& rng) {
 	float3_t point = float3_t(0.0);
 
 	switch(distribution) {
@@ -760,7 +760,7 @@ float3_t generateParticleSpawnPosition(
 	const std::uint32_t gridSize[],
 	const Polyline& path,
 	std::uint32_t& gridIndex,
-	pcg32& rng) {
+	Pcg32& rng) {
 	switch(shape) {
 		case ParticleEmitter::Shape::line:
 			return generateLineSpawnPosition(

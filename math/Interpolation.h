@@ -15,21 +15,21 @@ TVec stepInterpolation(const TVec& leftValue, const TVec& rightValue, T edge, T 
 	return x < edge ? leftValue : rightValue;
 }
 template <typename T>
-vector2<T> stepInterpolation(const vector2<T>& leftValue, const vector2<T>& rightValue, const vector2<T>& edge, const vector2<T>& x) {
-	return vector2<T>(
+Vector2<T> stepInterpolation(const Vector2<T>& leftValue, const Vector2<T>& rightValue, const Vector2<T>& edge, const Vector2<T>& x) {
+	return Vector2<T>(
 		stepInterpolation(leftValue.x, rightValue.x, edge.x, x.x),
 		stepInterpolation(leftValue.y, rightValue.y, edge.y, x.y));
 }
 template <typename T>
-vector3<T> stepInterpolation(const vector3<T>& leftValue, const vector3<T>& rightValue, const vector3<T>& edge, const vector3<T>& x) {
-	return vector3<T>(
+Vector3<T> stepInterpolation(const Vector3<T>& leftValue, const Vector3<T>& rightValue, const Vector3<T>& edge, const Vector3<T>& x) {
+	return Vector3<T>(
 		stepInterpolation(leftValue.x, rightValue.x, edge.x, x.x),
 		stepInterpolation(leftValue.y, rightValue.y, edge.y, x.y),
 		stepInterpolation(leftValue.z, rightValue.z, edge.z, x.z));
 }
 template <typename T>
-vector4<T> stepInterpolation(const vector4<T>& leftValue, const vector4<T>& rightValue, const vector4<T>& edge, const vector4<T>& x) {
-	return vector4<T>(
+Vector4<T> stepInterpolation(const Vector4<T>& leftValue, const Vector4<T>& rightValue, const Vector4<T>& edge, const Vector4<T>& x) {
+	return Vector4<T>(
 		stepInterpolation(leftValue.x, rightValue.x, edge.x, x.x),
 		stepInterpolation(leftValue.y, rightValue.y, edge.y, x.y),
 		stepInterpolation(leftValue.z, rightValue.z, edge.z, x.z),

@@ -237,73 +237,73 @@ void SpriteVertexGenerator::generatePosition2d(unsigned char* buffer, const Vert
 		: matrix3_t(1.0);
 
 	AlignmentMode alignmentMode = particleType.alignmentMode();
-	math::vector3<float> pivot(particleType.pivot().value());
-	math::vector2<float> scale(sceneContext.effectScale);
+	math::Vector3<float> pivot(particleType.pivot().value());
+	math::Vector2<float> scale(sceneContext.effectScale);
 
-	math::vector2<float> vertexPositions[4];
+	math::Vector2<float> vertexPositions[4];
 
 	std::size_t stride = attribute.byteStride;
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		math::matrix3x3<float> particleRotationMatrix = math::matrix3x3<float>(rotationMatrix3d(particles.rotation[p]));
-		math::vector3<float> particlePosition(particles.globalPosition[p]);
-		math::vector3<float> particleSize(particles.size[p]);
-		math::vector3<float> particlePivot = pivot * particleSize;
+		math::Matrix3x3<float> particleRotationMatrix = math::Matrix3x3<float>(rotationMatrix3d(particles.rotation[p]));
+		math::Vector3<float> particlePosition(particles.globalPosition[p]);
+		math::Vector3<float> particleSize(particles.size[p]);
+		math::Vector3<float> particlePivot = pivot * particleSize;
 
-		math::matrix3x3<float> particleAlignmentMatrix(1.0f);
+		math::Matrix3x3<float> particleAlignmentMatrix(1.0f);
 		switch(alignmentMode) {
 			case AlignmentMode::motion:
-				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix2d(simulationSpaceToGlobalMatrix * particles.velocity[p]));
+				particleAlignmentMatrix = math::Matrix3x3<float>(motionAlignmentMatrix2d(simulationSpaceToGlobalMatrix * particles.velocity[p]));
 				break;
 			case AlignmentMode::emissionDirection:
 			case AlignmentMode::emissionPlane:
-				particleAlignmentMatrix = math::matrix3x3<float>(emissionDirectionAlignmentMatrix2d(particles.globalPosition[p], emitterTransformMatrix));
+				particleAlignmentMatrix = math::Matrix3x3<float>(emissionDirectionAlignmentMatrix2d(particles.globalPosition[p], emitterTransformMatrix));
 				break;
 			case AlignmentMode::emitterOrientation:
-				particleAlignmentMatrix = math::matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
+				particleAlignmentMatrix = math::Matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 				break;
 			default:
 				break;
 		}
 
-		vertexPositions[0] = math::vector2<float>(particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::vector3<float>(-0.5f, -0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
-		vertexPositions[1] = math::vector2<float>(particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::vector3<float>(+0.5f, -0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
-		vertexPositions[2] = math::vector2<float>(particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::vector3<float>(+0.5f, +0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
-		vertexPositions[3] = math::vector2<float>(particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::vector3<float>(-0.5f, +0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
+		vertexPositions[0] = math::Vector2<float>(particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::Vector3<float>(-0.5f, -0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
+		vertexPositions[1] = math::Vector2<float>(particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::Vector3<float>(+0.5f, -0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
+		vertexPositions[2] = math::Vector2<float>(particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::Vector3<float>(+0.5f, +0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
+		vertexPositions[3] = math::Vector2<float>(particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::Vector3<float>(-0.5f, +0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
 
 		switch(attribute.dataGenerationMode) {
 			case VertexDataGenerationMode::vertex:
 				switch(generatorVertexFormat.windingOrder()) {
 					case VertexWindingOrder::cw:
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = vertexPositions[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = vertexPositions[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = vertexPositions[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = vertexPositions[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = vertexPositions[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = vertexPositions[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = vertexPositions[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = vertexPositions[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = vertexPositions[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = vertexPositions[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = vertexPositions[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = vertexPositions[2];
 						buffer += stride * 6;
 						break;
 					default:
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = vertexPositions[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = vertexPositions[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = vertexPositions[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = vertexPositions[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = vertexPositions[2];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = vertexPositions[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = vertexPositions[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = vertexPositions[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = vertexPositions[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = vertexPositions[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = vertexPositions[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = vertexPositions[3];
 						buffer += stride * 6;
 						break;
 				}
 				break;
 			case VertexDataGenerationMode::element:
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = vertexPositions[0];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = vertexPositions[1];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = vertexPositions[2];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = vertexPositions[3];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = vertexPositions[0];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = vertexPositions[1];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = vertexPositions[2];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = vertexPositions[3];
 				buffer += stride * 4;
 				break;
 			case VertexDataGenerationMode::instance:
-				*reinterpret_cast<math::vector2<float>*>(buffer) = math::vector2<float>(particles.globalPosition[p]) * scale;
+				*reinterpret_cast<math::Vector2<float>*>(buffer) = math::Vector2<float>(particles.globalPosition[p]) * scale;
 				buffer += stride;
 				break;
 			default:
@@ -323,81 +323,81 @@ void SpriteVertexGenerator::generatePosition3d(unsigned char* buffer, const Vert
 		: matrix3_t(1.0);
 
 	AlignmentMode alignmentMode = particleType.alignmentMode();
-	math::vector3<float> pivot(particleType.pivot().value());
-	math::vector3<float> scale(sceneContext.effectScale);
+	math::Vector3<float> pivot(particleType.pivot().value());
+	math::Vector3<float> scale(sceneContext.effectScale);
 
-	math::vector3<float> vertexPositions[4];
+	math::Vector3<float> vertexPositions[4];
 
 	std::size_t stride = attribute.byteStride;
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		math::matrix3x3<float> particleRotationMatrix(rotationMatrix3d(particles.rotation[p]));
-		math::vector3<float> particlePosition(particles.globalPosition[p]);
-		math::vector3<float> particleSize(particles.size[p]);
-		math::vector3<float> particlePivot = pivot * particleSize;
+		math::Matrix3x3<float> particleRotationMatrix(rotationMatrix3d(particles.rotation[p]));
+		math::Vector3<float> particlePosition(particles.globalPosition[p]);
+		math::Vector3<float> particleSize(particles.size[p]);
+		math::Vector3<float> particlePivot = pivot * particleSize;
 
-		math::matrix3x3<float> particleAlignmentMatrix(1.0f);
+		math::Matrix3x3<float> particleAlignmentMatrix(1.0f);
 		switch(alignmentMode) {
 			case AlignmentMode::viewDirection:
-				particleAlignmentMatrix = math::matrix3x3<float>(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
+				particleAlignmentMatrix = math::Matrix3x3<float>(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
 				break;
 			case AlignmentMode::viewPosition:
-				particleAlignmentMatrix = math::matrix3x3<float>(viewPositionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition));
+				particleAlignmentMatrix = math::Matrix3x3<float>(viewPositionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition));
 				break;
 			case AlignmentMode::motion:
-				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[p]));
+				particleAlignmentMatrix = math::Matrix3x3<float>(motionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[p]));
 				break;
 			case AlignmentMode::emissionDirection:
-				particleAlignmentMatrix = math::matrix3x3<float>(emissionDirectionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, emitterTransformMatrix));
+				particleAlignmentMatrix = math::Matrix3x3<float>(emissionDirectionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, emitterTransformMatrix));
 				break;
 			case AlignmentMode::emissionPlane:
-				particleAlignmentMatrix = math::matrix3x3<float>(emissionPlaneAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
+				particleAlignmentMatrix = math::Matrix3x3<float>(emissionPlaneAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
 				break;
 			case AlignmentMode::emitterOrientation:
-				particleAlignmentMatrix = math::matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
+				particleAlignmentMatrix = math::Matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 				break;
 			default:
 				break;
 		}
 
-		vertexPositions[0] = (particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::vector3<float>(-0.5f, -0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
-		vertexPositions[1] = (particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::vector3<float>(+0.5f, -0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
-		vertexPositions[2] = (particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::vector3<float>(+0.5f, +0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
-		vertexPositions[3] = (particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::vector3<float>(-0.5f, +0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
+		vertexPositions[0] = (particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::Vector3<float>(-0.5f, -0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
+		vertexPositions[1] = (particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::Vector3<float>(+0.5f, -0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
+		vertexPositions[2] = (particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::Vector3<float>(+0.5f, +0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
+		vertexPositions[3] = (particlePosition + particleAlignmentMatrix * (particleRotationMatrix * (math::Vector3<float>(-0.5f, +0.5f, 0.0f) * particleSize - particlePivot) + particlePivot)) * scale;
 
 		switch(attribute.dataGenerationMode) {
 			case VertexDataGenerationMode::vertex:
 				switch(generatorVertexFormat.windingOrder()) {
 					case VertexWindingOrder::cw:
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = vertexPositions[0];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = vertexPositions[3];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = vertexPositions[1];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = vertexPositions[1];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = vertexPositions[3];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = vertexPositions[2];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = vertexPositions[0];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = vertexPositions[3];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = vertexPositions[1];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = vertexPositions[1];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = vertexPositions[3];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = vertexPositions[2];
 						buffer += stride * 6;
 						break;
 					default:
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = vertexPositions[0];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = vertexPositions[1];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = vertexPositions[3];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = vertexPositions[1];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = vertexPositions[2];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = vertexPositions[3];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = vertexPositions[0];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = vertexPositions[1];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = vertexPositions[3];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = vertexPositions[1];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = vertexPositions[2];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = vertexPositions[3];
 						buffer += stride * 6;
 						break;
 				}
 				break;
 			case VertexDataGenerationMode::element:
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = vertexPositions[0];
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = vertexPositions[1];
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = vertexPositions[2];
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = vertexPositions[3];
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = vertexPositions[0];
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = vertexPositions[1];
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = vertexPositions[2];
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = vertexPositions[3];
 				buffer += stride * 4;
 				break;
 			case VertexDataGenerationMode::instance:
-				*reinterpret_cast<math::vector3<float>*>(buffer) = particlePosition * scale;
+				*reinterpret_cast<math::Vector3<float>*>(buffer) = particlePosition * scale;
 				buffer += stride;
 				break;
 			default:
@@ -422,52 +422,52 @@ void SpriteVertexGenerator::generateNormal(unsigned char* buffer, const VertexAt
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		math::matrix3x3<float> particleRotationMatrix(rotationMatrix3d(particles.rotation[p]));
-		math::matrix3x3<float> particleAlignmentMatrix(1.0f);
+		math::Matrix3x3<float> particleRotationMatrix(rotationMatrix3d(particles.rotation[p]));
+		math::Matrix3x3<float> particleAlignmentMatrix(1.0f);
 		switch(alignmentMode) {
 			case AlignmentMode::viewDirection:
-				particleAlignmentMatrix = math::matrix3x3<float>(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
+				particleAlignmentMatrix = math::Matrix3x3<float>(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
 				break;
 			case AlignmentMode::viewPosition:
-				particleAlignmentMatrix = math::matrix3x3<float>(viewPositionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition));
+				particleAlignmentMatrix = math::Matrix3x3<float>(viewPositionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition));
 				break;
 			case AlignmentMode::motion:
-				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[p]));
+				particleAlignmentMatrix = math::Matrix3x3<float>(motionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[p]));
 				break;
 			case AlignmentMode::emissionDirection:
-				particleAlignmentMatrix = math::matrix3x3<float>(emissionDirectionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, emitterTransformMatrix));
+				particleAlignmentMatrix = math::Matrix3x3<float>(emissionDirectionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, emitterTransformMatrix));
 				break;
 			case AlignmentMode::emissionPlane:
-				particleAlignmentMatrix = math::matrix3x3<float>(emissionPlaneAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
+				particleAlignmentMatrix = math::Matrix3x3<float>(emissionPlaneAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
 				break;
 			case AlignmentMode::emitterOrientation:
-				particleAlignmentMatrix = math::matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
+				particleAlignmentMatrix = math::Matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 				break;
 			default:
 				break;
 		}
 
-		math::vector3<float> particleNormal = particleAlignmentMatrix * particleRotationMatrix * math::vector3<float>(0.0f, 0.0f, 1.0f);
+		math::Vector3<float> particleNormal = particleAlignmentMatrix * particleRotationMatrix * math::Vector3<float>(0.0f, 0.0f, 1.0f);
 
 		switch(attribute.dataGenerationMode) {
 			case VertexDataGenerationMode::vertex:
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = particleNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = particleNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = particleNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = particleNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = particleNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = particleNormal;
 				buffer += stride * 6;
 				break;
 			case VertexDataGenerationMode::element:
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = particleNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = particleNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = particleNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = particleNormal;
 				buffer += stride * 4;
 				break;
 			case VertexDataGenerationMode::instance:
-				*reinterpret_cast<math::vector3<float>*>(buffer) = particleNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer) = particleNormal;
 				buffer += stride;
 				break;
 			default:
@@ -477,11 +477,11 @@ void SpriteVertexGenerator::generateNormal(unsigned char* buffer, const VertexAt
 }
 void SpriteVertexGenerator::generateTextureCoord(unsigned char* buffer, const VertexAttribute& attribute,
 	ParticleCollection::ReadPtr particles, std::uint32_t particleCount) const {
-	const math::vector2<float> uv[] {
-		math::vector2<float>(0.0f, 0.0f),
-		math::vector2<float>(1.0f, 0.0f),
-		math::vector2<float>(1.0f, 1.0f),
-		math::vector2<float>(0.0f, 1.0f)
+	const math::Vector2<float> uv[] {
+		math::Vector2<float>(0.0f, 0.0f),
+		math::Vector2<float>(1.0f, 0.0f),
+		math::Vector2<float>(1.0f, 1.0f),
+		math::Vector2<float>(0.0f, 1.0f)
 	};
 
 	std::size_t stride = attribute.byteStride;
@@ -492,23 +492,23 @@ void SpriteVertexGenerator::generateTextureCoord(unsigned char* buffer, const Ve
 			switch(generatorVertexFormat.windingOrder()) {
 				case VertexWindingOrder::cw:
 					for(std::uint32_t p = 0; p < particleCount; p++) {
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = uv[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = uv[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = uv[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = uv[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = uv[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = uv[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = uv[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = uv[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = uv[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = uv[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = uv[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = uv[2];
 						buffer += stride * 6;
 					}
 					break;
 				default:
 					for(std::uint32_t p = 0; p < particleCount; p++) {
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = uv[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = uv[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = uv[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = uv[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = uv[2];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = uv[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = uv[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = uv[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = uv[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = uv[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = uv[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = uv[3];
 						buffer += stride * 6;
 					}
 					break;
@@ -519,10 +519,10 @@ void SpriteVertexGenerator::generateTextureCoord(unsigned char* buffer, const Ve
 
 		case VertexDataGenerationMode::element: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = uv[0];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = uv[1];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = uv[2];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = uv[3];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = uv[0];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = uv[1];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = uv[2];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = uv[3];
 				buffer += stride * 4;
 			}
 
@@ -542,14 +542,14 @@ void SpriteVertexGenerator::generateColorFloat(unsigned char* buffer, const Vert
 	switch(attribute.dataGenerationMode) {
 		case VertexDataGenerationMode::vertex: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				math::vector4<float> particleColor(particles.color[p]);
+				math::Vector4<float> particleColor(particles.color[p]);
 
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 0) = particleColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 1) = particleColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 2) = particleColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 3) = particleColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 4) = particleColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 5) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 0) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 1) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 2) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 3) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 4) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 5) = particleColor;
 				buffer += stride * 6;
 			}
 
@@ -558,12 +558,12 @@ void SpriteVertexGenerator::generateColorFloat(unsigned char* buffer, const Vert
 
 		case VertexDataGenerationMode::element: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				math::vector4<float> particleColor(particles.color[p]);
+				math::Vector4<float> particleColor(particles.color[p]);
 
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 0) = particleColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 1) = particleColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 2) = particleColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 3) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 0) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 1) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 2) = particleColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 3) = particleColor;
 				buffer += stride * 4;
 			}
 
@@ -572,7 +572,7 @@ void SpriteVertexGenerator::generateColorFloat(unsigned char* buffer, const Vert
 
 		case VertexDataGenerationMode::instance: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				*reinterpret_cast<math::vector4<float>*>(buffer) = math::vector4<float>(particles.color[p]);
+				*reinterpret_cast<math::Vector4<float>*>(buffer) = math::Vector4<float>(particles.color[p]);
 				buffer += stride;
 			}
 
@@ -699,14 +699,14 @@ void SpriteVertexGenerator::generateVelocity2d(unsigned char* buffer, const Vert
 	switch(attribute.dataGenerationMode) {
 		case VertexDataGenerationMode::vertex: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				math::vector2<float> particleVelocity(particles.velocity[p]);
+				math::Vector2<float> particleVelocity(particles.velocity[p]);
 
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = particleVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = particleVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = particleVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = particleVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = particleVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = particleVelocity;
 				buffer += stride * 6;
 			}
 
@@ -715,12 +715,12 @@ void SpriteVertexGenerator::generateVelocity2d(unsigned char* buffer, const Vert
 
 		case VertexDataGenerationMode::element: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				math::vector2<float> particleVelocity(particles.velocity[p]);
+				math::Vector2<float> particleVelocity(particles.velocity[p]);
 
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = particleVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = particleVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = particleVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = particleVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = particleVelocity;
 				buffer += stride * 4;
 			}
 
@@ -729,7 +729,7 @@ void SpriteVertexGenerator::generateVelocity2d(unsigned char* buffer, const Vert
 
 		case VertexDataGenerationMode::instance: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				*reinterpret_cast<math::vector2<float>*>(buffer) = math::vector2<float>(particles.velocity[p]);
+				*reinterpret_cast<math::Vector2<float>*>(buffer) = math::Vector2<float>(particles.velocity[p]);
 				buffer += stride;
 			}
 
@@ -749,14 +749,14 @@ void SpriteVertexGenerator::generateVelocity3d(unsigned char* buffer, const Vert
 	switch(attribute.dataGenerationMode) {
 		case VertexDataGenerationMode::vertex: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				math::vector3<float> particleVelocity(particles.velocity[p]);
+				math::Vector3<float> particleVelocity(particles.velocity[p]);
 
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = particleVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = particleVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = particleVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = particleVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = particleVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = particleVelocity;
 				buffer += stride * 6;
 			}
 
@@ -765,12 +765,12 @@ void SpriteVertexGenerator::generateVelocity3d(unsigned char* buffer, const Vert
 
 		case VertexDataGenerationMode::element: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				math::vector3<float> particleVelocity(particles.velocity[p]);
+				math::Vector3<float> particleVelocity(particles.velocity[p]);
 
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = particleVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = particleVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = particleVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = particleVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = particleVelocity;
 				buffer += stride * 4;
 			}
 
@@ -779,7 +779,7 @@ void SpriteVertexGenerator::generateVelocity3d(unsigned char* buffer, const Vert
 
 		case VertexDataGenerationMode::instance: {
 			for(std::uint32_t p = 0; p < particleCount; p++) {
-				*reinterpret_cast<math::vector3<float>*>(buffer) = math::vector3<float>(particles.velocity[p]);
+				*reinterpret_cast<math::Vector3<float>*>(buffer) = math::Vector3<float>(particles.velocity[p]);
 				buffer += stride;
 			}
 

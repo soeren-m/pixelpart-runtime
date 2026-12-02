@@ -197,7 +197,7 @@ void MeshVertexGenerator::generatePosition2d(unsigned char* buffer, const Vertex
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		*reinterpret_cast<math::vector2<float>*>(buffer) = math::vector2<float>(particles.globalPosition[p]);
+		*reinterpret_cast<math::Vector2<float>*>(buffer) = math::Vector2<float>(particles.globalPosition[p]);
 		buffer += stride;
 	}
 }
@@ -207,7 +207,7 @@ void MeshVertexGenerator::generatePosition3d(unsigned char* buffer, const Vertex
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		*reinterpret_cast<math::vector3<float>*>(buffer) = math::vector3<float>(particles.globalPosition[p]);
+		*reinterpret_cast<math::Vector3<float>*>(buffer) = math::Vector3<float>(particles.globalPosition[p]);
 		buffer += stride;
 	}
 }
@@ -217,7 +217,7 @@ void MeshVertexGenerator::generateColorFloat(unsigned char* buffer, const Vertex
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		*reinterpret_cast<math::vector4<float>*>(buffer) = math::vector4<float>(particles.color[p]);
+		*reinterpret_cast<math::Vector4<float>*>(buffer) = math::Vector4<float>(particles.color[p]);
 		buffer += stride;
 	}
 }
@@ -252,7 +252,7 @@ void MeshVertexGenerator::generateVelocity2d(unsigned char* buffer, const Vertex
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		*reinterpret_cast<math::vector2<float>*>(buffer) = math::vector2<float>(particles.velocity[p]);
+		*reinterpret_cast<math::Vector2<float>*>(buffer) = math::Vector2<float>(particles.velocity[p]);
 		buffer += stride;
 	}
 }
@@ -262,7 +262,7 @@ void MeshVertexGenerator::generateVelocity3d(unsigned char* buffer, const Vertex
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		*reinterpret_cast<math::vector3<float>*>(buffer) = math::vector3<float>(particles.velocity[p]);
+		*reinterpret_cast<math::Vector3<float>*>(buffer) = math::Vector3<float>(particles.velocity[p]);
 		buffer += stride;
 	}
 }
@@ -285,12 +285,12 @@ void MeshVertexGenerator::generateMatrix4x4ColumnMajor(unsigned char* buffer, co
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		math::matrix4x4<float> transformMatix(globalScaleMatrix *
+		math::Matrix4x4<float> transformMatix(globalScaleMatrix *
 			particleTransformationMatrix(alignmentMode, pivot,
 				simulationSpaceToGlobalMatrix, emitterTransformMatrix, sceneContext,
 				particles, p));
 
-		*reinterpret_cast<math::matrix4x4<float>*>(buffer) = transformMatix;
+		*reinterpret_cast<math::Matrix4x4<float>*>(buffer) = transformMatix;
 		buffer += stride;
 	}
 }
@@ -312,18 +312,18 @@ void MeshVertexGenerator::generateMatrix4x3ColumnMajor(unsigned char* buffer, co
 	std::size_t stride = attribute.byteStride;
 	buffer += attribute.byteOffset;
 
-	std::size_t vectorStride = sizeof(math::vector3<float>);
+	std::size_t vectorStride = sizeof(math::Vector3<float>);
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		math::matrix4x4<float> transformMatix(globalScaleMatrix *
+		math::Matrix4x4<float> transformMatix(globalScaleMatrix *
 			particleTransformationMatrix(alignmentMode, pivot,
 				simulationSpaceToGlobalMatrix, emitterTransformMatrix, sceneContext,
 				particles, p));
 
-		*reinterpret_cast<math::vector3<float>*>(buffer + vectorStride * 0) = math::vector3<float>(transformMatix[0]);
-		*reinterpret_cast<math::vector3<float>*>(buffer + vectorStride * 1) = math::vector3<float>(transformMatix[1]);
-		*reinterpret_cast<math::vector3<float>*>(buffer + vectorStride * 2) = math::vector3<float>(transformMatix[2]);
-		*reinterpret_cast<math::vector3<float>*>(buffer + vectorStride * 3) = math::vector3<float>(transformMatix[3]);
+		*reinterpret_cast<math::Vector3<float>*>(buffer + vectorStride * 0) = math::Vector3<float>(transformMatix[0]);
+		*reinterpret_cast<math::Vector3<float>*>(buffer + vectorStride * 1) = math::Vector3<float>(transformMatix[1]);
+		*reinterpret_cast<math::Vector3<float>*>(buffer + vectorStride * 2) = math::Vector3<float>(transformMatix[2]);
+		*reinterpret_cast<math::Vector3<float>*>(buffer + vectorStride * 3) = math::Vector3<float>(transformMatix[3]);
 		buffer += stride;
 	}
 }
@@ -346,12 +346,12 @@ void MeshVertexGenerator::generateMatrix4x4RowMajor(unsigned char* buffer, const
 	buffer += attribute.byteOffset;
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		math::matrix4x4<float> transformMatix(math::transpose(globalScaleMatrix *
+		math::Matrix4x4<float> transformMatix(math::transpose(globalScaleMatrix *
 			particleTransformationMatrix(alignmentMode, pivot,
 				simulationSpaceToGlobalMatrix, emitterTransformMatrix, sceneContext,
 				particles, p)));
 
-		*reinterpret_cast<math::matrix4x4<float>*>(buffer) = transformMatix;
+		*reinterpret_cast<math::Matrix4x4<float>*>(buffer) = transformMatix;
 		buffer += stride;
 	}
 }
@@ -373,17 +373,17 @@ void MeshVertexGenerator::generateMatrix4x3RowMajor(unsigned char* buffer, const
 	std::size_t stride = attribute.byteStride;
 	buffer += attribute.byteOffset;
 
-	std::size_t vectorStride = sizeof(math::vector4<float>);
+	std::size_t vectorStride = sizeof(math::Vector4<float>);
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {
-		math::matrix4x4<float> transformMatix(math::transpose(globalScaleMatrix *
+		math::Matrix4x4<float> transformMatix(math::transpose(globalScaleMatrix *
 			particleTransformationMatrix(alignmentMode, pivot,
 				simulationSpaceToGlobalMatrix, emitterTransformMatrix, sceneContext,
 				particles, p)));
 
-		*reinterpret_cast<math::vector4<float>*>(buffer + vectorStride * 0) = transformMatix[0];
-		*reinterpret_cast<math::vector4<float>*>(buffer + vectorStride * 1) = transformMatix[1];
-		*reinterpret_cast<math::vector4<float>*>(buffer + vectorStride * 2) = transformMatix[2];
+		*reinterpret_cast<math::Vector4<float>*>(buffer + vectorStride * 0) = transformMatix[0];
+		*reinterpret_cast<math::Vector4<float>*>(buffer + vectorStride * 1) = transformMatix[1];
+		*reinterpret_cast<math::Vector4<float>*>(buffer + vectorStride * 2) = transformMatix[2];
 		buffer += stride;
 	}
 }

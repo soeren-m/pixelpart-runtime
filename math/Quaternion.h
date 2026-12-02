@@ -6,7 +6,7 @@
 namespace pixelpart {
 namespace math {
 template <typename T>
-struct quaternion {
+struct Quaternion {
 	using ValueType = T;
 
 	T x = T(0);
@@ -14,13 +14,13 @@ struct quaternion {
 	T z = T(0);
 	T w = T(1);
 
-	constexpr quaternion() = default;
+	constexpr Quaternion() = default;
 
-	constexpr quaternion(T qx, T qy, T qz, T qw) : x(qx), y(qy), z(qz), w(qw) {
+	constexpr Quaternion(T qx, T qy, T qz, T qw) : x(qx), y(qy), z(qz), w(qw) {
 
 	}
 	template <typename U1, typename U2, typename U3, typename U4>
-	constexpr quaternion(U1 qx, U2 qy, U3 qz, U4 qw) :
+	constexpr Quaternion(U1 qx, U2 qy, U3 qz, U4 qw) :
 		x(static_cast<T>(qx)),
 		y(static_cast<T>(qy)),
 		z(static_cast<T>(qz)),
@@ -28,9 +28,9 @@ struct quaternion {
 
 	}
 
-	constexpr quaternion(const quaternion<T>& q) = default;
+	constexpr Quaternion(const Quaternion<T>& q) = default;
 	template <typename U>
-	constexpr explicit quaternion(const quaternion<U>& q) :
+	constexpr explicit Quaternion(const Quaternion<U>& q) :
 		x(static_cast<T>(q.x)),
 		y(static_cast<T>(q.y)),
 		z(static_cast<T>(q.z)),
@@ -38,10 +38,10 @@ struct quaternion {
 
 	}
 
-	quaternion<T>& operator=(const quaternion<T>& q) = default;
+	Quaternion<T>& operator=(const Quaternion<T>& q) = default;
 
 	template <typename U>
-	quaternion<T>& operator=(const quaternion<U>& q) {
+	Quaternion<T>& operator=(const Quaternion<U>& q) {
 		x = static_cast<T>(q.x);
 		y = static_cast<T>(q.y);
 		z = static_cast<T>(q.z);
@@ -78,7 +78,7 @@ struct quaternion {
 	}
 
 	template <typename U>
-	quaternion<T>& operator+=(const quaternion<U>& q) {
+	Quaternion<T>& operator+=(const Quaternion<U>& q) {
 		x += static_cast<T>(q.x);
 		y += static_cast<T>(q.y);
 		z += static_cast<T>(q.z);
@@ -88,7 +88,7 @@ struct quaternion {
 	}
 
 	template <typename U>
-	quaternion<T>& operator-=(const quaternion<U>& q) {
+	Quaternion<T>& operator-=(const Quaternion<U>& q) {
 		x -= static_cast<T>(q.x);
 		y -= static_cast<T>(q.y);
 		z -= static_cast<T>(q.z);
@@ -98,9 +98,9 @@ struct quaternion {
 	}
 
 	template <typename U>
-	quaternion<T>& operator*=(const quaternion<U>& q) {
-		const quaternion<T> l(*this);
-		const quaternion<T> r(q);
+	Quaternion<T>& operator*=(const Quaternion<U>& q) {
+		const Quaternion<T> l(*this);
+		const Quaternion<T> r(q);
 		x = l.w * r.x + l.x * r.w + l.y * r.z - l.z * r.y;
 		y = l.w * r.y + l.y * r.w + l.z * r.x - l.x * r.z;
 		z = l.w * r.z + l.z * r.w + l.x * r.y - l.y * r.x;
@@ -109,7 +109,7 @@ struct quaternion {
 		return *this;
 	}
 	template <typename U>
-	quaternion<T>& operator*=(U s) {
+	Quaternion<T>& operator*=(U s) {
 		x *= static_cast<T>(s);
 		y *= static_cast<T>(s);
 		z *= static_cast<T>(s);
@@ -119,7 +119,7 @@ struct quaternion {
 	}
 
 	template <typename U>
-	quaternion<T>& operator/=(U s) {
+	Quaternion<T>& operator/=(U s) {
 		x /= static_cast<T>(s);
 		y /= static_cast<T>(s);
 		z /= static_cast<T>(s);
@@ -130,12 +130,12 @@ struct quaternion {
 };
 
 template <typename T>
-quaternion<T> operator+(const quaternion<T>& q) {
+Quaternion<T> operator+(const Quaternion<T>& q) {
 	return q;
 }
 template <typename T>
-quaternion<T> operator-(const quaternion<T>& q) {
-	return quaternion<T>(
+Quaternion<T> operator-(const Quaternion<T>& q) {
+	return Quaternion<T>(
 		-q.x,
 		-q.y,
 		-q.z,
@@ -143,47 +143,47 @@ quaternion<T> operator-(const quaternion<T>& q) {
 }
 
 template <typename T>
-quaternion<T> operator+(const quaternion<T>& q1, const quaternion<T>& q2) {
-	return quaternion<T>(q1) += q2;
+Quaternion<T> operator+(const Quaternion<T>& q1, const Quaternion<T>& q2) {
+	return Quaternion<T>(q1) += q2;
 }
 
 template <typename T>
-quaternion<T> operator-(const quaternion<T>& q1, const quaternion<T>& q2) {
-	return quaternion<T>(q1) -= q2;
+Quaternion<T> operator-(const Quaternion<T>& q1, const Quaternion<T>& q2) {
+	return Quaternion<T>(q1) -= q2;
 }
 
 template <typename T>
-quaternion<T> operator*(const quaternion<T>& q1, const quaternion<T>& q2) {
-	return quaternion<T>(q1) *= q2;
+Quaternion<T> operator*(const Quaternion<T>& q1, const Quaternion<T>& q2) {
+	return Quaternion<T>(q1) *= q2;
 }
 template <typename T>
-quaternion<T> operator*(const quaternion<T>& q, T s) {
-	return quaternion<T>(q) *= s;
+Quaternion<T> operator*(const Quaternion<T>& q, T s) {
+	return Quaternion<T>(q) *= s;
 }
 template <typename T>
-quaternion<T> operator*(T s, const quaternion<T>& q) {
+Quaternion<T> operator*(T s, const Quaternion<T>& q) {
 	return q * s;
 }
 
 template <typename T>
-quaternion<T> operator/(const quaternion<T>& q, T s) {
-	return quaternion<T>(q) /= s;
+Quaternion<T> operator/(const Quaternion<T>& q, T s) {
+	return Quaternion<T>(q) /= s;
 }
 
 template <typename T>
-bool operator==(const quaternion<T>& q1, const quaternion<T>& q2) {
+bool operator==(const Quaternion<T>& q1, const Quaternion<T>& q2) {
 	return q1.x == q2.x &&
 		q1.y == q2.y &&
 		q1.z == q2.z &&
 		q1.w == q2.w;
 }
 template <typename T>
-bool operator!=(const quaternion<T>& q1, const quaternion<T>& q2) {
+bool operator!=(const Quaternion<T>& q1, const Quaternion<T>& q2) {
 	return !(q1 == q2);
 }
 
 template <typename T>
-void to_json(nlohmann::ordered_json& j, const quaternion<T>& q) {
+void to_json(nlohmann::ordered_json& j, const Quaternion<T>& q) {
 	j = nlohmann::ordered_json{
 		{ "x", q.x },
 		{ "y", q.y },
@@ -192,7 +192,7 @@ void to_json(nlohmann::ordered_json& j, const quaternion<T>& q) {
 	};
 }
 template <typename T>
-void from_json(const nlohmann::ordered_json& j, quaternion<T>& q) {
+void from_json(const nlohmann::ordered_json& j, Quaternion<T>& q) {
 	q.x = j.value("x", T(0));
 	q.y = j.value("y", T(0));
 	q.z = j.value("z", T(0));

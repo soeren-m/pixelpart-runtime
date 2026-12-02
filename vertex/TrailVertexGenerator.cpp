@@ -58,7 +58,7 @@ VertexDataBufferDimensions TrailVertexGenerator::buildGeometry(
 	}
 
 	const float epsilon = 0.000001f;
-	const math::vector3<float> forwardVector(0.0f, 0.0f, 1.0f);
+	const math::Vector3<float> forwardVector(0.0f, 0.0f, 1.0f);
 
 	for(std::uint32_t s = 0; s < generatorTotalSegmentVertexCount - 1; s++) {
 		if(generatorTrailIds[s] != generatorTrailIds[s + 1]) {
@@ -72,10 +72,10 @@ VertexDataBufferDimensions TrailVertexGenerator::buildGeometry(
 	generatorTangents[generatorTotalSegmentVertexCount - 1] = generatorTangents[generatorTotalSegmentVertexCount - 2];
 
 	if(generatorEffect.is3d() && particleType.alignmentMode() == AlignmentMode::viewPosition) {
-		math::vector3<float> cameraPosition(sceneContext.cameraPosition);
+		math::Vector3<float> cameraPosition(sceneContext.cameraPosition);
 
 		for(std::uint32_t s = 0; s < generatorTotalSegmentVertexCount; s++) {
-			math::vector3<float> cameraToVertex = math::normalize(cameraPosition - generatorPositions[s]);
+			math::Vector3<float> cameraToVertex = math::normalize(cameraPosition - generatorPositions[s]);
 
 			generatorSideDirections[s] = math::normalize(math::cross(cameraToVertex, generatorTangents[s]));
 		}
@@ -87,12 +87,12 @@ VertexDataBufferDimensions TrailVertexGenerator::buildGeometry(
 				continue;
 			}
 
-			math::vector3<float> toEdge = generatorTangents[s] - generatorTangents[s - 1];
-			math::vector3<float> sideDirection;
+			math::Vector3<float> toEdge = generatorTangents[s] - generatorTangents[s - 1];
+			math::Vector3<float> sideDirection;
 
 			float toEdgeLength = math::length(toEdge);
 			if(toEdgeLength < epsilon) {
-				sideDirection = math::vector3<float>(-generatorTangents[s].y, generatorTangents[s].x, generatorTangents[s].z);
+				sideDirection = math::Vector3<float>(-generatorTangents[s].y, generatorTangents[s].x, generatorTangents[s].z);
 			}
 			else {
 				sideDirection = toEdge / toEdgeLength;
@@ -332,10 +332,10 @@ void TrailVertexGenerator::buildDefaultTrails(ParticleCollection::ReadPtr partic
 		generatorTrailIds[p] = trailId;
 		generatorTrailIndices[p] = static_cast<float>(trailLength);
 		generatorLives[p] = static_cast<float>(particles.life[particleIndex]);
-		generatorPositions[p] = math::vector3<float>(particles.globalPosition[particleIndex]);
+		generatorPositions[p] = math::Vector3<float>(particles.globalPosition[particleIndex]);
 		generatorWidths[p] = static_cast<float>(width);
-		generatorColors[p] = math::vector4<float>(particles.color[particleIndex]);
-		generatorVelocities[p] = math::vector3<float>(particles.velocity[particleIndex]);
+		generatorColors[p] = math::Vector4<float>(particles.color[particleIndex]);
+		generatorVelocities[p] = math::Vector3<float>(particles.velocity[particleIndex]);
 	}
 
 	for(std::uint32_t q = 0; q < trailParticleCount; q++) {
@@ -433,10 +433,10 @@ void TrailVertexGenerator::buildSmoothTrails(ParticleCollection::ReadPtr particl
 			generatorTrailIndices[baseIndex + s] = static_cast<float>(distance);
 			generatorTrailLengths[baseIndex + s] = static_cast<float>(trailLength);
 			generatorLives[baseIndex + s] = static_cast<float>(lifeData[s]);
-			generatorPositions[baseIndex + s] = math::vector3<float>(positionData[s]);
+			generatorPositions[baseIndex + s] = math::Vector3<float>(positionData[s]);
 			generatorWidths[baseIndex + s] = static_cast<float>(width);
-			generatorColors[baseIndex + s] = math::vector4<float>(colorData[s]);
-			generatorVelocities[baseIndex + s] = math::vector3<float>(velocityData[s]);
+			generatorColors[baseIndex + s] = math::Vector4<float>(colorData[s]);
+			generatorVelocities[baseIndex + s] = math::Vector3<float>(velocityData[s]);
 		}
 
 		baseIndex += segmentCountPerTrail;
@@ -446,8 +446,8 @@ void TrailVertexGenerator::buildSmoothTrails(ParticleCollection::ReadPtr particl
 void TrailVertexGenerator::generatePosition2d(unsigned char* buffer, const VertexAttribute& attribute,
 	ParticleCollection::ReadPtr particles, std::uint32_t particleCount,
 	const SceneContext& sceneContext) const {
-	math::vector2<float> vertices[5];
-	math::vector3<float> scale(sceneContext.effectScale);
+	math::Vector2<float> vertices[5];
+	math::Vector3<float> scale(sceneContext.effectScale);
 
 	std::size_t stride = attribute.byteStride;
 	buffer += attribute.byteOffset;
@@ -457,46 +457,46 @@ void TrailVertexGenerator::generatePosition2d(unsigned char* buffer, const Verte
 			continue;
 		}
 
-		math::vector3<float> startToEdge = generatorSideDirections[s] * generatorWidths[s] * 0.5f;
-		math::vector3<float> endToEdge = generatorSideDirections[s + 1] * generatorWidths[s + 1] * 0.5f;
+		math::Vector3<float> startToEdge = generatorSideDirections[s] * generatorWidths[s] * 0.5f;
+		math::Vector3<float> endToEdge = generatorSideDirections[s + 1] * generatorWidths[s + 1] * 0.5f;
 
-		vertices[0] = math::vector2<float>((generatorPositions[s] + startToEdge) * scale);
-		vertices[1] = math::vector2<float>((generatorPositions[s] - startToEdge) * scale);
-		vertices[2] = math::vector2<float>((generatorPositions[s + 1] + endToEdge) * scale);
-		vertices[3] = math::vector2<float>((generatorPositions[s + 1] - endToEdge) * scale);
-		vertices[4] = math::vector2<float>((generatorPositions[s] + generatorPositions[s + 1]) * 0.5f * scale);
+		vertices[0] = math::Vector2<float>((generatorPositions[s] + startToEdge) * scale);
+		vertices[1] = math::Vector2<float>((generatorPositions[s] - startToEdge) * scale);
+		vertices[2] = math::Vector2<float>((generatorPositions[s + 1] + endToEdge) * scale);
+		vertices[3] = math::Vector2<float>((generatorPositions[s + 1] - endToEdge) * scale);
+		vertices[4] = math::Vector2<float>((generatorPositions[s] + generatorPositions[s + 1]) * 0.5f * scale);
 
 		switch(attribute.dataGenerationMode) {
 			case VertexDataGenerationMode::vertex: {
 				switch(generatorVertexFormat.windingOrder()) {
 					case VertexWindingOrder::cw:
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = vertices[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = vertices[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = vertices[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = vertices[2];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = vertices[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = vertices[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 6) = vertices[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 7) = vertices[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 8) = vertices[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 9) = vertices[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 10) = vertices[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 11) = vertices[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = vertices[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = vertices[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = vertices[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = vertices[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = vertices[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = vertices[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 6) = vertices[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 7) = vertices[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 8) = vertices[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 9) = vertices[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 10) = vertices[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 11) = vertices[2];
 						buffer += stride * 12;
 						break;
 					default:
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = vertices[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = vertices[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = vertices[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = vertices[2];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = vertices[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = vertices[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 6) = vertices[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 7) = vertices[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 8) = vertices[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 9) = vertices[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 10) = vertices[2];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 11) = vertices[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = vertices[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = vertices[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = vertices[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = vertices[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = vertices[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = vertices[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 6) = vertices[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 7) = vertices[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 8) = vertices[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 9) = vertices[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 10) = vertices[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 11) = vertices[4];
 						buffer += stride * 12;
 						break;
 				}
@@ -505,11 +505,11 @@ void TrailVertexGenerator::generatePosition2d(unsigned char* buffer, const Verte
 			}
 
 			case VertexDataGenerationMode::element: {
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = vertices[0];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = vertices[1];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = vertices[2];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = vertices[3];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = vertices[4];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = vertices[0];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = vertices[1];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = vertices[2];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = vertices[3];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = vertices[4];
 				buffer += stride * 5;
 
 				break;
@@ -524,8 +524,8 @@ void TrailVertexGenerator::generatePosition2d(unsigned char* buffer, const Verte
 void TrailVertexGenerator::generatePosition3d(unsigned char* buffer, const VertexAttribute& attribute,
 	ParticleCollection::ReadPtr particles, std::uint32_t particleCount,
 	const SceneContext& sceneContext) const {
-	math::vector3<float> vertices[5];
-	math::vector3<float> scale(sceneContext.effectScale);
+	math::Vector3<float> vertices[5];
+	math::Vector3<float> scale(sceneContext.effectScale);
 
 	std::size_t stride = attribute.byteStride;
 	buffer += attribute.byteOffset;
@@ -535,8 +535,8 @@ void TrailVertexGenerator::generatePosition3d(unsigned char* buffer, const Verte
 			continue;
 		}
 
-		math::vector3<float> startToEdge = generatorSideDirections[s] * generatorWidths[s] * 0.5f;
-		math::vector3<float> endToEdge = generatorSideDirections[s + 1] * generatorWidths[s + 1] * 0.5f;
+		math::Vector3<float> startToEdge = generatorSideDirections[s] * generatorWidths[s] * 0.5f;
+		math::Vector3<float> endToEdge = generatorSideDirections[s + 1] * generatorWidths[s + 1] * 0.5f;
 
 		vertices[0] = (generatorPositions[s] + startToEdge) * scale;
 		vertices[1] = (generatorPositions[s] - startToEdge) * scale;
@@ -548,33 +548,33 @@ void TrailVertexGenerator::generatePosition3d(unsigned char* buffer, const Verte
 			case VertexDataGenerationMode::vertex: {
 				switch(generatorVertexFormat.windingOrder()) {
 					case VertexWindingOrder::cw:
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = vertices[0];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = vertices[4];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = vertices[1];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = vertices[2];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = vertices[4];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = vertices[0];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 6) = vertices[1];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 7) = vertices[4];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 8) = vertices[3];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 9) = vertices[3];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 10) = vertices[4];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 11) = vertices[2];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = vertices[0];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = vertices[4];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = vertices[1];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = vertices[2];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = vertices[4];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = vertices[0];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 6) = vertices[1];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 7) = vertices[4];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 8) = vertices[3];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 9) = vertices[3];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 10) = vertices[4];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 11) = vertices[2];
 						buffer += stride * 12;
 						break;
 					default:
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = vertices[0];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = vertices[1];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = vertices[4];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = vertices[2];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = vertices[0];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = vertices[4];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 6) = vertices[1];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 7) = vertices[3];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 8) = vertices[4];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 9) = vertices[3];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 10) = vertices[2];
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 11) = vertices[4];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = vertices[0];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = vertices[1];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = vertices[4];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = vertices[2];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = vertices[0];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = vertices[4];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 6) = vertices[1];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 7) = vertices[3];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 8) = vertices[4];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 9) = vertices[3];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 10) = vertices[2];
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 11) = vertices[4];
 						buffer += stride * 12;
 						break;
 				}
@@ -583,11 +583,11 @@ void TrailVertexGenerator::generatePosition3d(unsigned char* buffer, const Verte
 			}
 
 			case VertexDataGenerationMode::element: {
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = vertices[0];
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = vertices[1];
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = vertices[2];
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = vertices[3];
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = vertices[4];
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = vertices[0];
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = vertices[1];
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = vertices[2];
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = vertices[3];
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = vertices[4];
 				buffer += stride * 5;
 
 				break;
@@ -610,51 +610,51 @@ void TrailVertexGenerator::generateNormal(unsigned char* buffer, const VertexAtt
 			continue;
 		}
 
-		math::vector3<float> normal = math::cross(generatorTangents[s], generatorSideDirections[s]);
-		math::vector3<float> nextNormal = math::cross(generatorTangents[s + 1], generatorSideDirections[s + 1]);
-		math::vector3<float> centerNormal = (normal + nextNormal) * 0.5f;
+		math::Vector3<float> normal = math::cross(generatorTangents[s], generatorSideDirections[s]);
+		math::Vector3<float> nextNormal = math::cross(generatorTangents[s + 1], generatorSideDirections[s + 1]);
+		math::Vector3<float> centerNormal = (normal + nextNormal) * 0.5f;
 
 		switch(attribute.dataGenerationMode) {
 			case VertexDataGenerationMode::vertex:
 				switch(generatorVertexFormat.windingOrder()) {
 					case VertexWindingOrder::cw:
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = normal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = centerNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = normal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = nextNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = centerNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = normal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 6) = normal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 7) = centerNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 8) = nextNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 9) = nextNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 10) = centerNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 11) = nextNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = normal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = centerNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = normal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = nextNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = centerNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = normal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 6) = normal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 7) = centerNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 8) = nextNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 9) = nextNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 10) = centerNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 11) = nextNormal;
 						buffer += stride * 12;
 						break;
 					default:
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = normal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = normal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = centerNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = nextNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = normal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = centerNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 6) = normal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 7) = nextNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 8) = centerNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 9) = nextNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 10) = nextNormal;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 11) = centerNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = normal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = normal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = centerNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = nextNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = normal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = centerNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 6) = normal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 7) = nextNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 8) = centerNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 9) = nextNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 10) = nextNormal;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 11) = centerNormal;
 						buffer += stride * 12;
 						break;
 				}
 				break;
 			case VertexDataGenerationMode::element:
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = normal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = normal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = nextNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = nextNormal;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = centerNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = normal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = normal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = nextNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = nextNormal;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = centerNormal;
 				buffer += stride * 5;
 				break;
 			default:
@@ -669,7 +669,7 @@ void TrailVertexGenerator::generateTextureCoord(unsigned char* buffer, const Ver
 	ParticleTrailRendererSettings::TextureRotation textureRotation = trailSettings.textureRotation;
 	float uvFactor = static_cast<float>(trailSettings.textureUVFactor);
 
-	math::vector2<float> textureCoords[5];
+	math::Vector2<float> textureCoords[5];
 
 	std::size_t stride = attribute.byteStride;
 	buffer += attribute.byteOffset;
@@ -698,32 +698,32 @@ void TrailVertexGenerator::generateTextureCoord(unsigned char* buffer, const Ver
 
 		switch(textureRotation) {
 			case ParticleTrailRendererSettings::TextureRotation::left:
-				textureCoords[0] = math::vector2<float>(uvIndex, 1.0f);
-				textureCoords[1] = math::vector2<float>(uvIndex, 0.0f);
-				textureCoords[2] = math::vector2<float>(nextUvIndex, 1.0f);
-				textureCoords[3] = math::vector2<float>(nextUvIndex, 0.0f);
-				textureCoords[4] = math::vector2<float>((uvIndex + nextUvIndex) * 0.5f, 0.5f);
+				textureCoords[0] = math::Vector2<float>(uvIndex, 1.0f);
+				textureCoords[1] = math::Vector2<float>(uvIndex, 0.0f);
+				textureCoords[2] = math::Vector2<float>(nextUvIndex, 1.0f);
+				textureCoords[3] = math::Vector2<float>(nextUvIndex, 0.0f);
+				textureCoords[4] = math::Vector2<float>((uvIndex + nextUvIndex) * 0.5f, 0.5f);
 				break;
 			case ParticleTrailRendererSettings::TextureRotation::down:
-				textureCoords[0] = math::vector2<float>(1.0f, 1.0f - uvIndex);
-				textureCoords[1] = math::vector2<float>(0.0f, 1.0f - uvIndex);
-				textureCoords[2] = math::vector2<float>(1.0f, 1.0f - nextUvIndex);
-				textureCoords[3] = math::vector2<float>(0.0f, 1.0f - nextUvIndex);
-				textureCoords[4] = math::vector2<float>(0.5f, 1.0f - (uvIndex + nextUvIndex) * 0.5f);
+				textureCoords[0] = math::Vector2<float>(1.0f, 1.0f - uvIndex);
+				textureCoords[1] = math::Vector2<float>(0.0f, 1.0f - uvIndex);
+				textureCoords[2] = math::Vector2<float>(1.0f, 1.0f - nextUvIndex);
+				textureCoords[3] = math::Vector2<float>(0.0f, 1.0f - nextUvIndex);
+				textureCoords[4] = math::Vector2<float>(0.5f, 1.0f - (uvIndex + nextUvIndex) * 0.5f);
 				break;
 			case ParticleTrailRendererSettings::TextureRotation::right:
-				textureCoords[0] = math::vector2<float>(1.0f - uvIndex, 0.0f);
-				textureCoords[1] = math::vector2<float>(1.0f - uvIndex, 1.0f);
-				textureCoords[2] = math::vector2<float>(1.0f - nextUvIndex, 0.0f);
-				textureCoords[3] = math::vector2<float>(1.0f - nextUvIndex, 1.0f);
-				textureCoords[4] = math::vector2<float>(1.0f - (uvIndex + nextUvIndex) * 0.5f, 0.5f);
+				textureCoords[0] = math::Vector2<float>(1.0f - uvIndex, 0.0f);
+				textureCoords[1] = math::Vector2<float>(1.0f - uvIndex, 1.0f);
+				textureCoords[2] = math::Vector2<float>(1.0f - nextUvIndex, 0.0f);
+				textureCoords[3] = math::Vector2<float>(1.0f - nextUvIndex, 1.0f);
+				textureCoords[4] = math::Vector2<float>(1.0f - (uvIndex + nextUvIndex) * 0.5f, 0.5f);
 				break;
 			default:
-				textureCoords[0] = math::vector2<float>(0.0f, uvIndex);
-				textureCoords[1] = math::vector2<float>(1.0f, uvIndex);
-				textureCoords[2] = math::vector2<float>(0.0f, nextUvIndex);
-				textureCoords[3] = math::vector2<float>(1.0f, nextUvIndex);
-				textureCoords[4] = math::vector2<float>(0.5f, (uvIndex + nextUvIndex) * 0.5f);
+				textureCoords[0] = math::Vector2<float>(0.0f, uvIndex);
+				textureCoords[1] = math::Vector2<float>(1.0f, uvIndex);
+				textureCoords[2] = math::Vector2<float>(0.0f, nextUvIndex);
+				textureCoords[3] = math::Vector2<float>(1.0f, nextUvIndex);
+				textureCoords[4] = math::Vector2<float>(0.5f, (uvIndex + nextUvIndex) * 0.5f);
 				break;
 		}
 
@@ -731,33 +731,33 @@ void TrailVertexGenerator::generateTextureCoord(unsigned char* buffer, const Ver
 			case VertexDataGenerationMode::vertex: {
 				switch(generatorVertexFormat.windingOrder()) {
 					case VertexWindingOrder::cw:
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = textureCoords[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = textureCoords[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = textureCoords[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = textureCoords[2];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = textureCoords[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = textureCoords[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 6) = textureCoords[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 7) = textureCoords[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 8) = textureCoords[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 9) = textureCoords[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 10) = textureCoords[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 11) = textureCoords[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = textureCoords[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = textureCoords[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = textureCoords[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = textureCoords[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = textureCoords[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = textureCoords[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 6) = textureCoords[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 7) = textureCoords[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 8) = textureCoords[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 9) = textureCoords[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 10) = textureCoords[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 11) = textureCoords[2];
 						buffer += stride * 12;
 						break;
 					default:
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = textureCoords[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = textureCoords[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = textureCoords[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = textureCoords[2];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = textureCoords[0];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = textureCoords[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 6) = textureCoords[1];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 7) = textureCoords[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 8) = textureCoords[4];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 9) = textureCoords[3];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 10) = textureCoords[2];
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 11) = textureCoords[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = textureCoords[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = textureCoords[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = textureCoords[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = textureCoords[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = textureCoords[0];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = textureCoords[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 6) = textureCoords[1];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 7) = textureCoords[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 8) = textureCoords[4];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 9) = textureCoords[3];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 10) = textureCoords[2];
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 11) = textureCoords[4];
 						buffer += stride * 12;
 						break;
 				}
@@ -766,11 +766,11 @@ void TrailVertexGenerator::generateTextureCoord(unsigned char* buffer, const Ver
 			}
 
 			case VertexDataGenerationMode::element: {
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = textureCoords[0];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = textureCoords[1];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = textureCoords[2];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = textureCoords[3];
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = textureCoords[4];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = textureCoords[0];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = textureCoords[1];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = textureCoords[2];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = textureCoords[3];
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = textureCoords[4];
 				buffer += stride * 5;
 				break;
 			}
@@ -795,22 +795,22 @@ void TrailVertexGenerator::generateColorFloat(unsigned char* buffer, const Verte
 							continue;
 						}
 
-						math::vector4<float> color = generatorColors[s];
-						math::vector4<float> nextColor = generatorColors[s + 1];
-						math::vector4<float> centerColor = (color + nextColor) * 0.5f;
+						math::Vector4<float> color = generatorColors[s];
+						math::Vector4<float> nextColor = generatorColors[s + 1];
+						math::Vector4<float> centerColor = (color + nextColor) * 0.5f;
 
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 0) = color;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 1) = centerColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 2) = color;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 3) = nextColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 4) = centerColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 5) = color;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 6) = color;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 7) = centerColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 8) = nextColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 9) = nextColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 10) = centerColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 11) = nextColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 0) = color;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 1) = centerColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 2) = color;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 3) = nextColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 4) = centerColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 5) = color;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 6) = color;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 7) = centerColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 8) = nextColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 9) = nextColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 10) = centerColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 11) = nextColor;
 						buffer += stride * 12;
 					}
 					break;
@@ -820,22 +820,22 @@ void TrailVertexGenerator::generateColorFloat(unsigned char* buffer, const Verte
 							continue;
 						}
 
-						math::vector4<float> color = generatorColors[s];
-						math::vector4<float> nextColor = generatorColors[s + 1];
-						math::vector4<float> centerColor = (color + nextColor) * 0.5f;
+						math::Vector4<float> color = generatorColors[s];
+						math::Vector4<float> nextColor = generatorColors[s + 1];
+						math::Vector4<float> centerColor = (color + nextColor) * 0.5f;
 
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 0) = color;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 1) = color;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 2) = centerColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 3) = nextColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 4) = color;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 5) = centerColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 6) = color;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 7) = nextColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 8) = centerColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 9) = nextColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 10) = nextColor;
-						*reinterpret_cast<math::vector4<float>*>(buffer + stride * 11) = centerColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 0) = color;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 1) = color;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 2) = centerColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 3) = nextColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 4) = color;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 5) = centerColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 6) = color;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 7) = nextColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 8) = centerColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 9) = nextColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 10) = nextColor;
+						*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 11) = centerColor;
 						buffer += stride * 12;
 					}
 					break;
@@ -850,14 +850,14 @@ void TrailVertexGenerator::generateColorFloat(unsigned char* buffer, const Verte
 					continue;
 				}
 
-				math::vector4<float> color = generatorColors[s];
-				math::vector4<float> nextColor = generatorColors[s + 1];
+				math::Vector4<float> color = generatorColors[s];
+				math::Vector4<float> nextColor = generatorColors[s + 1];
 
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 0) = color;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 1) = color;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 2) = nextColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 3) = nextColor;
-				*reinterpret_cast<math::vector4<float>*>(buffer + stride * 4) = (color + nextColor) * 0.5f;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 0) = color;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 1) = color;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 2) = nextColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 3) = nextColor;
+				*reinterpret_cast<math::Vector4<float>*>(buffer + stride * 4) = (color + nextColor) * 0.5f;
 				buffer += stride * 5;
 			}
 
@@ -1060,22 +1060,22 @@ void TrailVertexGenerator::generateVelocity2d(unsigned char* buffer, const Verte
 							continue;
 						}
 
-						math::vector2<float> velocity(generatorVelocities[s]);
-						math::vector2<float> nextVelocity(generatorVelocities[s + 1]);
-						math::vector2<float> centerVelocity = (velocity + nextVelocity) * 0.5f;
+						math::Vector2<float> velocity(generatorVelocities[s]);
+						math::Vector2<float> nextVelocity(generatorVelocities[s + 1]);
+						math::Vector2<float> centerVelocity = (velocity + nextVelocity) * 0.5f;
 
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = velocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = centerVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = velocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = nextVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = centerVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = velocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 6) = velocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 7) = centerVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 8) = nextVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 9) = nextVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 10) = centerVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 11) = nextVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = velocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = centerVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = velocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = nextVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = centerVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = velocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 6) = velocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 7) = centerVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 8) = nextVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 9) = nextVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 10) = centerVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 11) = nextVelocity;
 						buffer += stride * 12;
 					}
 					break;
@@ -1085,22 +1085,22 @@ void TrailVertexGenerator::generateVelocity2d(unsigned char* buffer, const Verte
 							continue;
 						}
 
-						math::vector2<float> velocity(generatorVelocities[s]);
-						math::vector2<float> nextVelocity(generatorVelocities[s + 1]);
-						math::vector2<float> centerVelocity = (velocity + nextVelocity) * 0.5f;
+						math::Vector2<float> velocity(generatorVelocities[s]);
+						math::Vector2<float> nextVelocity(generatorVelocities[s + 1]);
+						math::Vector2<float> centerVelocity = (velocity + nextVelocity) * 0.5f;
 
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = velocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = velocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = centerVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = nextVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = velocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 5) = centerVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 6) = velocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 7) = nextVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 8) = centerVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 9) = nextVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 10) = nextVelocity;
-						*reinterpret_cast<math::vector2<float>*>(buffer + stride * 11) = centerVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = velocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = velocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = centerVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = nextVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = velocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 5) = centerVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 6) = velocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 7) = nextVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 8) = centerVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 9) = nextVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 10) = nextVelocity;
+						*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 11) = centerVelocity;
 						buffer += stride * 12;
 					}
 					break;
@@ -1115,14 +1115,14 @@ void TrailVertexGenerator::generateVelocity2d(unsigned char* buffer, const Verte
 					continue;
 				}
 
-				math::vector2<float> velocity(generatorVelocities[s]);
-				math::vector2<float> nextVelocity(generatorVelocities[s + 1]);
+				math::Vector2<float> velocity(generatorVelocities[s]);
+				math::Vector2<float> nextVelocity(generatorVelocities[s + 1]);
 
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 0) = velocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 1) = velocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 2) = nextVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 3) = nextVelocity;
-				*reinterpret_cast<math::vector2<float>*>(buffer + stride * 4) = (velocity + nextVelocity) * 0.5f;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 0) = velocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 1) = velocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 2) = nextVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 3) = nextVelocity;
+				*reinterpret_cast<math::Vector2<float>*>(buffer + stride * 4) = (velocity + nextVelocity) * 0.5f;
 				buffer += stride * 5;
 			}
 
@@ -1148,22 +1148,22 @@ void TrailVertexGenerator::generateVelocity3d(unsigned char* buffer, const Verte
 							continue;
 						}
 
-						math::vector3<float> velocity = generatorVelocities[s];
-						math::vector3<float> nextVelocity = generatorVelocities[s + 1];
-						math::vector3<float> centerVelocity = (velocity + nextVelocity) * 0.5f;
+						math::Vector3<float> velocity = generatorVelocities[s];
+						math::Vector3<float> nextVelocity = generatorVelocities[s + 1];
+						math::Vector3<float> centerVelocity = (velocity + nextVelocity) * 0.5f;
 
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = velocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = centerVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = velocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = nextVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = centerVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = velocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 6) = velocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 7) = centerVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 8) = nextVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 9) = nextVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 10) = centerVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 11) = nextVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = velocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = centerVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = velocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = nextVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = centerVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = velocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 6) = velocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 7) = centerVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 8) = nextVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 9) = nextVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 10) = centerVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 11) = nextVelocity;
 						buffer += stride * 12;
 					}
 					break;
@@ -1173,22 +1173,22 @@ void TrailVertexGenerator::generateVelocity3d(unsigned char* buffer, const Verte
 							continue;
 						}
 
-						math::vector3<float> velocity = generatorVelocities[s];
-						math::vector3<float> nextVelocity = generatorVelocities[s + 1];
-						math::vector3<float> centerVelocity = (velocity + nextVelocity) * 0.5f;
+						math::Vector3<float> velocity = generatorVelocities[s];
+						math::Vector3<float> nextVelocity = generatorVelocities[s + 1];
+						math::Vector3<float> centerVelocity = (velocity + nextVelocity) * 0.5f;
 
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = velocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = velocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = centerVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = nextVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = velocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 5) = centerVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 6) = velocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 7) = nextVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 8) = centerVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 9) = nextVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 10) = nextVelocity;
-						*reinterpret_cast<math::vector3<float>*>(buffer + stride * 11) = centerVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = velocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = velocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = centerVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = nextVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = velocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 5) = centerVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 6) = velocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 7) = nextVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 8) = centerVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 9) = nextVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 10) = nextVelocity;
+						*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 11) = centerVelocity;
 						buffer += stride * 12;
 					}
 					break;
@@ -1203,14 +1203,14 @@ void TrailVertexGenerator::generateVelocity3d(unsigned char* buffer, const Verte
 					continue;
 				}
 
-				math::vector3<float> velocity = generatorVelocities[s];
-				math::vector3<float> nextVelocity = generatorVelocities[s + 1];
+				math::Vector3<float> velocity = generatorVelocities[s];
+				math::Vector3<float> nextVelocity = generatorVelocities[s + 1];
 
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 0) = velocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 1) = velocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 2) = nextVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 3) = nextVelocity;
-				*reinterpret_cast<math::vector3<float>*>(buffer + stride * 4) = (velocity + nextVelocity) * 0.5f;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 0) = velocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 1) = velocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 2) = nextVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 3) = nextVelocity;
+				*reinterpret_cast<math::Vector3<float>*>(buffer + stride * 4) = (velocity + nextVelocity) * 0.5f;
 				buffer += stride * 5;
 			}
 

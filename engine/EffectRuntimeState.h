@@ -24,12 +24,12 @@ public:
 	std::uint32_t& particleIdCounter();
 	std::uint32_t particleIdCounter() const;
 
-	pcg32& rng();
+	Pcg32& rng();
 
 private:
 	ParticleCollectionMap stateParticleCollections;
 	ParticleEmissionStateMap stateParticleEmissionStates;
 	std::uint32_t stateParticleIdCounter = 0;
-	pcg32 stateRng;
+	Pcg32 stateRng;
 };
 }

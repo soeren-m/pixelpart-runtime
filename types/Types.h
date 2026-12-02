@@ -12,12 +12,12 @@
 namespace pixelpart {
 using int_t = std::int64_t;
 using float_t = double;
-using float2_t = math::vector2<double>;
-using float3_t = math::vector3<double>;
-using float4_t = math::vector4<double>;
-using matrix2_t = math::matrix2x2<double>;
-using matrix3_t = math::matrix3x3<double>;
-using matrix4_t = math::matrix4x4<double>;
+using float2_t = math::Vector2<double>;
+using float3_t = math::Vector3<double>;
+using float4_t = math::Vector4<double>;
+using matrix2_t = math::Matrix2x2<double>;
+using matrix3_t = math::Matrix3x3<double>;
+using matrix4_t = math::Matrix4x4<double>;
 
 int_t* valuePtr(int_t& v);
 float_t* valuePtr(float_t& v);

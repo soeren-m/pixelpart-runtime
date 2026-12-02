@@ -6,12 +6,12 @@
 namespace pixelpart {
 namespace math {
 template <typename T>
-struct vector2;
+struct Vector2;
 template <typename T>
-struct vector3;
+struct Vector3;
 
 template <typename T>
-struct vector4 {
+struct Vector4 {
 	using ValueType = T;
 
 	T x = T(0);
@@ -19,13 +19,13 @@ struct vector4 {
 	T z = T(0);
 	T w = T(0);
 
-	constexpr vector4() = default;
+	constexpr Vector4() = default;
 
-	constexpr vector4(T vx, T vy, T vz, T vw) : x(vx), y(vy), z(vz), w(vw) {
+	constexpr Vector4(T vx, T vy, T vz, T vw) : x(vx), y(vy), z(vz), w(vw) {
 
 	}
 	template <typename U1, typename U2, typename U3, typename U4>
-	constexpr vector4(U1 vx, U2 vy, U3 vz, U4 vw) :
+	constexpr Vector4(U1 vx, U2 vy, U3 vz, U4 vw) :
 		x(static_cast<T>(vx)),
 		y(static_cast<T>(vy)),
 		z(static_cast<T>(vz)),
@@ -33,13 +33,13 @@ struct vector4 {
 
 	}
 
-	constexpr explicit vector4(T s) : x(s), y(s), z(s), w(s) {
+	constexpr explicit Vector4(T s) : x(s), y(s), z(s), w(s) {
 
 	}
 
-	constexpr vector4(const vector4<T>& v) = default;
+	constexpr Vector4(const Vector4<T>& v) = default;
 	template <typename U>
-	constexpr explicit vector4(const vector4<U>& v) :
+	constexpr explicit Vector4(const Vector4<U>& v) :
 		x(static_cast<T>(v.x)),
 		y(static_cast<T>(v.y)),
 		z(static_cast<T>(v.z)),
@@ -47,7 +47,7 @@ struct vector4 {
 
 	}
 	template <typename U1, typename U2, typename U3>
-	constexpr vector4(const vector2<U1>& v, U2 vz, U3 vw) :
+	constexpr Vector4(const Vector2<U1>& v, U2 vz, U3 vw) :
 		x(static_cast<T>(v.x)),
 		y(static_cast<T>(v.y)),
 		z(static_cast<T>(vz)),
@@ -55,7 +55,7 @@ struct vector4 {
 
 	}
 	template <typename U1, typename U2>
-	constexpr vector4(const vector3<U1>& v, U2 vw) :
+	constexpr Vector4(const Vector3<U1>& v, U2 vw) :
 		x(static_cast<T>(v.x)),
 		y(static_cast<T>(v.y)),
 		z(static_cast<T>(v.z)),
@@ -63,10 +63,10 @@ struct vector4 {
 
 	}
 
-	vector4<T>& operator=(const vector4<T>& v) = default;
+	Vector4<T>& operator=(const Vector4<T>& v) = default;
 
 	template <typename U>
-	vector4<T>& operator=(const vector4<U>& v) {
+	Vector4<T>& operator=(const Vector4<U>& v) {
 		x = static_cast<T>(v.x);
 		y = static_cast<T>(v.y);
 		z = static_cast<T>(v.z);
@@ -103,7 +103,7 @@ struct vector4 {
 	}
 
 	template <typename U>
-	vector4<T>& operator+=(const vector4<U>& v) {
+	Vector4<T>& operator+=(const Vector4<U>& v) {
 		x += static_cast<T>(v.x);
 		y += static_cast<T>(v.y);
 		z += static_cast<T>(v.z);
@@ -112,7 +112,7 @@ struct vector4 {
 		return *this;
 	}
 	template <typename U>
-	vector4<T>& operator+=(U s) {
+	Vector4<T>& operator+=(U s) {
 		x += static_cast<T>(s);
 		y += static_cast<T>(s);
 		z += static_cast<T>(s);
@@ -122,7 +122,7 @@ struct vector4 {
 	}
 
 	template <typename U>
-	vector4<T>& operator-=(const vector4<U>& v) {
+	Vector4<T>& operator-=(const Vector4<U>& v) {
 		x -= static_cast<T>(v.x);
 		y -= static_cast<T>(v.y);
 		z -= static_cast<T>(v.z);
@@ -131,7 +131,7 @@ struct vector4 {
 		return *this;
 	}
 	template <typename U>
-	vector4<T>& operator-=(U s) {
+	Vector4<T>& operator-=(U s) {
 		x -= static_cast<T>(s);
 		y -= static_cast<T>(s);
 		z -= static_cast<T>(s);
@@ -141,7 +141,7 @@ struct vector4 {
 	}
 
 	template <typename U>
-	vector4<T>& operator*=(const vector4<U>& v) {
+	Vector4<T>& operator*=(const Vector4<U>& v) {
 		x *= static_cast<T>(v.x);
 		y *= static_cast<T>(v.y);
 		z *= static_cast<T>(v.z);
@@ -150,7 +150,7 @@ struct vector4 {
 		return *this;
 	}
 	template <typename U>
-	vector4<T>& operator*=(U s) {
+	Vector4<T>& operator*=(U s) {
 		x *= static_cast<T>(s);
 		y *= static_cast<T>(s);
 		z *= static_cast<T>(s);
@@ -160,7 +160,7 @@ struct vector4 {
 	}
 
 	template <typename U>
-	vector4<T>& operator/=(const vector4<U>& v) {
+	Vector4<T>& operator/=(const Vector4<U>& v) {
 		x /= static_cast<T>(v.x);
 		y /= static_cast<T>(v.y);
 		z /= static_cast<T>(v.z);
@@ -169,7 +169,7 @@ struct vector4 {
 		return *this;
 	}
 	template <typename U>
-	vector4<T>& operator/=(U s) {
+	Vector4<T>& operator/=(U s) {
 		x /= static_cast<T>(s);
 		y /= static_cast<T>(s);
 		z /= static_cast<T>(s);
@@ -180,12 +180,12 @@ struct vector4 {
 };
 
 template <typename T>
-vector4<T> operator+(const vector4<T>& v) {
+Vector4<T> operator+(const Vector4<T>& v) {
 	return v;
 }
 template <typename T>
-vector4<T> operator-(const vector4<T>& v) {
-	return vector4<T>(
+Vector4<T> operator-(const Vector4<T>& v) {
+	return Vector4<T>(
 		-v.x,
 		-v.y,
 		-v.z,
@@ -193,24 +193,24 @@ vector4<T> operator-(const vector4<T>& v) {
 }
 
 template <typename T>
-vector4<T> operator+(const vector4<T>& v1, const vector4<T>& v2) {
-	return vector4<T>(
+Vector4<T> operator+(const Vector4<T>& v1, const Vector4<T>& v2) {
+	return Vector4<T>(
 		v1.x + v2.x,
 		v1.y + v2.y,
 		v1.z + v2.z,
 		v1.w + v2.w);
 }
 template <typename T>
-vector4<T> operator+(const vector4<T>& v, T s) {
-	return vector4<T>(
+Vector4<T> operator+(const Vector4<T>& v, T s) {
+	return Vector4<T>(
 		v.x + s,
 		v.y + s,
 		v.z + s,
 		v.w + s);
 }
 template <typename T>
-vector4<T> operator+(T s, const vector4<T>& v) {
-	return vector4<T>(
+Vector4<T> operator+(T s, const Vector4<T>& v) {
+	return Vector4<T>(
 		s + v.x,
 		s + v.y,
 		s + v.z,
@@ -218,24 +218,24 @@ vector4<T> operator+(T s, const vector4<T>& v) {
 }
 
 template <typename T>
-vector4<T> operator-(const vector4<T>& v1, const vector4<T>& v2) {
-	return vector4<T>(
+Vector4<T> operator-(const Vector4<T>& v1, const Vector4<T>& v2) {
+	return Vector4<T>(
 		v1.x - v2.x,
 		v1.y - v2.y,
 		v1.z - v2.z,
 		v1.w - v2.w);
 }
 template <typename T>
-vector4<T> operator-(const vector4<T>& v, T s) {
-	return vector4<T>(
+Vector4<T> operator-(const Vector4<T>& v, T s) {
+	return Vector4<T>(
 		v.x - s,
 		v.y - s,
 		v.z - s,
 		v.w - s);
 }
 template <typename T>
-vector4<T> operator-(T s, const vector4<T>& v) {
-	return vector4<T>(
+Vector4<T> operator-(T s, const Vector4<T>& v) {
+	return Vector4<T>(
 		s - v.x,
 		s - v.y,
 		s - v.z,
@@ -243,24 +243,24 @@ vector4<T> operator-(T s, const vector4<T>& v) {
 }
 
 template <typename T>
-vector4<T> operator*(const vector4<T>& v1, const vector4<T>& v2) {
-	return vector4<T>(
+Vector4<T> operator*(const Vector4<T>& v1, const Vector4<T>& v2) {
+	return Vector4<T>(
 		v1.x * v2.x,
 		v1.y * v2.y,
 		v1.z * v2.z,
 		v1.w * v2.w);
 }
 template <typename T>
-vector4<T> operator*(const vector4<T>& v, T s) {
-	return vector4<T>(
+Vector4<T> operator*(const Vector4<T>& v, T s) {
+	return Vector4<T>(
 		v.x * s,
 		v.y * s,
 		v.z * s,
 		v.w * s);
 }
 template <typename T>
-vector4<T> operator*(T s, const vector4<T>& v) {
-	return vector4<T>(
+Vector4<T> operator*(T s, const Vector4<T>& v) {
+	return Vector4<T>(
 		s * v.x,
 		s * v.y,
 		s * v.z,
@@ -268,24 +268,24 @@ vector4<T> operator*(T s, const vector4<T>& v) {
 }
 
 template <typename T>
-vector4<T> operator/(const vector4<T>& v1, const vector4<T>& v2) {
-	return vector4<T>(
+Vector4<T> operator/(const Vector4<T>& v1, const Vector4<T>& v2) {
+	return Vector4<T>(
 		v1.x / v2.x,
 		v1.y / v2.y,
 		v1.z / v2.z,
 		v1.w / v2.w);
 }
 template <typename T>
-vector4<T> operator/(const vector4<T>& v, T s) {
-	return vector4<T>(
+Vector4<T> operator/(const Vector4<T>& v, T s) {
+	return Vector4<T>(
 		v.x / s,
 		v.y / s,
 		v.z / s,
 		v.w / s);
 }
 template <typename T>
-vector4<T> operator/(T s, const vector4<T>& v) {
-	return vector4<T>(
+Vector4<T> operator/(T s, const Vector4<T>& v) {
+	return Vector4<T>(
 		s / v.x,
 		s / v.y,
 		s / v.z,
@@ -293,19 +293,19 @@ vector4<T> operator/(T s, const vector4<T>& v) {
 }
 
 template <typename T>
-bool operator==(const vector4<T>& v1, const vector4<T>& v2) {
+bool operator==(const Vector4<T>& v1, const Vector4<T>& v2) {
 	return v1.x == v2.x &&
 		v1.y == v2.y &&
 		v1.z == v2.z &&
 		v1.w == v2.w;
 }
 template <typename T>
-bool operator!=(const vector4<T>& v1, const vector4<T>& v2) {
+bool operator!=(const Vector4<T>& v1, const Vector4<T>& v2) {
 	return !(v1 == v2);
 }
 
 template <typename T>
-void to_json(nlohmann::ordered_json& j, const vector4<T>& v) {
+void to_json(nlohmann::ordered_json& j, const Vector4<T>& v) {
 	j = nlohmann::ordered_json{
 		{ "x", v.x },
 		{ "y", v.y },
@@ -314,7 +314,7 @@ void to_json(nlohmann::ordered_json& j, const vector4<T>& v) {
 	};
 }
 template <typename T>
-void from_json(const nlohmann::ordered_json& j, vector4<T>& v) {
+void from_json(const nlohmann::ordered_json& j, Vector4<T>& v) {
 	if(j.is_number()) {
 		v.x = j.get<T>();
 		v.y = T(0);

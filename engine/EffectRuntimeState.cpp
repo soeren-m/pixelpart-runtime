@@ -55,7 +55,7 @@ std::uint32_t EffectRuntimeState::particleIdCounter() const {
 	return stateParticleIdCounter;
 }
 
-pcg32& EffectRuntimeState::rng() {
+Pcg32& EffectRuntimeState::rng() {
 	return stateRng;
 }
 }

@@ -4,11 +4,11 @@
 #include <limits>
 
 namespace pixelpart {
-class pcg32 {
+class Pcg32 {
 public:
 	using result_type = std::uint32_t;
 
-	constexpr pcg32(std::uint64_t initstate = 0x853c49e6748fea9bULL, std::uint64_t initseq = 0xda3e39cb94b95bdbULL) {
+	constexpr Pcg32(std::uint64_t initstate = 0x853c49e6748fea9bULL, std::uint64_t initseq = 0xda3e39cb94b95bdbULL) {
 		seed(initstate, initseq);
 	}
 

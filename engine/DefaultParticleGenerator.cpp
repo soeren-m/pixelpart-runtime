@@ -311,7 +311,7 @@ std::uint32_t DefaultParticleGenerator::initializeParticles(std::uint32_t numPar
 	ParticleCollection::WritePtr particles = particleCollection.writePtr();
 	std::uint32_t particleCount = particleCollection.count();
 
-	pcg32& rng = state.rng();
+	Pcg32& rng = state.rng();
 	std::uint32_t& idCounter = state.particleIdCounter();
 
 	for(std::uint32_t addIndex = 0; addIndex < numParticlesToAdd; addIndex++) {

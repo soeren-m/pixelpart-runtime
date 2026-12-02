@@ -34,7 +34,7 @@ protected:
 		ColorUByte() = default;
 
 		template <typename T>
-		ColorUByte(const math::vector4<T>& rgba) :
+		ColorUByte(const math::Vector4<T>& rgba) :
 			r(static_cast<std::uint8_t>(math::clamp(rgba.x * T(255), T(0), T(255)))),
 			g(static_cast<std::uint8_t>(math::clamp(rgba.y * T(255), T(0), T(255)))),
 			b(static_cast<std::uint8_t>(math::clamp(rgba.z * T(255), T(0), T(255)))),

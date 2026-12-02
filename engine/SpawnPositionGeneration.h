@@ -15,5 +15,5 @@ float3_t generateParticleSpawnPosition(
 	const std::uint32_t gridSize[],
 	const Polyline& path,
 	std::uint32_t& gridIndex,
-	pcg32& rng);
+	Pcg32& rng);
 }

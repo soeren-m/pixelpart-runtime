@@ -14,16 +14,16 @@
 namespace pixelpart {
 namespace math {
 template <typename T>
-matrix4x4<T> translationMatrix(const vector3<T>& v) {
-	matrix4x4<T> result(T(1));
-	result[3] = vector4<T>(v.x, v.y, v.z, T(1));
+Matrix4x4<T> translationMatrix(const Vector3<T>& v) {
+	Matrix4x4<T> result(T(1));
+	result[3] = Vector4<T>(v.x, v.y, v.z, T(1));
 
 	return result;
 }
 
 template <typename T>
-matrix4x4<T> scalingMatrix(const vector3<T>& v) {
-	matrix4x4<T> result(T(1));
+Matrix4x4<T> scalingMatrix(const Vector3<T>& v) {
+	Matrix4x4<T> result(T(1));
 	result[0][0] = v.x;
 	result[1][1] = v.y;
 	result[2][2] = v.z;
@@ -32,13 +32,13 @@ matrix4x4<T> scalingMatrix(const vector3<T>& v) {
 }
 
 template <typename T>
-matrix4x4<T> angleAxisRotationMatrix(T angle, const vector3<T>& axis) {
+Matrix4x4<T> angleAxisRotationMatrix(T angle, const Vector3<T>& axis) {
 	T c = std::cos(angle);
 	T s = std::sin(angle);
 
-	vector3<T> a = normalize(axis);
+	Vector3<T> a = normalize(axis);
 
-	matrix4x4<T> result;
+	Matrix4x4<T> result;
 	result[0][0] = c + (T(1) - c) * a.x * a.x;
 	result[0][1] = (T(1) - c) * a.x * a.y + s * a.z;
 	result[0][2] = (T(1) - c) * a.x * a.z - s * a.y;
@@ -54,13 +54,13 @@ matrix4x4<T> angleAxisRotationMatrix(T angle, const vector3<T>& axis) {
 	result[2][2] = c + (T(1) - c) * a.z * a.z;
 	result[2][3] = T(0);
 
-	result[3] = vector4<T>(0, 0, 0, 1);
+	result[3] = Vector4<T>(0, 0, 0, 1);
 
 	return result;
 }
 
 template <typename T>
-matrix4x4<T> quaternionRotationMatrix(const quaternion<T>& q) {
+Matrix4x4<T> quaternionRotationMatrix(const Quaternion<T>& q) {
 	T qxx(q.x * q.x);
 	T qyy(q.y * q.y);
 	T qzz(q.z * q.z);
@@ -71,7 +71,7 @@ matrix4x4<T> quaternionRotationMatrix(const quaternion<T>& q) {
 	T qwy(q.w * q.y);
 	T qwz(q.w * q.z);
 
-	matrix4x4<T> result;
+	Matrix4x4<T> result;
 	result[0][0] = T(1) - T(2) * (qyy + qzz);
 	result[0][1] = T(2) * (qxy + qwz);
 	result[0][2] = T(2) * (qxz - qwy);
@@ -87,13 +87,13 @@ matrix4x4<T> quaternionRotationMatrix(const quaternion<T>& q) {
 	result[2][2] = T(1) - T(2) * (qxx + qyy);
 	result[2][3] = T(0);
 
-	result[3] = vector4<T>(0, 0, 0, 1);
+	result[3] = Vector4<T>(0, 0, 0, 1);
 
 	return result;
 }
 
 template <typename T>
-matrix4x4<T> yawPitchRollRotationMatrix(T yaw, T pitch, T roll) {
+Matrix4x4<T> yawPitchRollRotationMatrix(T yaw, T pitch, T roll) {
 	T cosYaw = std::cos(yaw);
 	T sinYaw = std::sin(yaw);
 	T cosPitch = std::cos(pitch);
@@ -101,7 +101,7 @@ matrix4x4<T> yawPitchRollRotationMatrix(T yaw, T pitch, T roll) {
 	T cosRoll = std::cos(roll);
 	T sinRoll = std::sin(roll);
 
-	matrix4x4<T> result;
+	Matrix4x4<T> result;
 	result[0][0] = cosYaw * cosRoll + sinYaw * sinPitch * sinRoll;
 	result[0][1] = sinRoll * cosPitch;
 	result[0][2] = -sinYaw * cosRoll + cosYaw * sinPitch * sinRoll;
@@ -117,16 +117,16 @@ matrix4x4<T> yawPitchRollRotationMatrix(T yaw, T pitch, T roll) {
 	result[2][2] = cosYaw * cosPitch;
 	result[2][3] = T(0);
 
-	result[3] = vector4<T>(0, 0, 0, 1);
+	result[3] = Vector4<T>(0, 0, 0, 1);
 
 	return result;
 }
 
 template <typename T>
-quaternion<T> angleAxisQuaternion(T angle, const vector3<T>& axis) {
+Quaternion<T> angleAxisQuaternion(T angle, const Vector3<T>& axis) {
 	T s = std::sin(angle * T(0.5));
 
-	return quaternion<T>(
+	return Quaternion<T>(
 		axis.x * s,
 		axis.y * s,
 		axis.z * s,
@@ -134,29 +134,29 @@ quaternion<T> angleAxisQuaternion(T angle, const vector3<T>& axis) {
 }
 
 template <typename T>
-quaternion<T> rotationQuaternion(const vector3<T>& from, const vector3<T>& to) {
+Quaternion<T> rotationQuaternion(const Vector3<T>& from, const Vector3<T>& to) {
 	T epsilon = std::numeric_limits<T>::epsilon();
 
 	T cosTheta = dot(from, to);
 	if(cosTheta >= T(1) - epsilon) {
-		return quaternion<T>();
+		return Quaternion<T>();
 	}
 
 	if(cosTheta < T(-1) + epsilon) {
-		vector3<T> axis = cross(vector3<T>(0, 0, 1), from);
+		Vector3<T> axis = cross(Vector3<T>(0, 0, 1), from);
 		if(lengthSquared(axis) < epsilon) {
-			axis = cross(vector3<T>(1, 0, 0), from);
+			axis = cross(Vector3<T>(1, 0, 0), from);
 		}
 
 		return angleAxisQuaternion(T(pi), normalize(axis));
 	}
 
-	vector3<T> axis = cross(from, to);
+	Vector3<T> axis = cross(from, to);
 
 	T s = std::sqrt((T(1) + cosTheta) * T(2));
 	T invs = T(1) / s;
 
-	return quaternion<T>(
+	return Quaternion<T>(
 		axis.x * invs,
 		axis.y * invs,
 		axis.z * invs,
@@ -164,12 +164,12 @@ quaternion<T> rotationQuaternion(const vector3<T>& from, const vector3<T>& to) {
 }
 
 template <typename T>
-matrix3x3<T> lookAtMatrix(const vector3<T>& direction, const vector3<T>& worldUp) {
-	vector3<T> forward = normalize(direction);
-	vector3<T> right = normalize(cross(forward, worldUp));
-	vector3<T> up = cross(right, forward);
+Matrix3x3<T> lookAtMatrix(const Vector3<T>& direction, const Vector3<T>& worldUp) {
+	Vector3<T> forward = normalize(direction);
+	Vector3<T> right = normalize(cross(forward, worldUp));
+	Vector3<T> up = cross(right, forward);
 
-	matrix3x3<T> result(T(1));
+	Matrix3x3<T> result(T(1));
 	result[0][0] = right.x;
 	result[1][0] = right.y;
 	result[2][0] = right.z;
@@ -184,12 +184,12 @@ matrix3x3<T> lookAtMatrix(const vector3<T>& direction, const vector3<T>& worldUp
 }
 
 template <typename T>
-matrix4x4<T> lookAtMatrix(const vector3<T>& eye, const vector3<T>& center, const vector3<T>& worldUp) {
-	vector3<T> forward = normalize(center - eye);
-	vector3<T> right = normalize(cross(forward, worldUp));
-	vector3<T> up = cross(right, forward);
+Matrix4x4<T> lookAtMatrix(const Vector3<T>& eye, const Vector3<T>& center, const Vector3<T>& worldUp) {
+	Vector3<T> forward = normalize(center - eye);
+	Vector3<T> right = normalize(cross(forward, worldUp));
+	Vector3<T> up = cross(right, forward);
 
-	matrix4x4<T> result(T(1));
+	Matrix4x4<T> result(T(1));
 	result[0][0] = right.x;
 	result[1][0] = right.y;
 	result[2][0] = right.z;
@@ -207,7 +207,7 @@ matrix4x4<T> lookAtMatrix(const vector3<T>& eye, const vector3<T>& center, const
 }
 
 template <typename T>
-matrix4x4<T> normalizeTransformationMatrix(const matrix4x4<T>& m) {
+Matrix4x4<T> normalizeTransformationMatrix(const Matrix4x4<T>& m) {
 	constexpr T epsilon = 0.000001;
 
 	T sx = length(m[0]);
@@ -219,7 +219,7 @@ matrix4x4<T> normalizeTransformationMatrix(const matrix4x4<T>& m) {
 		sz = 1.0;
 	}
 
-	matrix4x4<T> result = m;
+	Matrix4x4<T> result = m;
 	result[0] /= sx;
 	result[1] /= sy;
 	result[2] /= sz;
@@ -228,12 +228,12 @@ matrix4x4<T> normalizeTransformationMatrix(const matrix4x4<T>& m) {
 }
 
 template <typename T>
-vector3<T> extractTranslation(const matrix4x4<T>& m) {
-	return vector3<T>(m[3].x, m[3].y, m[3].z);
+Vector3<T> extractTranslation(const Matrix4x4<T>& m) {
+	return Vector3<T>(m[3].x, m[3].y, m[3].z);
 }
 
 template <typename T>
-void extractYawPitchRoll(const matrix4x4<T>& m, T& yaw, T& pitch, T& roll) {
+void extractYawPitchRoll(const Matrix4x4<T>& m, T& yaw, T& pitch, T& roll) {
 	T t1 = std::atan2(m[2][0], m[2][2]);
 	T c2 = std::sqrt(m[0][1] * m[0][1] + m[1][1] * m[1][1]);
 	T t2 = std::atan2(-m[2][1], c2);

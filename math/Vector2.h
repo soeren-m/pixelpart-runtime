@@ -6,57 +6,57 @@
 namespace pixelpart {
 namespace math {
 template <typename T>
-struct vector3;
+struct Vector3;
 template <typename T>
-struct vector4;
+struct Vector4;
 
 template <typename T>
-struct vector2 {
+struct Vector2 {
 	using ValueType = T;
 
 	T x = T(0);
 	T y = T(0);
 
-	constexpr vector2() = default;
+	constexpr Vector2() = default;
 
-	constexpr vector2(T vx, T vy) : x(vx), y(vy) {
+	constexpr Vector2(T vx, T vy) : x(vx), y(vy) {
 
 	}
 	template <typename U1, typename U2>
-	constexpr vector2(U1 vx, U2 vy) :
+	constexpr Vector2(U1 vx, U2 vy) :
 		x(static_cast<T>(vx)),
 		y(static_cast<T>(vy)) {
 
 	}
 
-	constexpr explicit vector2(T s) : x(s), y(s) {
+	constexpr explicit Vector2(T s) : x(s), y(s) {
 
 	}
 
-	constexpr vector2(const vector2<T>& v) = default;
+	constexpr Vector2(const Vector2<T>& v) = default;
 	template <typename U>
-	constexpr explicit vector2(const vector2<U>& v) :
+	constexpr explicit Vector2(const Vector2<U>& v) :
 		x(static_cast<T>(v.x)),
 		y(static_cast<T>(v.y)) {
 
 	}
 	template <typename U>
-	constexpr explicit vector2(const vector3<U>& v) :
+	constexpr explicit Vector2(const Vector3<U>& v) :
 		x(static_cast<T>(v.x)),
 		y(static_cast<T>(v.y)) {
 
 	}
 	template <typename U>
-	constexpr explicit vector2(const vector4<U>& v) :
+	constexpr explicit Vector2(const Vector4<U>& v) :
 		x(static_cast<T>(v.x)),
 		y(static_cast<T>(v.y)) {
 
 	}
 
-	vector2<T>& operator=(const vector2<T>& v) = default;
+	Vector2<T>& operator=(const Vector2<T>& v) = default;
 
 	template <typename U>
-	vector2<T>& operator=(const vector2<U>& v) {
+	Vector2<T>& operator=(const Vector2<U>& v) {
 		x = static_cast<T>(v.x);
 		y = static_cast<T>(v.y);
 
@@ -83,14 +83,14 @@ struct vector2 {
 	}
 
 	template <typename U>
-	vector2<T>& operator+=(const vector2<U>& v) {
+	Vector2<T>& operator+=(const Vector2<U>& v) {
 		x += static_cast<T>(v.x);
 		y += static_cast<T>(v.y);
 
 		return *this;
 	}
 	template <typename U>
-	vector2<T>& operator+=(U s) {
+	Vector2<T>& operator+=(U s) {
 		x += static_cast<T>(s);
 		y += static_cast<T>(s);
 
@@ -98,14 +98,14 @@ struct vector2 {
 	}
 
 	template <typename U>
-	vector2<T>& operator-=(const vector2<U>& v) {
+	Vector2<T>& operator-=(const Vector2<U>& v) {
 		x -= static_cast<T>(v.x);
 		y -= static_cast<T>(v.y);
 
 		return *this;
 	}
 	template <typename U>
-	vector2<T>& operator-=(U s) {
+	Vector2<T>& operator-=(U s) {
 		x -= static_cast<T>(s);
 		y -= static_cast<T>(s);
 
@@ -113,14 +113,14 @@ struct vector2 {
 	}
 
 	template <typename U>
-	vector2<T>& operator*=(const vector2<U>& v) {
+	Vector2<T>& operator*=(const Vector2<U>& v) {
 		x *= static_cast<T>(v.x);
 		y *= static_cast<T>(v.y);
 
 		return *this;
 	}
 	template <typename U>
-	vector2<T>& operator*=(U s) {
+	Vector2<T>& operator*=(U s) {
 		x *= static_cast<T>(s);
 		y *= static_cast<T>(s);
 
@@ -128,14 +128,14 @@ struct vector2 {
 	}
 
 	template <typename U>
-	vector2<T>& operator/=(const vector2<U>& v) {
+	Vector2<T>& operator/=(const Vector2<U>& v) {
 		x /= static_cast<T>(v.x);
 		y /= static_cast<T>(v.y);
 
 		return *this;
 	}
 	template <typename U>
-	vector2<T>& operator/=(U s) {
+	Vector2<T>& operator/=(U s) {
 		x /= static_cast<T>(s);
 		y /= static_cast<T>(s);
 
@@ -144,111 +144,111 @@ struct vector2 {
 };
 
 template <typename T>
-vector2<T> operator+(const vector2<T>& v) {
+Vector2<T> operator+(const Vector2<T>& v) {
 	return v;
 }
 template <typename T>
-vector2<T> operator-(const vector2<T>& v) {
-	return vector2<T>(
+Vector2<T> operator-(const Vector2<T>& v) {
+	return Vector2<T>(
 		-v.x,
 		-v.y);
 }
 
 template <typename T>
-vector2<T> operator+(const vector2<T>& v1, const vector2<T>& v2) {
-	return vector2<T>(
+Vector2<T> operator+(const Vector2<T>& v1, const Vector2<T>& v2) {
+	return Vector2<T>(
 		v1.x + v2.x,
 		v1.y + v2.y);
 }
 template <typename T>
-vector2<T> operator+(const vector2<T>& v, T s) {
-	return vector2<T>(
+Vector2<T> operator+(const Vector2<T>& v, T s) {
+	return Vector2<T>(
 		v.x + s,
 		v.y + s);
 }
 template <typename T>
-vector2<T> operator+(T s, const vector2<T>& v) {
-	return vector2<T>(
+Vector2<T> operator+(T s, const Vector2<T>& v) {
+	return Vector2<T>(
 		s + v.x,
 		s + v.y);
 }
 
 template <typename T>
-vector2<T> operator-(const vector2<T>& v1, const vector2<T>& v2) {
-	return vector2<T>(
+Vector2<T> operator-(const Vector2<T>& v1, const Vector2<T>& v2) {
+	return Vector2<T>(
 		v1.x - v2.x,
 		v1.y - v2.y);
 }
 template <typename T>
-vector2<T> operator-(const vector2<T>& v, T s) {
-	return vector2<T>(
+Vector2<T> operator-(const Vector2<T>& v, T s) {
+	return Vector2<T>(
 		v.x - s,
 		v.y - s);
 }
 template <typename T>
-vector2<T> operator-(T s, const vector2<T>& v) {
-	return vector2<T>(
+Vector2<T> operator-(T s, const Vector2<T>& v) {
+	return Vector2<T>(
 		s - v.x,
 		s - v.y);
 }
 
 template <typename T>
-vector2<T> operator*(const vector2<T>& v1, const vector2<T>& v2) {
-	return vector2<T>(
+Vector2<T> operator*(const Vector2<T>& v1, const Vector2<T>& v2) {
+	return Vector2<T>(
 		v1.x * v2.x,
 		v1.y * v2.y);
 }
 template <typename T>
-vector2<T> operator*(const vector2<T>& v, T s) {
-	return vector2<T>(
+Vector2<T> operator*(const Vector2<T>& v, T s) {
+	return Vector2<T>(
 		v.x * s,
 		v.y * s);
 }
 template <typename T>
-vector2<T> operator*(T s, const vector2<T>& v) {
-	return vector2<T>(
+Vector2<T> operator*(T s, const Vector2<T>& v) {
+	return Vector2<T>(
 		s * v.x,
 		s * v.y);
 }
 
 template <typename T>
-vector2<T> operator/(const vector2<T>& v1, const vector2<T>& v2) {
-	return vector2<T>(
+Vector2<T> operator/(const Vector2<T>& v1, const Vector2<T>& v2) {
+	return Vector2<T>(
 		v1.x / v2.x,
 		v1.y / v2.y);
 }
 template <typename T>
-vector2<T> operator/(const vector2<T>& v, T s) {
-	return vector2<T>(
+Vector2<T> operator/(const Vector2<T>& v, T s) {
+	return Vector2<T>(
 		v.x / s,
 		v.y / s);
 }
 template <typename T>
-vector2<T> operator/(T s, const vector2<T>& v) {
-	return vector2<T>(
+Vector2<T> operator/(T s, const Vector2<T>& v) {
+	return Vector2<T>(
 		s / v.x,
 		s / v.y);
 }
 
 template <typename T>
-bool operator==(const vector2<T>& v1, const vector2<T>& v2) {
+bool operator==(const Vector2<T>& v1, const Vector2<T>& v2) {
 	return v1.x == v2.x &&
 		v1.y == v2.y;
 }
 template <typename T>
-bool operator!=(const vector2<T>& v1, const vector2<T>& v2) {
+bool operator!=(const Vector2<T>& v1, const Vector2<T>& v2) {
 	return !(v1 == v2);
 }
 
 template <typename T>
-void to_json(nlohmann::ordered_json& j, const vector2<T>& v) {
+void to_json(nlohmann::ordered_json& j, const Vector2<T>& v) {
 	j = nlohmann::ordered_json{
 		{ "x", v.x },
 		{ "y", v.y }
 	};
 }
 template <typename T>
-void from_json(const nlohmann::ordered_json& j, vector2<T>& v) {
+void from_json(const nlohmann::ordered_json& j, Vector2<T>& v) {
 	if(j.is_number()) {
 		v.x = j.get<T>();
 		v.y = T(0);

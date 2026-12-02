@@ -18,24 +18,24 @@ const std::vector<std::uint32_t>& MeshResource::faces() const {
 	return meshFaces;
 }
 
-std::vector<math::vector3<float>>& MeshResource::positions() {
+std::vector<math::Vector3<float>>& MeshResource::positions() {
 	return meshPositions;
 }
-const std::vector<math::vector3<float>>& MeshResource::positions() const {
+const std::vector<math::Vector3<float>>& MeshResource::positions() const {
 	return meshPositions;
 }
 
-std::vector<math::vector3<float>>& MeshResource::normals() {
+std::vector<math::Vector3<float>>& MeshResource::normals() {
 	return meshNormals;
 }
-const std::vector<math::vector3<float>>& MeshResource::normals() const {
+const std::vector<math::Vector3<float>>& MeshResource::normals() const {
 	return meshNormals;
 }
 
-std::vector<math::vector2<float>>& MeshResource::textureCoords() {
+std::vector<math::Vector2<float>>& MeshResource::textureCoords() {
 	return meshTextureCoords;
 }
-const std::vector<math::vector2<float>>& MeshResource::textureCoords() const {
+const std::vector<math::Vector2<float>>& MeshResource::textureCoords() const {
 	return meshTextureCoords;
 }
 
@@ -53,7 +53,7 @@ std::pair<std::string, std::size_t> serializeIntegerData(const std::vector<std::
 		compressToString(reinterpret_cast<const unsigned char*>(stringData.data()), stringData.size(), CompressionMethod::zlib),
 		stringData.size());
 }
-std::pair<std::string, std::size_t> serializeVectorData(const std::vector<math::vector2<float>>& data) {
+std::pair<std::string, std::size_t> serializeVectorData(const std::vector<math::Vector2<float>>& data) {
 	std::string stringData;
 	for(std::size_t dataIndex = 0; dataIndex < data.size(); dataIndex++) {
 		stringData += serializeFloat(data[dataIndex].x, FloatFormat::shortest, 6);
@@ -69,7 +69,7 @@ std::pair<std::string, std::size_t> serializeVectorData(const std::vector<math::
 		compressToString(reinterpret_cast<const unsigned char*>(stringData.data()), stringData.size(), CompressionMethod::zlib),
 		stringData.size());
 }
-std::pair<std::string, std::size_t> serializeVectorData(const std::vector<math::vector3<float>>& data) {
+std::pair<std::string, std::size_t> serializeVectorData(const std::vector<math::Vector3<float>>& data) {
 	std::string stringData;
 	for(std::size_t dataIndex = 0; dataIndex < data.size(); dataIndex++) {
 		stringData += serializeFloat(data[dataIndex].x, FloatFormat::shortest, 6);
@@ -100,12 +100,12 @@ void deserializeIntegerData(std::vector<std::uint32_t>& integerData, const std::
 		integerData.push_back(deserializeInt<std::uint32_t>(token));
 	}
 }
-void deserializeVectorData(std::vector<math::vector2<float>>& vectorData, const std::string& compressedData, std::size_t uncompressedSize, CompressionMethod compressionMethod) {
+void deserializeVectorData(std::vector<math::Vector2<float>>& vectorData, const std::string& compressedData, std::size_t uncompressedSize, CompressionMethod compressionMethod) {
 	std::vector<unsigned char> uncompressedData = decompressFromString(compressedData, uncompressedSize, compressionMethod);
 	std::istringstream dataStream(std::string(reinterpret_cast<const char*>(uncompressedData.data()), uncompressedData.size()));
 
 	while(!dataStream.eof()) {
-		math::vector2<float> vector = math::vector2<float>(0.0f);
+		math::Vector2<float> vector = math::Vector2<float>(0.0f);
 		std::string token;
 
 		std::getline(dataStream, token, ' ');
@@ -117,12 +117,12 @@ void deserializeVectorData(std::vector<math::vector2<float>>& vectorData, const 
 		vectorData.push_back(vector);
 	}
 }
-void deserializeVectorData(std::vector<math::vector3<float>>& vectorData, const std::string& compressedData, std::size_t uncompressedSize, CompressionMethod compressionMethod) {
+void deserializeVectorData(std::vector<math::Vector3<float>>& vectorData, const std::string& compressedData, std::size_t uncompressedSize, CompressionMethod compressionMethod) {
 	std::vector<unsigned char> uncompressedData = decompressFromString(compressedData, uncompressedSize, compressionMethod);
 	std::istringstream dataStream(std::string(reinterpret_cast<const char*>(uncompressedData.data()), uncompressedData.size()));
 
 	while(!dataStream.eof()) {
-		math::vector3<float> vector = math::vector3<float>(0.0f);
+		math::Vector3<float> vector = math::Vector3<float>(0.0f);
 		std::string token;
 
 		std::getline(dataStream, token, ' ');

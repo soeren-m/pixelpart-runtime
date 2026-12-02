@@ -199,11 +199,11 @@ private:
 	std::vector<float> generatorTrailIndices;
 	std::vector<float> generatorTrailLengths;
 	std::vector<float> generatorLives;
-	std::vector<math::vector3<float>> generatorPositions;
+	std::vector<math::Vector3<float>> generatorPositions;
 	std::vector<float> generatorWidths;
-	std::vector<math::vector4<float>> generatorColors;
-	std::vector<math::vector3<float>> generatorVelocities;
-	std::vector<math::vector3<float>> generatorTangents;
-	std::vector<math::vector3<float>> generatorSideDirections;
+	std::vector<math::Vector4<float>> generatorColors;
+	std::vector<math::Vector3<float>> generatorVelocities;
+	std::vector<math::Vector3<float>> generatorTangents;
+	std::vector<math::Vector3<float>> generatorSideDirections;
 };
 }

@@ -106,7 +106,7 @@ T simplexNoise(T p) {
 	return T(0.395) * (n0 + n1);
 }
 template <typename T>
-T simplexNoise(const vector2<T>& p) {
+T simplexNoise(const Vector2<T>& p) {
 	constexpr T F2 = T(0.366025403);
 	constexpr T G2 = T(0.211324865);
 
@@ -174,7 +174,7 @@ T simplexNoise(const vector2<T>& p) {
 	return T(45.23065) * (n0 + n1 + n2);
 }
 template <typename T>
-T simplexNoise(const vector3<T>& p) {
+T simplexNoise(const Vector3<T>& p) {
 	constexpr T F3 = T(1.0 / 3.0);
 	constexpr T G3 = T(1.0 / 6.0);
 
@@ -273,7 +273,7 @@ T simplexNoise(const vector3<T>& p) {
 	return T(32) * (n0 + n1 + n2 + n3);
 }
 template <typename T>
-T simplexNoise(const vector4<T>& p) {
+T simplexNoise(const Vector4<T>& p) {
 	constexpr T F4 = T(0.3090169944);
 	constexpr T G4 = T(0.1381966011);
 

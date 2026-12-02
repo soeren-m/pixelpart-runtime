@@ -11,5 +11,5 @@ float3_t generateParticleSpawnDirection(
 	const float3_t& parentDirection,
 	const float3_t& particleSpawnPosition,
 	bool effect3d,
-	pcg32& rng);
+	Pcg32& rng);
 }
