@@ -71,8 +71,8 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 	};
 
 	const std::unordered_map<std::string, VariantParameter> materialParameterInfo = std::unordered_map<std::string, VariantParameter>{
-		{ "MainTexture", VariantParameter::ImageResourceParameter("MainTexture") },
-		{ "ColorBlendMode", VariantParameter::EnumParameter("ColorBlendMode", 0, {
+		{ "MainTexture", VariantParameter::imageResourceParameter("MainTexture") },
+		{ "ColorBlendMode", VariantParameter::enumParameter("ColorBlendMode", 0, {
 			"blend_multiply",
 			"blend_add",
 			"blend_subtract",
@@ -83,26 +83,26 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 			"blend_darken",
 			"blend_coloronly"
 		}) },
-		{ "AlphaThreshold", VariantParameter::FloatParameter("AlphaThreshold", 0.5, 0.0, 1.0) },
-		{ "Emission", VariantParameter::Float3Parameter("Emission", float3_t(0.0), float3_t(0.0), float3_t(1000.0)) },
-		{ "Roughness", VariantParameter::FloatParameter("Roughness", 0.5, 0.0, 1.0) },
-		{ "Metallic", VariantParameter::FloatParameter("Metallic", 0.0, 0.0, 1.0) },
-		{ "SpriteSheetRowNumber", VariantParameter::IntParameter("SpriteSheetRowNumber", 1, 1, 1000) },
-		{ "SpriteSheetColumnNumber", VariantParameter::IntParameter("SpriteSheetColumnNumber", 1, 1, 1000) },
-		{ "SpriteSheetOrigin", VariantParameter::EnumParameter("SpriteSheetOrigin", 0, {
+		{ "AlphaThreshold", VariantParameter::floatParameter("AlphaThreshold", 0.5, 0.0, 1.0) },
+		{ "Emission", VariantParameter::float3Parameter("Emission", float3_t(0.0), float3_t(0.0), float3_t(1000.0)) },
+		{ "Roughness", VariantParameter::floatParameter("Roughness", 0.5, 0.0, 1.0) },
+		{ "Metallic", VariantParameter::floatParameter("Metallic", 0.0, 0.0, 1.0) },
+		{ "SpriteSheetRowNumber", VariantParameter::intParameter("SpriteSheetRowNumber", 1, 1, 1000) },
+		{ "SpriteSheetColumnNumber", VariantParameter::intParameter("SpriteSheetColumnNumber", 1, 1, 1000) },
+		{ "SpriteSheetOrigin", VariantParameter::enumParameter("SpriteSheetOrigin", 0, {
 			"origin_bl",
 			"origin_br",
 			"origin_tl",
 			"origin_tr"
 		}) },
-		{ "SpriteAnimationNumFrames", VariantParameter::IntParameter("SpriteAnimationNumFrames", 1, 1, 1000) },
-		{ "SpriteAnimationStartFrame", VariantParameter::IntParameter("SpriteAnimationStartFrame", 0, 0, 1000) },
-		{ "SpriteAnimationDuration", VariantParameter::FloatParameter("SpriteAnimationDuration", 1.0, 0.0, 1000.0) },
-		{ "SpriteAnimationLoop", VariantParameter::BoolParameter("SpriteAnimationLoop", false) },
-		{ "SoftParticles", VariantParameter::BoolParameter("SoftParticles", false) },
-		{ "SoftParticleTransition", VariantParameter::FloatParameter("SoftParticleTransition", 0.1, 0.0, 1.0) },
-		{ "DistanceFade", VariantParameter::BoolParameter("DistanceFade", false) },
-		{ "DistanceFadeTransition", VariantParameter::FloatParameter("DistanceFadeTransition", 0.1, 0.0, 10.0) }
+		{ "SpriteAnimationNumFrames", VariantParameter::intParameter("SpriteAnimationNumFrames", 1, 1, 1000) },
+		{ "SpriteAnimationStartFrame", VariantParameter::intParameter("SpriteAnimationStartFrame", 0, 0, 1000) },
+		{ "SpriteAnimationDuration", VariantParameter::floatParameter("SpriteAnimationDuration", 1.0, 0.0, 1000.0) },
+		{ "SpriteAnimationLoop", VariantParameter::boolParameter("SpriteAnimationLoop", false) },
+		{ "SoftParticles", VariantParameter::boolParameter("SoftParticles", false) },
+		{ "SoftParticleTransition", VariantParameter::floatParameter("SoftParticleTransition", 0.1, 0.0, 1.0) },
+		{ "DistanceFade", VariantParameter::boolParameter("DistanceFade", false) },
+		{ "DistanceFadeTransition", VariantParameter::floatParameter("DistanceFadeTransition", 0.1, 0.0, 10.0) }
 	};
 
 	addMaterial("SpriteUnlitOpaque", ParticleRendererType::sprite, BlendMode::off, LightingMode::unlit, concat(spriteParameters, opaqueParameters), materialParameterIds, materialParameterInfo);

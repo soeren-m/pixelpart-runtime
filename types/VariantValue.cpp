@@ -1,230 +1,205 @@
 #include "VariantValue.h"
 
 namespace pixelpart {
-VariantValue VariantValue::Bool(bool v) {
-	VariantValue value;
-	value.dataType = typeBool;
-	value.data.boolean = v;
+VariantValue VariantValue::boolValue(bool v) {
+	VariantValue value(typeBool);
+	value.variantData.boolean = v;
 
 	return value;
 }
-VariantValue VariantValue::Int(int_t v) {
-	VariantValue value;
-	value.dataType = typeInt;
-	value.data.integer = v;
+VariantValue VariantValue::intValue(int_t v) {
+	VariantValue value(typeInt);
+	value.variantData.integer = v;
 
 	return value;
 }
-VariantValue VariantValue::Float(float_t v) {
-	VariantValue value;
-	value.dataType = typeFloat;
-	value.data.number[0] = v;
+VariantValue VariantValue::floatValue(float_t v) {
+	VariantValue value(typeFloat);
+	value.variantData.number[0] = v;
 
 	return value;
 }
-VariantValue VariantValue::Float2(const float2_t& v) {
-	VariantValue value;
-	value.dataType = typeFloat2;
-	value.data.number[0] = v.x;
-	value.data.number[1] = v.y;
+VariantValue VariantValue::float2Value(const float2_t& v) {
+	VariantValue value(typeFloat2);
+	value.variantData.number[0] = v.x;
+	value.variantData.number[1] = v.y;
 
 	return value;
 }
-VariantValue VariantValue::Float3(const float3_t& v) {
-	VariantValue value;
-	value.dataType = typeFloat3;
-	value.data.number[0] = v.x;
-	value.data.number[1] = v.y;
-	value.data.number[2] = v.z;
+VariantValue VariantValue::float3Value(const float3_t& v) {
+	VariantValue value(typeFloat3);
+	value.variantData.number[0] = v.x;
+	value.variantData.number[1] = v.y;
+	value.variantData.number[2] = v.z;
 
 	return value;
 }
-VariantValue VariantValue::Float4(const float4_t& v) {
-	VariantValue value;
-	value.dataType = typeFloat4;
-	value.data.number[0] = v.x;
-	value.data.number[1] = v.y;
-	value.data.number[2] = v.z;
-	value.data.number[3] = v.w;
+VariantValue VariantValue::float4Value(const float4_t& v) {
+	VariantValue value(typeFloat4);
+	value.variantData.number[0] = v.x;
+	value.variantData.number[1] = v.y;
+	value.variantData.number[2] = v.z;
+	value.variantData.number[3] = v.w;
 
 	return value;
 }
 
-VariantValue::VariantValue(Type varType) : dataType(varType) {
+VariantValue::VariantValue(Type varType) : variantType(varType) {
 	switch(varType) {
 		case typeBool:
-			data.boolean = false;
+			variantData.boolean = false;
 			break;
 		case typeInt:
-			data.integer = 0;
+			variantData.integer = 0;
 			break;
 		case typeFloat:
 		case typeFloat2:
 		case typeFloat3:
 		case typeFloat4:
-			data.number[0] = 0.0;
-			data.number[1] = 0.0;
-			data.number[2] = 0.0;
-			data.number[3] = 0.0;
+			variantData.number[0] = 0.0;
+			variantData.number[1] = 0.0;
+			variantData.number[2] = 0.0;
+			variantData.number[3] = 0.0;
 			break;
 		default:
 			break;
-	}
-}
-
-VariantValue::Type VariantValue::type() const {
-	return dataType;
-}
-
-bool VariantValue::valueBool() const {
-	return data.boolean;
-}
-int_t VariantValue::valueInt() const {
-	return data.integer;
-}
-float_t VariantValue::valueFloat() const {
-	return data.number[0];
-}
-float2_t VariantValue::valueFloat2() const {
-	return float2_t(data.number[0], data.number[1]);
-}
-float3_t VariantValue::valueFloat3() const {
-	return float3_t(data.number[0], data.number[1], data.number[2]);
-}
-float4_t VariantValue::valueFloat4() const {
-	return float4_t(data.number[0], data.number[1], data.number[2], data.number[3]);
-}
-
-bool VariantValue::toBool() const {
-	switch(dataType) {
-		case typeBool:
-			return data.boolean;
-		case typeInt:
-			return data.integer != 0;
-		case typeFloat:
-		case typeFloat2:
-		case typeFloat3:
-		case typeFloat4:
-			return data.number[0] != 0.0;
-		default:
-			return false;
-	}
-}
-int_t VariantValue::toInt() const {
-	switch(dataType) {
-		case typeBool:
-			return data.boolean ? 1 : 0;
-		case typeInt:
-			return data.integer;
-		case typeFloat:
-		case typeFloat2:
-		case typeFloat3:
-		case typeFloat4:
-			return static_cast<int_t>(data.number[0]);
-		default:
-			return 0;
-	}
-}
-float_t VariantValue::toFloat() const {
-	switch(dataType) {
-		case typeBool:
-			return data.boolean ? 1.0 : 0.0;
-		case typeInt:
-			return static_cast<float_t>(data.integer);
-		case typeFloat:
-		case typeFloat2:
-		case typeFloat3:
-		case typeFloat4:
-			return data.number[0];
-		default:
-			return 0.0;
-	}
-}
-float2_t VariantValue::toFloat2() const {
-	switch(dataType) {
-		case typeBool:
-			return float2_t(data.boolean ? 1.0 : 0.0);
-		case typeInt:
-			return float2_t(static_cast<float_t>(data.integer));
-		case typeFloat:
-			return float2_t(data.number[0]);
-		case typeFloat2:
-		case typeFloat3:
-		case typeFloat4:
-			return float2_t(data.number[0], data.number[1]);
-		default:
-			return float2_t(0.0);
-	}
-}
-float3_t VariantValue::toFloat3() const {
-	switch(dataType) {
-		case typeBool:
-			return float3_t(data.boolean ? 1.0 : 0.0);
-		case typeInt:
-			return float3_t(static_cast<float_t>(data.integer));
-		case typeFloat:
-		case typeFloat2:
-			return float3_t(data.number[0]);
-		case typeFloat3:
-		case typeFloat4:
-			return float3_t(data.number[0], data.number[1], data.number[2]);
-		default:
-			return float3_t(0.0);
-	}
-}
-float4_t VariantValue::toFloat4() const {
-	switch(dataType) {
-		case typeBool:
-			return float4_t(data.boolean ? 1.0 : 0.0);
-		case typeInt:
-			return float4_t(static_cast<float_t>(data.integer));
-		case typeFloat:
-		case typeFloat2:
-		case typeFloat3:
-			return float4_t(data.number[0]);
-		case typeFloat4:
-			return float4_t(data.number[0], data.number[1], data.number[2], data.number[3]);
-		default:
-			return float4_t(0.0);
 	}
 }
 
 VariantValue VariantValue::cast(Type targetType) const {
 	switch(targetType) {
 		case typeBool:
-			return VariantValue::Bool(toBool());
+			return VariantValue::boolValue(cast<bool>());
 		case typeInt:
-			return VariantValue::Int(toInt());
+			return VariantValue::intValue(cast<int_t>());
 		case typeFloat:
-			return VariantValue::Float(toFloat());
+			return VariantValue::floatValue(cast<float_t>());
 		case typeFloat2:
-			return VariantValue::Float2(toFloat2());
+			return VariantValue::float2Value(cast<float2_t>());
 		case typeFloat3:
-			return VariantValue::Float3(toFloat3());
+			return VariantValue::float3Value(cast<float3_t>());
 		case typeFloat4:
-			return VariantValue::Float4(toFloat4());
+			return VariantValue::float4Value(cast<float4_t>());
 		default:
 			return VariantValue();
 	}
 }
 
-bool VariantValue::value(BoolTag t) const {
-	return toBool();
+VariantValue::Type VariantValue::type() const {
+	return variantType;
 }
-int_t VariantValue::value(IntTag t) const {
-	return toInt();
+
+bool VariantValue::get(BoolTag t) const {
+	return variantData.boolean;
 }
-float_t VariantValue::value(FloatTag t) const {
-	return toFloat();
+int_t VariantValue::get(IntTag t) const {
+	return variantData.integer;
 }
-float2_t VariantValue::value(Float2Tag t) const {
-	return toFloat2();
+float_t VariantValue::get(FloatTag t) const {
+	return variantData.number[0];
 }
-float3_t VariantValue::value(Float3Tag t) const {
-	return toFloat3();
+float2_t VariantValue::get(Float2Tag t) const {
+	return float2_t(variantData.number[0], variantData.number[1]);
 }
-float4_t VariantValue::value(Float4Tag t) const {
-	return toFloat4();
+float3_t VariantValue::get(Float3Tag t) const {
+	return float3_t(variantData.number[0], variantData.number[1], variantData.number[2]);
+}
+float4_t VariantValue::get(Float4Tag t) const {
+	return float4_t(variantData.number[0], variantData.number[1], variantData.number[2], variantData.number[3]);
+}
+
+bool VariantValue::cast(BoolTag t) const {
+	switch(variantType) {
+		case typeBool:
+			return variantData.boolean;
+		case typeInt:
+			return variantData.integer != 0;
+		case typeFloat:
+		case typeFloat2:
+		case typeFloat3:
+		case typeFloat4:
+			return variantData.number[0] != 0.0;
+		default:
+			return false;
+	}
+}
+int_t VariantValue::cast(IntTag t) const {
+	switch(variantType) {
+		case typeBool:
+			return variantData.boolean ? 1 : 0;
+		case typeInt:
+			return variantData.integer;
+		case typeFloat:
+		case typeFloat2:
+		case typeFloat3:
+		case typeFloat4:
+			return static_cast<int_t>(variantData.number[0]);
+		default:
+			return 0;
+	}
+}
+float_t VariantValue::cast(FloatTag t) const {
+	switch(variantType) {
+		case typeBool:
+			return variantData.boolean ? 1.0 : 0.0;
+		case typeInt:
+			return static_cast<float_t>(variantData.integer);
+		case typeFloat:
+		case typeFloat2:
+		case typeFloat3:
+		case typeFloat4:
+			return variantData.number[0];
+		default:
+			return 0.0;
+	}
+}
+float2_t VariantValue::cast(Float2Tag t) const {
+	switch(variantType) {
+		case typeBool:
+			return float2_t(variantData.boolean ? 1.0 : 0.0);
+		case typeInt:
+			return float2_t(static_cast<float_t>(variantData.integer));
+		case typeFloat:
+			return float2_t(variantData.number[0]);
+		case typeFloat2:
+		case typeFloat3:
+		case typeFloat4:
+			return float2_t(variantData.number[0], variantData.number[1]);
+		default:
+			return float2_t(0.0);
+	}
+}
+float3_t VariantValue::cast(Float3Tag t) const {
+	switch(variantType) {
+		case typeBool:
+			return float3_t(variantData.boolean ? 1.0 : 0.0);
+		case typeInt:
+			return float3_t(static_cast<float_t>(variantData.integer));
+		case typeFloat:
+		case typeFloat2:
+			return float3_t(variantData.number[0]);
+		case typeFloat3:
+		case typeFloat4:
+			return float3_t(variantData.number[0], variantData.number[1], variantData.number[2]);
+		default:
+			return float3_t(0.0);
+	}
+}
+float4_t VariantValue::cast(Float4Tag t) const {
+	switch(variantType) {
+		case typeBool:
+			return float4_t(variantData.boolean ? 1.0 : 0.0);
+		case typeInt:
+			return float4_t(static_cast<float_t>(variantData.integer));
+		case typeFloat:
+		case typeFloat2:
+		case typeFloat3:
+			return float4_t(variantData.number[0]);
+		case typeFloat4:
+			return float4_t(variantData.number[0], variantData.number[1], variantData.number[2], variantData.number[3]);
+		default:
+			return float4_t(0.0);
+	}
 }
 
 VariantValue operator+(const VariantValue& v1, const VariantValue& v2) {
@@ -234,15 +209,15 @@ VariantValue operator+(const VariantValue& v1, const VariantValue& v2) {
 
 	switch(v1.type()) {
 		case VariantValue::typeInt:
-			return VariantValue::Int(v1.toInt() + v2.toInt());
+			return VariantValue::intValue(v1.cast<int_t>() + v2.cast<int_t>());
 		case VariantValue::typeFloat:
-			return VariantValue::Float(v1.toFloat() + v2.toFloat());
+			return VariantValue::floatValue(v1.cast<float_t>() + v2.cast<float_t>());
 		case VariantValue::typeFloat2:
-			return VariantValue::Float2(v1.toFloat2() + v2.toFloat2());
+			return VariantValue::float2Value(v1.cast<float2_t>() + v2.cast<float2_t>());
 		case VariantValue::typeFloat3:
-			return VariantValue::Float3(v1.toFloat3() + v2.toFloat3());
+			return VariantValue::float3Value(v1.cast<float3_t>() + v2.cast<float3_t>());
 		case VariantValue::typeFloat4:
-			return VariantValue::Float4(v1.toFloat4() + v2.toFloat4());
+			return VariantValue::float4Value(v1.cast<float4_t>() + v2.cast<float4_t>());
 		default:
 			return VariantValue();
 	}
@@ -254,15 +229,15 @@ VariantValue operator-(const VariantValue& v1, const VariantValue& v2) {
 
 	switch(v1.type()) {
 		case VariantValue::typeInt:
-			return VariantValue::Int(v1.toInt() - v2.toInt());
+			return VariantValue::intValue(v1.cast<int_t>() - v2.cast<int_t>());
 		case VariantValue::typeFloat:
-			return VariantValue::Float(v1.toFloat() - v2.toFloat());
+			return VariantValue::floatValue(v1.cast<float_t>() - v2.cast<float_t>());
 		case VariantValue::typeFloat2:
-			return VariantValue::Float2(v1.toFloat2() - v2.toFloat2());
+			return VariantValue::float2Value(v1.cast<float2_t>() - v2.cast<float2_t>());
 		case VariantValue::typeFloat3:
-			return VariantValue::Float3(v1.toFloat3() - v2.toFloat3());
+			return VariantValue::float3Value(v1.cast<float3_t>() - v2.cast<float3_t>());
 		case VariantValue::typeFloat4:
-			return VariantValue::Float4(v1.toFloat4() - v2.toFloat4());
+			return VariantValue::float4Value(v1.cast<float4_t>() - v2.cast<float4_t>());
 		default:
 			return VariantValue();
 	}
@@ -274,15 +249,15 @@ VariantValue operator*(const VariantValue& v1, const VariantValue& v2) {
 
 	switch(v1.type()) {
 		case VariantValue::typeInt:
-			return VariantValue::Int(v1.toInt() * v2.toInt());
+			return VariantValue::intValue(v1.cast<int_t>() * v2.cast<int_t>());
 		case VariantValue::typeFloat:
-			return VariantValue::Float(v1.toFloat() * v2.toFloat());
+			return VariantValue::floatValue(v1.cast<float_t>() * v2.cast<float_t>());
 		case VariantValue::typeFloat2:
-			return VariantValue::Float2(v1.toFloat2() * v2.toFloat2());
+			return VariantValue::float2Value(v1.cast<float2_t>() * v2.cast<float2_t>());
 		case VariantValue::typeFloat3:
-			return VariantValue::Float3(v1.toFloat3() * v2.toFloat3());
+			return VariantValue::float3Value(v1.cast<float3_t>() * v2.cast<float3_t>());
 		case VariantValue::typeFloat4:
-			return VariantValue::Float4(v1.toFloat4() * v2.toFloat4());
+			return VariantValue::float4Value(v1.cast<float4_t>() * v2.cast<float4_t>());
 		default:
 			return VariantValue();
 	}
@@ -294,15 +269,15 @@ VariantValue operator/(const VariantValue& v1, const VariantValue& v2) {
 
 	switch(v1.type()) {
 		case VariantValue::typeInt:
-			return VariantValue::Int(v1.toInt() / v2.toInt());
+			return VariantValue::intValue(v1.cast<int_t>() / v2.cast<int_t>());
 		case VariantValue::typeFloat:
-			return VariantValue::Float(v1.toFloat() / v2.toFloat());
+			return VariantValue::floatValue(v1.cast<float_t>() / v2.cast<float_t>());
 		case VariantValue::typeFloat2:
-			return VariantValue::Float2(v1.toFloat2() / v2.toFloat2());
+			return VariantValue::float2Value(v1.cast<float2_t>() / v2.cast<float2_t>());
 		case VariantValue::typeFloat3:
-			return VariantValue::Float3(v1.toFloat3() / v2.toFloat3());
+			return VariantValue::float3Value(v1.cast<float3_t>() / v2.cast<float3_t>());
 		case VariantValue::typeFloat4:
-			return VariantValue::Float4(v1.toFloat4() / v2.toFloat4());
+			return VariantValue::float4Value(v1.cast<float4_t>() / v2.cast<float4_t>());
 		default:
 			return VariantValue();
 	}
@@ -315,17 +290,17 @@ bool operator==(const VariantValue& v1, const VariantValue& v2) {
 
 	switch(v1.type()) {
 		case VariantValue::typeBool:
-			return v1.valueBool() == v2.valueBool();
+			return v1.get<bool>() == v2.get<bool>();
 		case VariantValue::typeInt:
-			return v1.valueInt() == v2.valueInt();
+			return v1.get<int_t>() == v2.get<int_t>();
 		case VariantValue::typeFloat:
-			return v1.valueFloat() == v2.valueFloat();
+			return v1.get<float_t>() == v2.get<float_t>();
 		case VariantValue::typeFloat2:
-			return v1.valueFloat2() == v2.valueFloat2();
+			return v1.get<float2_t>() == v2.get<float2_t>();
 		case VariantValue::typeFloat3:
-			return v1.valueFloat3() == v2.valueFloat3();
+			return v1.get<float3_t>() == v2.get<float3_t>();
 		case VariantValue::typeFloat4:
-			return v1.valueFloat4() == v2.valueFloat4();
+			return v1.get<float4_t>() == v2.get<float4_t>();
 		default:
 			return true;
 	}
@@ -341,12 +316,12 @@ bool operator<(const VariantValue& v1, const VariantValue& v2) {
 	switch(v1.type()) {
 		case VariantValue::typeBool:
 		case VariantValue::typeInt:
-			return v1.toInt() < v2.toInt();
+			return v1.cast<int_t>() < v2.cast<int_t>();
 		case VariantValue::typeFloat:
 		case VariantValue::typeFloat2:
 		case VariantValue::typeFloat3:
 		case VariantValue::typeFloat4:
-			return v1.toFloat() < v2.toFloat();
+			return v1.cast<float_t>() < v2.cast<float_t>();
 		default:
 			return true;
 	}
@@ -369,22 +344,22 @@ void to_json(nlohmann::ordered_json& j, const VariantValue& value) {
 
 	switch(value.type()) {
 		case VariantValue::typeBool:
-			j["value"] = value.valueBool();
+			j["value"] = value.get<bool>();
 			break;
 		case VariantValue::typeInt:
-			j["value"] = value.valueInt();
+			j["value"] = value.get<int_t>();
 			break;
 		case VariantValue::typeFloat:
-			j["value"] = value.valueFloat();
+			j["value"] = value.get<float_t>();
 			break;
 		case VariantValue::typeFloat2:
-			j["value"] = value.valueFloat2();
+			j["value"] = value.get<float2_t>();
 			break;
 		case VariantValue::typeFloat3:
-			j["value"] = value.valueFloat3();
+			j["value"] = value.get<float3_t>();
 			break;
 		case VariantValue::typeFloat4:
-			j["value"] = value.valueFloat4();
+			j["value"] = value.get<float4_t>();
 			break;
 		default:
 			break;
@@ -395,22 +370,22 @@ void from_json(const nlohmann::ordered_json& j, VariantValue& value) {
 
 	switch(type) {
 		case VariantValue::typeBool:
-			value = VariantValue::Bool(j.at("value").get<bool>());
+			value = VariantValue::boolValue(j.at("value").get<bool>());
 			break;
 		case VariantValue::typeInt:
-			value = VariantValue::Int(j.at("value").get<int_t>());
+			value = VariantValue::intValue(j.at("value").get<int_t>());
 			break;
 		case VariantValue::typeFloat:
-			value = VariantValue::Float(j.at("value").get<float_t>());
+			value = VariantValue::floatValue(j.at("value").get<float_t>());
 			break;
 		case VariantValue::typeFloat2:
-			value = VariantValue::Float2(j.at("value").get<float2_t>());
+			value = VariantValue::float2Value(j.at("value").get<float2_t>());
 			break;
 		case VariantValue::typeFloat3:
-			value = VariantValue::Float3(j.at("value").get<float3_t>());
+			value = VariantValue::float3Value(j.at("value").get<float3_t>());
 			break;
 		case VariantValue::typeFloat4:
-			value = VariantValue::Float4(j.at("value").get<float4_t>());
+			value = VariantValue::float4Value(j.at("value").get<float4_t>());
 			break;
 		default:
 			value = VariantValue();

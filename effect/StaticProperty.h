@@ -50,7 +50,7 @@ public:
 		propertyComputeGraph.unlinkRemovedInputs(inputs);
 
 		try {
-			propertyGraphOutputValue = propertyComputeGraph.evaluate(inputs).at(0).template value<T>();
+			propertyGraphOutputValue = propertyComputeGraph.evaluate(inputs).at(0).template cast<T>();
 		}
 		catch(const ComputeGraph::EvaluationException&) {
 			propertyGraphOutputValue = std::nullopt;

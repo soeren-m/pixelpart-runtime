@@ -2,143 +2,143 @@
 #include <algorithm>
 
 namespace pixelpart {
-VariantParameter::Value VariantParameter::Value::IntValue(int_t v) {
+VariantParameter::Value VariantParameter::Value::intValue(int_t v) {
 	VariantParameter::Value value;
 	value.valueType = typeInt;
-	value.data.integer = v;
+	value.valueData.integer = v;
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::FloatValue(float_t v) {
+VariantParameter::Value VariantParameter::Value::floatValue(float_t v) {
 	VariantParameter::Value value;
 	value.valueType = typeFloat;
-	value.data.numbers[0] = v;
+	value.valueData.numbers[0] = v;
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::Float2Value(const float2_t& v) {
+VariantParameter::Value VariantParameter::Value::float2Value(const float2_t& v) {
 	VariantParameter::Value value;
 	value.valueType = typeFloat2;
-	value.data.numbers[0] = v.x;
-	value.data.numbers[1] = v.y;
+	value.valueData.numbers[0] = v.x;
+	value.valueData.numbers[1] = v.y;
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::Float3Value(const float3_t& v) {
+VariantParameter::Value VariantParameter::Value::float3Value(const float3_t& v) {
 	VariantParameter::Value value;
 	value.valueType = typeFloat3;
-	value.data.numbers[0] = v.x;
-	value.data.numbers[1] = v.y;
-	value.data.numbers[2] = v.z;
+	value.valueData.numbers[0] = v.x;
+	value.valueData.numbers[1] = v.y;
+	value.valueData.numbers[2] = v.z;
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::Float4Value(const float4_t& v) {
+VariantParameter::Value VariantParameter::Value::float4Value(const float4_t& v) {
 	VariantParameter::Value value;
 	value.valueType = typeFloat4;
-	value.data.numbers[0] = v.x;
-	value.data.numbers[1] = v.y;
-	value.data.numbers[2] = v.z;
-	value.data.numbers[3] = v.w;
+	value.valueData.numbers[0] = v.x;
+	value.valueData.numbers[1] = v.y;
+	value.valueData.numbers[2] = v.z;
+	value.valueData.numbers[3] = v.w;
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::BoolValue(bool v) {
+VariantParameter::Value VariantParameter::Value::boolValue(bool v) {
 	VariantParameter::Value value;
 	value.valueType = typeBool;
-	value.data.integer = v ? 1 : 0;
+	value.valueData.integer = v ? 1 : 0;
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::EnumValue(int_t v) {
+VariantParameter::Value VariantParameter::Value::enumValue(int_t v) {
 	VariantParameter::Value value;
 	value.valueType = typeEnum;
-	value.data.integer = v;
+	value.valueData.integer = v;
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::ColorValue(const float4_t& v) {
+VariantParameter::Value VariantParameter::Value::colorValue(const float4_t& v) {
 	VariantParameter::Value value;
 	value.valueType = typeColor;
-	value.data.numbers[0] = v.x;
-	value.data.numbers[1] = v.y;
-	value.data.numbers[2] = v.z;
-	value.data.numbers[3] = v.w;
+	value.valueData.numbers[0] = v.x;
+	value.valueData.numbers[1] = v.y;
+	value.valueData.numbers[2] = v.z;
+	value.valueData.numbers[3] = v.w;
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::CurveValue(const Curve<float_t>& v) {
+VariantParameter::Value VariantParameter::Value::curveValue(const Curve<float_t>& v) {
 	VariantParameter::Value value;
 	value.valueType = typeCurve;
-	value.data.integer = static_cast<int_t>(v.interpolation());
+	value.valueData.integer = static_cast<int_t>(v.interpolation());
 
 	for(std::size_t pointIndex = 0; pointIndex < 64; pointIndex++) {
 		if(pointIndex < v.pointCount()) {
 			const Curve<float_t>::Point& point = v.point(pointIndex);
 
-			value.data.numbers[pointIndex * 2 + 0] = point.position;
-			value.data.numbers[pointIndex * 2 + 1] = point.value;
+			value.valueData.numbers[pointIndex * 2 + 0] = point.position;
+			value.valueData.numbers[pointIndex * 2 + 1] = point.value;
 		}
 		else {
-			value.data.numbers[pointIndex * 2 + 0] = -1.0;
-			value.data.numbers[pointIndex * 2 + 1] = -1.0;
+			value.valueData.numbers[pointIndex * 2 + 0] = -1.0;
+			value.valueData.numbers[pointIndex * 2 + 1] = -1.0;
 		}
 	}
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::GradientValue(const Curve<float3_t>& v) {
+VariantParameter::Value VariantParameter::Value::gradientValue(const Curve<float3_t>& v) {
 	VariantParameter::Value value;
 	value.valueType = typeGradient;
-	value.data.integer = static_cast<int_t>(v.interpolation());
+	value.valueData.integer = static_cast<int_t>(v.interpolation());
 
 	for(std::size_t pointIndex = 0; pointIndex < 64; pointIndex++) {
 		if(pointIndex < v.pointCount()) {
 			const Curve<float3_t>::Point& point = v.point(pointIndex);
 
-			value.data.numbers[pointIndex * 4 + 0] = point.position;
-			value.data.numbers[pointIndex * 4 + 1] = point.value.x;
-			value.data.numbers[pointIndex * 4 + 2] = point.value.y;
-			value.data.numbers[pointIndex * 4 + 3] = point.value.z;
+			value.valueData.numbers[pointIndex * 4 + 0] = point.position;
+			value.valueData.numbers[pointIndex * 4 + 1] = point.value.x;
+			value.valueData.numbers[pointIndex * 4 + 2] = point.value.y;
+			value.valueData.numbers[pointIndex * 4 + 3] = point.value.z;
 		}
 		else {
-			value.data.numbers[pointIndex * 4 + 0] = -1.0;
-			value.data.numbers[pointIndex * 4 + 1] = -1.0;
-			value.data.numbers[pointIndex * 4 + 2] = -1.0;
-			value.data.numbers[pointIndex * 4 + 3] = -1.0;
+			value.valueData.numbers[pointIndex * 4 + 0] = -1.0;
+			value.valueData.numbers[pointIndex * 4 + 1] = -1.0;
+			value.valueData.numbers[pointIndex * 4 + 2] = -1.0;
+			value.valueData.numbers[pointIndex * 4 + 3] = -1.0;
 		}
 	}
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::GradientValue(const Curve<float4_t>& v) {
+VariantParameter::Value VariantParameter::Value::gradientValue(const Curve<float4_t>& v) {
 	VariantParameter::Value value;
 	value.valueType = typeGradient;
-	value.data.integer = static_cast<int_t>(v.interpolation());
+	value.valueData.integer = static_cast<int_t>(v.interpolation());
 
 	for(std::size_t pointIndex = 0; pointIndex < 64; pointIndex++) {
 		if(pointIndex < v.pointCount()) {
 			const Curve<float4_t>::Point& point = v.point(pointIndex);
 
-			value.data.numbers[pointIndex * 4 + 0] = point.position;
-			value.data.numbers[pointIndex * 4 + 1] = point.value.x;
-			value.data.numbers[pointIndex * 4 + 2] = point.value.y;
-			value.data.numbers[pointIndex * 4 + 3] = point.value.z;
+			value.valueData.numbers[pointIndex * 4 + 0] = point.position;
+			value.valueData.numbers[pointIndex * 4 + 1] = point.value.x;
+			value.valueData.numbers[pointIndex * 4 + 2] = point.value.y;
+			value.valueData.numbers[pointIndex * 4 + 3] = point.value.z;
 		}
 		else {
-			value.data.numbers[pointIndex * 4 + 0] = -1.0;
-			value.data.numbers[pointIndex * 4 + 1] = -1.0;
-			value.data.numbers[pointIndex * 4 + 2] = -1.0;
-			value.data.numbers[pointIndex * 4 + 3] = -1.0;
+			value.valueData.numbers[pointIndex * 4 + 0] = -1.0;
+			value.valueData.numbers[pointIndex * 4 + 1] = -1.0;
+			value.valueData.numbers[pointIndex * 4 + 2] = -1.0;
+			value.valueData.numbers[pointIndex * 4 + 3] = -1.0;
 		}
 	}
 
 	return value;
 }
-VariantParameter::Value VariantParameter::Value::ImageResourceValue(const std::string& v) {
+VariantParameter::Value VariantParameter::Value::imageResourceValue(const std::string& v) {
 	VariantParameter::Value value;
 	value.valueType = typeResourceImage;
-	value.data.string = v;
+	value.valueData.string = v;
 
 	return value;
 }
@@ -148,190 +148,190 @@ VariantParameter::Value::Type VariantParameter::Value::type() const {
 }
 
 int_t VariantParameter::Value::valueInt() const {
-	return data.integer;
+	return valueData.integer;
 }
 float_t VariantParameter::Value::valueFloat() const {
-	return data.numbers[0];
+	return valueData.numbers[0];
 }
 float2_t VariantParameter::Value::valueFloat2() const {
-	return float2_t(data.numbers[0], data.numbers[1]);
+	return float2_t(valueData.numbers[0], valueData.numbers[1]);
 }
 float3_t VariantParameter::Value::valueFloat3() const {
-	return float3_t(data.numbers[0], data.numbers[1], data.numbers[2]);
+	return float3_t(valueData.numbers[0], valueData.numbers[1], valueData.numbers[2]);
 }
 float4_t VariantParameter::Value::valueFloat4() const {
-	return float4_t(data.numbers[0], data.numbers[1], data.numbers[2], data.numbers[3]);
+	return float4_t(valueData.numbers[0], valueData.numbers[1], valueData.numbers[2], valueData.numbers[3]);
 }
 bool VariantParameter::Value::valueBool() const {
-	return data.integer != 0;
+	return valueData.integer != 0;
 }
 int_t VariantParameter::Value::valueEnum() const {
-	return data.integer;
+	return valueData.integer;
 }
 float4_t VariantParameter::Value::valueColor() const {
-	return float4_t(data.numbers[0], data.numbers[1], data.numbers[2], data.numbers[3]);
+	return float4_t(valueData.numbers[0], valueData.numbers[1], valueData.numbers[2], valueData.numbers[3]);
 }
 Curve<float_t> VariantParameter::Value::valueCurve() const {
 	std::vector<Curve<float_t>::Point> points;
 	for(std::size_t pointIndex = 0; pointIndex < 64; pointIndex++) {
-		if(data.numbers[pointIndex * 2] < 0.0) {
+		if(valueData.numbers[pointIndex * 2] < 0.0) {
 			break;
 		}
 
 		points.push_back(Curve<float_t>::Point{
-			data.numbers[pointIndex * 2 + 0],
-			data.numbers[pointIndex * 2 + 1]
+			valueData.numbers[pointIndex * 2 + 0],
+			valueData.numbers[pointIndex * 2 + 1]
 		});
 	}
 
-	return Curve<float_t>(points, static_cast<CurveInterpolation>(data.integer));
+	return Curve<float_t>(points, static_cast<CurveInterpolation>(valueData.integer));
 }
 Curve<float3_t> VariantParameter::Value::valueGradient() const {
 	std::vector<Curve<float3_t>::Point> points;
 	for(std::size_t pointIndex = 0; pointIndex < 64; pointIndex++) {
-		if(data.numbers[pointIndex * 4] < 0.0) {
+		if(valueData.numbers[pointIndex * 4] < 0.0) {
 			break;
 		}
 
 		points.push_back(Curve<float3_t>::Point{
-			data.numbers[pointIndex * 4 + 0],
+			valueData.numbers[pointIndex * 4 + 0],
 			float3_t(
-				data.numbers[pointIndex * 4 + 1],
-				data.numbers[pointIndex * 4 + 2],
-				data.numbers[pointIndex * 4 + 3])
+				valueData.numbers[pointIndex * 4 + 1],
+				valueData.numbers[pointIndex * 4 + 2],
+				valueData.numbers[pointIndex * 4 + 3])
 		});
 	}
 
-	return Curve<float3_t>(points, static_cast<CurveInterpolation>(data.integer));
+	return Curve<float3_t>(points, static_cast<CurveInterpolation>(valueData.integer));
 }
 Curve<float4_t> VariantParameter::Value::valueGradient4() const {
 	std::vector<Curve<float4_t>::Point> points;
 	for(std::size_t pointIndex = 0; pointIndex < 64; pointIndex++) {
-		if(data.numbers[pointIndex * 4] < 0.0) {
+		if(valueData.numbers[pointIndex * 4] < 0.0) {
 			break;
 		}
 
 		points.push_back(Curve<float4_t>::Point{
-			data.numbers[pointIndex * 4 + 0],
+			valueData.numbers[pointIndex * 4 + 0],
 			float4_t(
-				data.numbers[pointIndex * 4 + 1],
-				data.numbers[pointIndex * 4 + 2],
-				data.numbers[pointIndex * 4 + 3],
+				valueData.numbers[pointIndex * 4 + 1],
+				valueData.numbers[pointIndex * 4 + 2],
+				valueData.numbers[pointIndex * 4 + 3],
 				1.0)
 		});
 	}
 
-	return Curve<float4_t>(points, static_cast<CurveInterpolation>(data.integer));
+	return Curve<float4_t>(points, static_cast<CurveInterpolation>(valueData.integer));
 }
 std::string VariantParameter::Value::valueResourceId() const {
-	return data.string;
+	return valueData.string;
 }
 
-VariantParameter VariantParameter::IntParameter(const std::string& name, int_t def, int_t min, int_t max) {
+VariantParameter VariantParameter::intParameter(const std::string& name, int_t def, int_t min, int_t max) {
 	return VariantParameter{
 		name,
-		Value::IntValue(def),
-		Value::IntValue(min),
-		Value::IntValue(max),
+		Value::intValue(def),
+		Value::intValue(min),
+		Value::intValue(max),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::FloatParameter(const std::string& name, float_t def, float_t min, float_t max) {
+VariantParameter VariantParameter::floatParameter(const std::string& name, float_t def, float_t min, float_t max) {
 	return VariantParameter{
 		name,
-		Value::FloatValue(def),
-		Value::FloatValue(min),
-		Value::FloatValue(max),
+		Value::floatValue(def),
+		Value::floatValue(min),
+		Value::floatValue(max),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::Float2Parameter(const std::string& name, const float2_t& def, const float2_t& min, const float2_t& max) {
+VariantParameter VariantParameter::float2Parameter(const std::string& name, const float2_t& def, const float2_t& min, const float2_t& max) {
 	return VariantParameter{
 		name,
-		Value::Float2Value(def),
-		Value::Float2Value(min),
-		Value::Float2Value(max),
+		Value::float2Value(def),
+		Value::float2Value(min),
+		Value::float2Value(max),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::Float3Parameter(const std::string& name, const float3_t& def, const float3_t& min, const float3_t& max) {
+VariantParameter VariantParameter::float3Parameter(const std::string& name, const float3_t& def, const float3_t& min, const float3_t& max) {
 	return VariantParameter{
 		name,
-		Value::Float3Value(def),
-		Value::Float3Value(min),
-		Value::Float3Value(max),
+		Value::float3Value(def),
+		Value::float3Value(min),
+		Value::float3Value(max),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::Float4Parameter(const std::string& name, const float4_t& def, const float4_t& min, const float4_t& max) {
+VariantParameter VariantParameter::float4Parameter(const std::string& name, const float4_t& def, const float4_t& min, const float4_t& max) {
 	return VariantParameter{
 		name,
-		Value::Float4Value(def),
-		Value::Float4Value(min),
-		Value::Float4Value(max),
+		Value::float4Value(def),
+		Value::float4Value(min),
+		Value::float4Value(max),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::BoolParameter(const std::string& name, bool def) {
+VariantParameter VariantParameter::boolParameter(const std::string& name, bool def) {
 	return VariantParameter{
 		name,
-		Value::BoolValue(def),
-		Value::BoolValue(false),
-		Value::BoolValue(true),
+		Value::boolValue(def),
+		Value::boolValue(false),
+		Value::boolValue(true),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::EnumParameter(const std::string& name, int_t def, const std::vector<std::string>& options) {
+VariantParameter VariantParameter::enumParameter(const std::string& name, int_t def, const std::vector<std::string>& options) {
 	return VariantParameter{
 		name,
-		Value::EnumValue(std::max(def, static_cast<int_t>(0))),
-		Value::EnumValue(0),
-		Value::EnumValue(std::max(static_cast<int_t>(options.size()) - 1, static_cast<int_t>(0))),
+		Value::enumValue(std::max(def, static_cast<int_t>(0))),
+		Value::enumValue(0),
+		Value::enumValue(std::max(static_cast<int_t>(options.size()) - 1, static_cast<int_t>(0))),
 		options
 	};
 }
-VariantParameter VariantParameter::ColorParameter(const std::string& name, const float4_t& def) {
+VariantParameter VariantParameter::colorParameter(const std::string& name, const float4_t& def) {
 	return VariantParameter{
 		name,
-		Value::ColorValue(def),
-		Value::ColorValue(float4_t(0.0)),
-		Value::ColorValue(float4_t(1.0)),
+		Value::colorValue(def),
+		Value::colorValue(float4_t(0.0)),
+		Value::colorValue(float4_t(1.0)),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::CurveParameter(const std::string& name, const Curve<float_t>& def) {
+VariantParameter VariantParameter::curveParameter(const std::string& name, const Curve<float_t>& def) {
 	return VariantParameter{
 		name,
-		Value::CurveValue(def),
-		Value::CurveValue(Curve<float_t>()),
-		Value::CurveValue(Curve<float_t>()),
+		Value::curveValue(def),
+		Value::curveValue(Curve<float_t>()),
+		Value::curveValue(Curve<float_t>()),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::GradientParameter(const std::string& name, const Curve<float3_t>& def) {
+VariantParameter VariantParameter::gradientParameter(const std::string& name, const Curve<float3_t>& def) {
 	return VariantParameter{
 		name,
-		Value::GradientValue(def),
-		Value::GradientValue(Curve<float3_t>()),
-		Value::GradientValue(Curve<float3_t>()),
+		Value::gradientValue(def),
+		Value::gradientValue(Curve<float3_t>()),
+		Value::gradientValue(Curve<float3_t>()),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::GradientParameter(const std::string& name, const Curve<float4_t>& def) {
+VariantParameter VariantParameter::gradientParameter(const std::string& name, const Curve<float4_t>& def) {
 	return VariantParameter{
 		name,
-		Value::GradientValue(def),
-		Value::GradientValue(Curve<float4_t>()),
-		Value::GradientValue(Curve<float4_t>()),
+		Value::gradientValue(def),
+		Value::gradientValue(Curve<float4_t>()),
+		Value::gradientValue(Curve<float4_t>()),
 		std::vector<std::string>()
 	};
 }
-VariantParameter VariantParameter::ImageResourceParameter(const std::string& name) {
+VariantParameter VariantParameter::imageResourceParameter(const std::string& name) {
 	return VariantParameter{
 		name,
-		Value::ImageResourceValue(""),
-		Value::ImageResourceValue(""),
-		Value::ImageResourceValue(""),
+		Value::imageResourceValue(""),
+		Value::imageResourceValue(""),
+		Value::imageResourceValue(""),
 		std::vector<std::string>()
 	};
 }
@@ -339,7 +339,7 @@ VariantParameter VariantParameter::ImageResourceParameter(const std::string& nam
 VariantParameter::VariantParameter(const std::string& paramName,
 	const Value& paramDefault, const Value& paramMin, const Value& paramMax,
 	const std::vector<std::string>& paramValueNames) :
-	parameterName(paramName), defaultValue(paramDefault), minValue(paramMin), maxValue(paramMax), valueNames(paramValueNames) {
+	parameterName(paramName), parameterDefaultValue(paramDefault), parameterMinValue(paramMin), parameterMaxValue(paramMax), parameterValueNames(paramValueNames) {
 
 }
 
@@ -351,31 +351,31 @@ const std::string& VariantParameter::name() const {
 }
 
 void VariantParameter::def(const Value& value) {
-	defaultValue = value;
+	parameterDefaultValue = value;
 }
 const VariantParameter::Value& VariantParameter::def() const {
-	return defaultValue;
+	return parameterDefaultValue;
 }
 
 void VariantParameter::min(const Value& value) {
-	minValue = value;
+	parameterMinValue = value;
 }
 const VariantParameter::Value& VariantParameter::min() const {
-	return minValue;
+	return parameterMinValue;
 }
 
 void VariantParameter::max(const Value& value) {
-	maxValue = value;
+	parameterMaxValue = value;
 }
 const VariantParameter::Value& VariantParameter::max() const {
-	return maxValue;
+	return parameterMaxValue;
 }
 
 std::vector<std::string>& VariantParameter::options() {
-	return valueNames;
+	return parameterValueNames;
 }
 const std::vector<std::string>& VariantParameter::options() const {
-	return valueNames;
+	return parameterValueNames;
 }
 
 void to_json(nlohmann::ordered_json& j, const VariantParameter::Value& value) {
@@ -430,37 +430,37 @@ void from_json(const nlohmann::ordered_json& j, VariantParameter::Value& value) 
 
 	switch(type) {
 		case VariantParameter::Value::typeInt:
-			value = VariantParameter::Value::IntValue(j.at("value").get<int_t>());
+			value = VariantParameter::Value::intValue(j.at("value").get<int_t>());
 			break;
 		case VariantParameter::Value::typeFloat:
-			value = VariantParameter::Value::FloatValue(j.at("value").get<float_t>());
+			value = VariantParameter::Value::floatValue(j.at("value").get<float_t>());
 			break;
 		case VariantParameter::Value::typeFloat2:
-			value = VariantParameter::Value::Float2Value(j.at("value").get<float2_t>());
+			value = VariantParameter::Value::float2Value(j.at("value").get<float2_t>());
 			break;
 		case VariantParameter::Value::typeFloat3:
-			value = VariantParameter::Value::Float3Value(j.at("value").get<float3_t>());
+			value = VariantParameter::Value::float3Value(j.at("value").get<float3_t>());
 			break;
 		case VariantParameter::Value::typeFloat4:
-			value = VariantParameter::Value::Float4Value(j.at("value").get<float4_t>());
+			value = VariantParameter::Value::float4Value(j.at("value").get<float4_t>());
 			break;
 		case VariantParameter::Value::typeBool:
-			value = VariantParameter::Value::BoolValue(static_cast<bool>(j.at("value").get<int_t>()));
+			value = VariantParameter::Value::boolValue(static_cast<bool>(j.at("value").get<int_t>()));
 			break;
 		case VariantParameter::Value::typeEnum:
-			value = VariantParameter::Value::EnumValue(j.at("value").get<int_t>());
+			value = VariantParameter::Value::enumValue(j.at("value").get<int_t>());
 			break;
 		case VariantParameter::Value::typeColor:
-			value = VariantParameter::Value::ColorValue(j.at("value").get<float4_t>());
+			value = VariantParameter::Value::colorValue(j.at("value").get<float4_t>());
 			break;
 		case VariantParameter::Value::typeCurve:
-			value = VariantParameter::Value::CurveValue(j.at("value").get<Curve<float_t>>());
+			value = VariantParameter::Value::curveValue(j.at("value").get<Curve<float_t>>());
 			break;
 		case VariantParameter::Value::typeGradient:
-			value = VariantParameter::Value::GradientValue(j.at("value").get<Curve<float3_t>>());
+			value = VariantParameter::Value::gradientValue(j.at("value").get<Curve<float3_t>>());
 			break;
 		case VariantParameter::Value::typeResourceImage:
-			value = VariantParameter::Value::ImageResourceValue(j.at("value").get<std::string>());
+			value = VariantParameter::Value::imageResourceValue(j.at("value").get<std::string>());
 			break;
 		default:
 			value = VariantParameter::Value();

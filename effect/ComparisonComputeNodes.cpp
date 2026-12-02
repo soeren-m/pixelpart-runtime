@@ -28,7 +28,7 @@ EqualComputeNode::EqualComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> EqualComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(in[0] == in[1]) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(in[0] == in[1]) };
 }
 
 NotEqualComputeNode::NotEqualComputeNode() : ComputeNodeBase(typeName,
@@ -48,7 +48,7 @@ NotEqualComputeNode::NotEqualComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> NotEqualComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(in[0] != in[1]) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(in[0] != in[1]) };
 }
 
 ApproxEqualComputeNode::ApproxEqualComputeNode() : ComputeNodeBase(typeName,
@@ -60,12 +60,12 @@ ApproxEqualComputeNode::ApproxEqualComputeNode() : ComputeNodeBase(typeName,
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
 	},
 	{ VariantValue(), VariantValue() },
-	{ VariantParameter::FloatParameter("compute_param_epsilon", 0.001, 0.0, std::numeric_limits<float>::max()) }) {
+	{ VariantParameter::floatParameter("compute_param_epsilon", 0.001, 0.0, std::numeric_limits<float>::max()) }) {
 
 }
 std::vector<VariantValue> ApproxEqualComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	return std::vector<VariantValue>{
-		VariantValue::Bool(std::abs(in[0].toFloat() - in[1].toFloat()) <= parameterValue(0).valueFloat())
+		VariantValue::boolValue(std::abs(in[0].cast<float_t>() - in[1].cast<float_t>()) <= parameterValue(0).valueFloat())
 	};
 }
 
@@ -82,7 +82,7 @@ LessComputeNode::LessComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> LessComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(in[0] < in[1]) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(in[0] < in[1]) };
 }
 
 LessOrEqualComputeNode::LessOrEqualComputeNode() : ComputeNodeBase(typeName,
@@ -98,7 +98,7 @@ LessOrEqualComputeNode::LessOrEqualComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> LessOrEqualComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(in[0] <= in[1]) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(in[0] <= in[1]) };
 }
 
 GreaterComputeNode::GreaterComputeNode() : ComputeNodeBase(typeName,
@@ -114,7 +114,7 @@ GreaterComputeNode::GreaterComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> GreaterComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(in[0] > in[1]) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(in[0] > in[1]) };
 }
 
 GreaterOrEqualComputeNode::GreaterOrEqualComputeNode() : ComputeNodeBase(typeName,
@@ -130,6 +130,6 @@ GreaterOrEqualComputeNode::GreaterOrEqualComputeNode() : ComputeNodeBase(typeNam
 
 }
 std::vector<VariantValue> GreaterOrEqualComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(in[0] >= in[1]) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(in[0] >= in[1]) };
 }
 }

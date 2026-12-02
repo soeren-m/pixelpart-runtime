@@ -25,18 +25,20 @@ public:
 			typeResourceImage
 		};
 
-		static Value IntValue(int_t v);
-		static Value FloatValue(float_t v);
-		static Value Float2Value(const float2_t& v);
-		static Value Float3Value(const float3_t& v);
-		static Value Float4Value(const float4_t& v);
-		static Value BoolValue(bool v);
-		static Value EnumValue(int_t v);
-		static Value ColorValue(const float4_t& v);
-		static Value CurveValue(const Curve<float_t>& v);
-		static Value GradientValue(const Curve<float3_t>& v);
-		static Value GradientValue(const Curve<float4_t>& v);
-		static Value ImageResourceValue(const std::string& v);
+		static Value intValue(int_t v);
+		static Value floatValue(float_t v);
+		static Value float2Value(const float2_t& v);
+		static Value float3Value(const float3_t& v);
+		static Value float4Value(const float4_t& v);
+		static Value boolValue(bool v);
+		static Value enumValue(int_t v);
+		static Value colorValue(const float4_t& v);
+		static Value curveValue(const Curve<float_t>& v);
+		static Value gradientValue(const Curve<float3_t>& v);
+		static Value gradientValue(const Curve<float4_t>& v);
+		static Value imageResourceValue(const std::string& v);
+
+		Value() = default;
 
 		Type type() const;
 
@@ -61,21 +63,21 @@ public:
 		};
 
 		Type valueType = typeInt;
-		Data data;
+		Data valueData;
 	};
 
-	static VariantParameter IntParameter(const std::string& name, int_t def, int_t min, int_t max);
-	static VariantParameter FloatParameter(const std::string& name, float_t def, float_t min, float_t max);
-	static VariantParameter Float2Parameter(const std::string& name, const float2_t& def, const float2_t& min, const float2_t& max);
-	static VariantParameter Float3Parameter(const std::string& name, const float3_t& def, const float3_t& min, const float3_t& max);
-	static VariantParameter Float4Parameter(const std::string& name, const float4_t& def, const float4_t& min, const float4_t& max);
-	static VariantParameter BoolParameter(const std::string& name, bool def);
-	static VariantParameter EnumParameter(const std::string& name, int_t def, const std::vector<std::string>& options);
-	static VariantParameter ColorParameter(const std::string& name, const float4_t& def);
-	static VariantParameter CurveParameter(const std::string& name, const Curve<float_t>& def);
-	static VariantParameter GradientParameter(const std::string& name, const Curve<float3_t>& def);
-	static VariantParameter GradientParameter(const std::string& name, const Curve<float4_t>& def);
-	static VariantParameter ImageResourceParameter(const std::string& name);
+	static VariantParameter intParameter(const std::string& name, int_t def, int_t min, int_t max);
+	static VariantParameter floatParameter(const std::string& name, float_t def, float_t min, float_t max);
+	static VariantParameter float2Parameter(const std::string& name, const float2_t& def, const float2_t& min, const float2_t& max);
+	static VariantParameter float3Parameter(const std::string& name, const float3_t& def, const float3_t& min, const float3_t& max);
+	static VariantParameter float4Parameter(const std::string& name, const float4_t& def, const float4_t& min, const float4_t& max);
+	static VariantParameter boolParameter(const std::string& name, bool def);
+	static VariantParameter enumParameter(const std::string& name, int_t def, const std::vector<std::string>& options);
+	static VariantParameter colorParameter(const std::string& name, const float4_t& def);
+	static VariantParameter curveParameter(const std::string& name, const Curve<float_t>& def);
+	static VariantParameter gradientParameter(const std::string& name, const Curve<float3_t>& def);
+	static VariantParameter gradientParameter(const std::string& name, const Curve<float4_t>& def);
+	static VariantParameter imageResourceParameter(const std::string& name);
 
 	VariantParameter() = default;
 	VariantParameter(const std::string& paramName,
@@ -99,10 +101,10 @@ public:
 
 private:
 	std::string parameterName;
-	Value defaultValue;
-	Value minValue;
-	Value maxValue;
-	std::vector<std::string> valueNames;
+	Value parameterDefaultValue;
+	Value parameterMinValue;
+	Value parameterMaxValue;
+	std::vector<std::string> parameterValueNames;
 };
 
 NLOHMANN_JSON_SERIALIZE_ENUM(VariantParameter::Value::Type, {

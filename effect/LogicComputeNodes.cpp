@@ -17,7 +17,7 @@ NegateComputeNode::NegateComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> NegateComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(!in[0].toBool()) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(!in[0].cast<bool>()) };
 }
 
 AndComputeNode::AndComputeNode() : ComputeNodeBase(typeName,
@@ -30,7 +30,7 @@ AndComputeNode::AndComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> AndComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(in[0].toBool() && in[1].toBool()) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(in[0].cast<bool>() && in[1].cast<bool>()) };
 }
 
 OrComputeNode::OrComputeNode() : ComputeNodeBase(typeName,
@@ -43,7 +43,7 @@ OrComputeNode::OrComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> OrComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(in[0].toBool() || in[1].toBool()) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(in[0].cast<bool>() || in[1].cast<bool>()) };
 }
 
 XorComputeNode::XorComputeNode() : ComputeNodeBase(typeName,
@@ -56,7 +56,7 @@ XorComputeNode::XorComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> XorComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ VariantValue::Bool(in[0].toBool() != in[1].toBool()) };
+	return std::vector<VariantValue>{ VariantValue::boolValue(in[0].cast<bool>() != in[1].cast<bool>()) };
 }
 
 BranchComputeNode::BranchComputeNode() : ComputeNodeBase(typeName,
@@ -76,6 +76,6 @@ BranchComputeNode::BranchComputeNode() : ComputeNodeBase(typeName,
 
 }
 std::vector<VariantValue> BranchComputeNode::evaluate(const std::vector<VariantValue>& in) const {
-	return std::vector<VariantValue>{ in[0].toBool() ? in[1] : in[2] };
+	return std::vector<VariantValue>{ in[0].cast<bool>() ? in[1] : in[2] };
 }
 }

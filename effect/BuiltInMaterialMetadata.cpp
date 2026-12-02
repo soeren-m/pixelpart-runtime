@@ -2,10 +2,10 @@
 
 namespace pixelpart {
 BuiltInMaterialMetadata::BuiltInMaterialMetadata(const std::string& name,
-    ParticleRendererType rendererType,
-    BlendMode blendMode,
+	ParticleRendererType rendererType,
+	BlendMode blendMode,
 	LightingMode lightingMode,
-    const ParameterCollection& parameters) :
+	const ParameterCollection& parameters) :
 	materialName(name), materialRendererType(rendererType),
 	materialBlendMode(blendMode), materialLightingMode(lightingMode),
 	materialParameters(parameters) {

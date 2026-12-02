@@ -360,38 +360,38 @@ std::string ShaderGraph::buildValueString(const VariantValue& value, Id nodeId, 
 	switch(value.type()) {
 		case VariantValue::typeBool: {
 			valueString = specification.typeConstructors[VariantValue::typeBool];
-			valueString = replaceString(valueString, value.valueBool() ? "true" : "false", "{0}");
+			valueString = replaceString(valueString, value.get<bool>() ? "true" : "false", "{0}");
 			break;
 		}
 		case VariantValue::typeInt: {
 			valueString = specification.typeConstructors[VariantValue::typeInt];
-			valueString = replaceString(valueString, serializeInt(value.valueInt()), "{0}");
+			valueString = replaceString(valueString, serializeInt(value.get<int_t>()), "{0}");
 			break;
 		}
 		case VariantValue::typeFloat: {
 			valueString = specification.typeConstructors[VariantValue::typeFloat];
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat(), FloatFormat::fixed, floatPrecision), "{0}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float_t>(), FloatFormat::fixed, floatPrecision), "{0}");
 			break;
 		}
 		case VariantValue::typeFloat2: {
 			valueString = specification.typeConstructors[VariantValue::typeFloat2];
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat2().x, FloatFormat::fixed, floatPrecision), "{0}");
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat2().y, FloatFormat::fixed, floatPrecision), "{1}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float2_t>().x, FloatFormat::fixed, floatPrecision), "{0}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float2_t>().y, FloatFormat::fixed, floatPrecision), "{1}");
 			break;
 		}
 		case VariantValue::typeFloat3: {
 			valueString = specification.typeConstructors[VariantValue::typeFloat3];
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat3().x, FloatFormat::fixed, floatPrecision), "{0}");
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat3().y, FloatFormat::fixed, floatPrecision), "{1}");
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat3().z, FloatFormat::fixed, floatPrecision), "{2}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float3_t>().x, FloatFormat::fixed, floatPrecision), "{0}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float3_t>().y, FloatFormat::fixed, floatPrecision), "{1}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float3_t>().z, FloatFormat::fixed, floatPrecision), "{2}");
 			break;
 		}
 		case VariantValue::typeFloat4: {
 			valueString = specification.typeConstructors[VariantValue::typeFloat4];
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat4().x, FloatFormat::fixed, floatPrecision), "{0}");
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat4().y, FloatFormat::fixed, floatPrecision), "{1}");
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat4().z, FloatFormat::fixed, floatPrecision), "{2}");
-			valueString = replaceString(valueString, serializeFloat(value.valueFloat4().w, FloatFormat::fixed, floatPrecision), "{3}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float4_t>().x, FloatFormat::fixed, floatPrecision), "{0}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float4_t>().y, FloatFormat::fixed, floatPrecision), "{1}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float4_t>().z, FloatFormat::fixed, floatPrecision), "{2}");
+			valueString = replaceString(valueString, serializeFloat(value.get<float4_t>().w, FloatFormat::fixed, floatPrecision), "{3}");
 			break;
 		}
 		default: {

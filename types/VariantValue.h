@@ -38,56 +38,56 @@ public:
 		typeFloat4
 	};
 
-	static VariantValue Bool(bool v);
-	static VariantValue Int(int_t v);
-	static VariantValue Float(float_t v);
-	static VariantValue Float2(const float2_t& v);
-	static VariantValue Float3(const float3_t& v);
-	static VariantValue Float4(const float4_t& v);
+	static VariantValue boolValue(bool v);
+	static VariantValue intValue(int_t v);
+	static VariantValue floatValue(float_t v);
+	static VariantValue float2Value(const float2_t& v);
+	static VariantValue float3Value(const float3_t& v);
+	static VariantValue float4Value(const float4_t& v);
 
 	VariantValue() = default;
 	VariantValue(Type varType);
 
-	Type type() const;
-
 	template <typename T>
-	T value() const {
+	T get() const {
 		typedef typename VariantTag<T>::Type TagType;
 
-		return value(TagType());
+		return get(TagType());
 	}
 
-	bool valueBool() const;
-	int_t valueInt() const;
-	float_t valueFloat() const;
-	float2_t valueFloat2() const;
-	float3_t valueFloat3() const;
-	float4_t valueFloat4() const;
+	template <typename T>
+	T cast() const {
+		typedef typename VariantTag<T>::Type TagType;
 
-	bool toBool() const;
-	int_t toInt() const;
-	float_t toFloat() const;
-	float2_t toFloat2() const;
-	float3_t toFloat3() const;
-	float4_t toFloat4() const;
+		return cast(TagType());
+	}
 
 	VariantValue cast(Type targetType) const;
 
-private:
-	bool value(BoolTag t) const;
-	int_t value(IntTag t) const;
-	float_t value(FloatTag t) const;
-	float2_t value(Float2Tag t) const;
-	float3_t value(Float3Tag t) const;
-	float4_t value(Float4Tag t) const;
+	Type type() const;
 
-	Type dataType = typeNull;
+private:
+	bool get(BoolTag t) const;
+	int_t get(IntTag t) const;
+	float_t get(FloatTag t) const;
+	float2_t get(Float2Tag t) const;
+	float3_t get(Float3Tag t) const;
+	float4_t get(Float4Tag t) const;
+
+	bool cast(BoolTag t) const;
+	int_t cast(IntTag t) const;
+	float_t cast(FloatTag t) const;
+	float2_t cast(Float2Tag t) const;
+	float3_t cast(Float3Tag t) const;
+	float4_t cast(Float4Tag t) const;
+
+	Type variantType = typeNull;
 
 	union {
 		bool boolean;
 		int_t integer;
 		float_t number[4];
-	} data;
+	} variantData;
 };
 
 VariantValue operator+(const VariantValue& v1, const VariantValue& v2);
