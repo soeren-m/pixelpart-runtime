@@ -7,10 +7,10 @@
 namespace pixelpart {
 struct ParticleEmissionPair {
 	ParticleEmissionPair() = default;
-	ParticleEmissionPair(id_t emitter, id_t type);
+	ParticleEmissionPair(Id emitter, Id type);
 
-	id_t emitterId;
-	id_t typeId;
+	Id emitterId;
+	Id typeId;
 };
 
 bool operator==(const ParticleEmissionPair& lhs, const ParticleEmissionPair& rhs);

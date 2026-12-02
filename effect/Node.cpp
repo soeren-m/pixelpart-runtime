@@ -2,7 +2,7 @@
 #include <cmath>
 
 namespace pixelpart {
-Node::Node(id_t ownId, id_t parentId) : nodeId(ownId), nodeParentId(parentId) {
+Node::Node(Id ownId, Id parentId) : nodeId(ownId), nodeParentId(parentId) {
 
 }
 
@@ -19,7 +19,7 @@ bool Node::usesResource(const std::string& resourceId) const {
 	return false;
 }
 
-id_t Node::id() const {
+Id Node::id() const {
 	return nodeId;
 }
 
@@ -30,14 +30,14 @@ void Node::parent(const Node& parentNode) {
 
 	nodeParentId = parentNode.id();
 }
-void Node::parent(id_t parentNodeId) {
+void Node::parent(Id parentNodeId) {
 	if(parentNodeId == nodeId) {
 		return;
 	}
 
 	nodeParentId = parentNodeId;
 }
-id_t Node::parentId() const {
+Id Node::parentId() const {
 	return nodeParentId;
 }
 
@@ -76,17 +76,17 @@ bool Node::repeat() const {
 	return nodeRepeat;
 }
 
-void Node::startTrigger(id_t triggerId) {
+void Node::startTrigger(Id triggerId) {
 	nodeStartTriggerId = triggerId;
 }
-id_t Node::startTrigger() const {
+Id Node::startTrigger() const {
 	return nodeStartTriggerId;
 }
 
-void Node::stopTrigger(id_t triggerId) {
+void Node::stopTrigger(Id triggerId) {
 	nodeStopTriggerId = triggerId;
 }
-id_t Node::stopTrigger() const {
+Id Node::stopTrigger() const {
 	return nodeStopTriggerId;
 }
 
@@ -212,14 +212,14 @@ void to_json(nlohmann::ordered_json& j, const Node& node) {
 	};
 }
 void from_json(const nlohmann::ordered_json& j, Node& node) {
-	node.parent(j.value("parent_id", id_t()));
+	node.parent(j.value("parent_id", Id()));
 	node.name(j.value("name", ""));
 	node.displayOrder(j.value("display_order", 0u));
 	node.lifetimeStart(j.value("lifetime_start", 0.0));
 	node.lifetimeDuration(j.value("lifetime_duration", 1.0));
 	node.repeat(j.value("repeat", true));
-	node.startTrigger(j.value("start_trigger", id_t()));
-	node.stopTrigger(j.value("stop_trigger", id_t()));
+	node.startTrigger(j.value("start_trigger", Id()));
+	node.stopTrigger(j.value("stop_trigger", Id()));
 	node.position() = j.value("position", AnimatedProperty<float3_t>(0.0, float3_t(0.0)));
 	node.rotation() = j.value("rotation", AnimatedProperty<float3_t>(float3_t(0.0)));
 	node.scale() = j.value("scale", AnimatedProperty<float3_t>(float3_t(1.0)));

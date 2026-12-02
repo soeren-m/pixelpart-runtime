@@ -31,8 +31,8 @@ public:
 	const_iterator end() const;
 
 	template <typename T>
-	T& add(id_t parentId = id_t()) {
-		id_t id = 0;
+	T& add(Id parentId = Id()) {
+		Id id = 0;
 		while(contains(id)) {
 			id++;
 		}
@@ -43,42 +43,42 @@ public:
 		return *static_cast<T*>(node.get());
 	}
 
-	Node& add(const Node& node, id_t baseId = id_t(0));
-	Node& duplicate(id_t id);
-	void remove(id_t id);
+	Node& add(const Node& node, Id baseId = Id(0));
+	Node& duplicate(Id id);
+	void remove(Id id);
 	void clear();
 
-	bool contains(id_t id) const;
+	bool contains(Id id) const;
 
 	template <typename T>
-	bool contains(id_t id) const {
+	bool contains(Id id) const {
 		return contains(id) && dynamic_cast<const T*>(&at(id)) != nullptr;
 	}
 
-	Node& at(id_t id);
-	const Node& at(id_t id) const;
+	Node& at(Id id);
+	const Node& at(Id id) const;
 
 	template <typename T>
-	T& at(id_t id) {
+	T& at(Id id) {
 		return static_cast<T&>(at(id));
 	}
 	template <typename T>
-	const T& at(id_t id) const {
+	const T& at(Id id) const {
 		return static_cast<const T&>(at(id));
 	}
 
-	void parent(id_t id, id_t parentId);
-	id_t parentId(id_t id) const;
-	std::vector<id_t> childIds(id_t id) const;
-	std::vector<id_t> siblingIds(id_t id) const;
-	std::vector<id_t> rootIds() const;
+	void parent(Id id, Id parentId);
+	Id parentId(Id id) const;
+	std::vector<Id> childIds(Id id) const;
+	std::vector<Id> siblingIds(Id id) const;
+	std::vector<Id> rootIds() const;
 
-	Transform localTransform(id_t id, const EffectRuntimeContext& runtimeContext, bool useTriggers = true) const;
-	Transform localBaseTransform(id_t id, const EffectRuntimeContext& runtimeContext) const;
-	Transform parentTransform(id_t id, const EffectRuntimeContext& runtimeContext, bool useTriggers = true) const;
-	Transform parentBaseTransform(id_t id, const EffectRuntimeContext& runtimeContext) const;
-	Transform globalTransform(id_t id, const EffectRuntimeContext& runtimeContext, bool useTriggers = true) const;
-	Transform globalBaseTransform(id_t id, const EffectRuntimeContext& runtimeContext) const;
+	Transform localTransform(Id id, const EffectRuntimeContext& runtimeContext, bool useTriggers = true) const;
+	Transform localBaseTransform(Id id, const EffectRuntimeContext& runtimeContext) const;
+	Transform parentTransform(Id id, const EffectRuntimeContext& runtimeContext, bool useTriggers = true) const;
+	Transform parentBaseTransform(Id id, const EffectRuntimeContext& runtimeContext) const;
+	Transform globalTransform(Id id, const EffectRuntimeContext& runtimeContext, bool useTriggers = true) const;
+	Transform globalBaseTransform(Id id, const EffectRuntimeContext& runtimeContext) const;
 
 	template <typename T>
 	std::vector<T*> nodesWithType() {
@@ -108,10 +108,12 @@ public:
 	std::size_t count() const;
 
 private:
-	void rebuildIndex();
-	std::optional<std::size_t> indexOf(id_t id) const;
+	static constexpr std::size_t invalidIndex = 0xFFFFFFFF;
 
-	bool isDescendantOf(id_t parentId, id_t targetId) const;
+	void rebuildIndex();
+	std::optional<std::size_t> indexOf(Id id) const;
+
+	bool isDescendantOf(Id parentId, Id targetId) const;
 
 	std::vector<std::unique_ptr<Node>> sceneNodes;
 	std::vector<std::size_t> sceneIndexMap;

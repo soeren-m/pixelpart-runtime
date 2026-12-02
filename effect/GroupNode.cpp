@@ -2,7 +2,7 @@
 #include "NodeType.h"
 
 namespace pixelpart {
-GroupNode::GroupNode(id_t ownId, id_t parentId) : Node(ownId, parentId) {
+GroupNode::GroupNode(Id ownId, Id parentId) : Node(ownId, parentId) {
 
 }
 
@@ -18,7 +18,7 @@ void to_json(nlohmann::ordered_json& j, const GroupNode& groupNode) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, GroupNode& groupNode) {
-	groupNode = GroupNode(j.at("id").get<id_t>());
+	groupNode = GroupNode(j.at("id").get<Id>());
 	from_json(j, static_cast<Node&>(groupNode));
 }
 }

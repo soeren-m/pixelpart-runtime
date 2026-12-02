@@ -16,7 +16,7 @@ public:
 	friend class SceneGraph;
 
 	Node() = default;
-	Node(id_t ownId, id_t parentId = id_t());
+	Node(Id ownId, Id parentId = Id());
 	virtual ~Node() = default;
 
 	std::unique_ptr<Node> clone() const;
@@ -24,11 +24,11 @@ public:
 	virtual void applyInputs(const ComputeGraph::InputSet& inputs);
 	virtual bool usesResource(const std::string& resourceId) const;
 
-	id_t id() const;
+	Id id() const;
 
 	void parent(const Node& parentNode);
-	void parent(id_t parentNodeId);
-	id_t parentId() const;
+	void parent(Id parentNodeId);
+	Id parentId() const;
 
 	void name(const std::string& name);
 	const std::string& name() const;
@@ -45,11 +45,11 @@ public:
 	void repeat(bool repeat);
 	bool repeat() const;
 
-	void startTrigger(id_t triggerId);
-	id_t startTrigger() const;
+	void startTrigger(Id triggerId);
+	Id startTrigger() const;
 
-	void stopTrigger(id_t triggerId);
-	id_t stopTrigger() const;
+	void stopTrigger(Id triggerId);
+	Id stopTrigger() const;
 
 	float_t timeSinceStart(const EffectRuntimeContext& runtimeContext, bool useTriggers = true) const;
 	float_t life(const EffectRuntimeContext& runtimeContext, bool useTriggers = true) const;
@@ -72,8 +72,8 @@ protected:
 	virtual Node* cloneImpl() const;
 
 private:
-	id_t nodeId;
-	id_t nodeParentId;
+	Id nodeId;
+	Id nodeParentId;
 	std::string nodeName;
 	std::uint32_t nodeDisplayOrder = 0;
 
@@ -81,8 +81,8 @@ private:
 	float_t nodeLifetimeDuration = 1.0;
 	bool nodeRepeat = true;
 
-	id_t nodeStartTriggerId;
-	id_t nodeStopTriggerId;
+	Id nodeStartTriggerId;
+	Id nodeStopTriggerId;
 
 	AnimatedProperty<float3_t> nodePosition = AnimatedProperty<float3_t>(0.0, float3_t(0.0));
 	AnimatedProperty<float3_t> nodeRotation = AnimatedProperty<float3_t>(float3_t(0.0));

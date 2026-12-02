@@ -23,7 +23,7 @@ private:
 	void addMaterial(const std::string& name,
 		ParticleRendererType rendererType, BlendMode blendMode, LightingMode lightingMode,
 		const std::vector<std::string>& parameterNames,
-		const std::unordered_map<std::string, id_t>& parameterIdMap,
+		const std::unordered_map<std::string, Id>& parameterIdMap,
 		const std::unordered_map<std::string, VariantParameter>& parameterMap);
 
 	std::unordered_map<std::string, BuiltInMaterialMetadata> repositoryMaterials;

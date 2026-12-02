@@ -17,7 +17,7 @@
 
 namespace pixelpart {
 void ForceModifier::apply(ParticleCollection::WritePtr particles, std::uint32_t particleCount,
-	const Effect* effect, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) const {
+	const Effect* effect, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) const {
 	const ParticleType& particleType = effect->particleTypes().at(particleTypeId);
 
 	matrix4_t globalEmitterTransform = effect->sceneGraph().globalTransform(particleEmitterId, runtimeContext).matrix();
@@ -153,7 +153,7 @@ void ForceModifier::reset(const Effect* effect, EffectRuntimeContext runtimeCont
 }
 
 void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-	const ParticleType& particleType, id_t particleEmitterId, const AttractionField& attractionField, const SceneGraph& sceneGraph,
+	const ParticleType& particleType, Id particleEmitterId, const AttractionField& attractionField, const SceneGraph& sceneGraph,
 	const matrix3_t& globalToSimulationSpaceTransform) const {
 	const float_t epsilon = 1.0e-6;
 
@@ -181,7 +181,7 @@ void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint
 	}
 }
 void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-	const ParticleType& particleType, id_t particleEmitterId, const AccelerationFieldData& accelerationField, const SceneGraph& sceneGraph,
+	const ParticleType& particleType, Id particleEmitterId, const AccelerationFieldData& accelerationField, const SceneGraph& sceneGraph,
 	const matrix3_t& globalToSimulationSpaceTransform) const {
 	float_t fieldLife = accelerationField.forceField.life(runtimeContext);
 	Transform fieldTransform = sceneGraph.globalTransform(accelerationField.forceField.id(), runtimeContext);
@@ -221,7 +221,7 @@ void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint
 	}
 }
 void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-	const ParticleType& particleType, id_t particleEmitterId, const VectorField& vectorField, const SceneGraph& sceneGraph,
+	const ParticleType& particleType, Id particleEmitterId, const VectorField& vectorField, const SceneGraph& sceneGraph,
 	const matrix3_t& globalToSimulationSpaceTransform) const {
 	if(modifierEffectResources == nullptr || modifierEffectResources->vectorFields().count(vectorField.vectorFieldResourceId()) == 0) {
 		return;
@@ -393,7 +393,7 @@ void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint
 	}
 }
 void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-	const ParticleType& particleType, id_t particleEmitterId, const NoiseField& noiseField, const SceneGraph& sceneGraph,
+	const ParticleType& particleType, Id particleEmitterId, const NoiseField& noiseField, const SceneGraph& sceneGraph,
 	const matrix3_t& globalToSimulationSpaceTransform) const {
 	float_t fieldLife = noiseField.life(runtimeContext);
 	Transform fieldTransform = sceneGraph.globalTransform(noiseField.id(), runtimeContext);
@@ -438,7 +438,7 @@ void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint
 	}
 }
 void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-	const ParticleType& particleType, id_t particleEmitterId, const DragField& dragField, const SceneGraph& sceneGraph,
+	const ParticleType& particleType, Id particleEmitterId, const DragField& dragField, const SceneGraph& sceneGraph,
 	const matrix3_t& globalToSimulationSpaceTransform) const {
 	const float_t epsilon = 1.0e-6;
 
@@ -476,7 +476,7 @@ void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint
 	}
 }
 void ForceModifier::applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-	const ParticleType& particleType, id_t particleEmitterId, const VortexField& vortexField, const SceneGraph& sceneGraph,
+	const ParticleType& particleType, Id particleEmitterId, const VortexField& vortexField, const SceneGraph& sceneGraph,
 	const matrix3_t& globalToSimulationSpaceTransform) const {
 	const float_t epsilon = 1.0e-6;
 	const float3_t axis = float3_t(0.0, 0.0, 1.0);

@@ -8,7 +8,7 @@ namespace pixelpart {
 class GroupNode : public Node {
 public:
 	GroupNode() = default;
-	GroupNode(id_t ownId, id_t parentId = id_t());
+	GroupNode(Id ownId, Id parentId = Id());
 
 protected:
 	virtual Node* cloneImpl() const override;

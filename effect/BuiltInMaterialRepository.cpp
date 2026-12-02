@@ -50,7 +50,7 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 		"Metallic"
 	};
 
-	const std::unordered_map<std::string, id_t> materialParameterIds = std::unordered_map<std::string, id_t> {
+	const std::unordered_map<std::string, Id> materialParameterIds = std::unordered_map<std::string, Id> {
 		{ "MainTexture", 0 },
 		{ "ColorBlendMode", 10 },
 		{ "AlphaThreshold", 11 },
@@ -141,12 +141,12 @@ const std::unordered_map<std::string, BuiltInMaterialMetadata>& BuiltInMaterialR
 void BuiltInMaterialRepository::addMaterial(const std::string& name,
 	ParticleRendererType rendererType, BlendMode blendMode, LightingMode lightingMode,
 	const std::vector<std::string>& parameterNames,
-	const std::unordered_map<std::string, id_t>& parameterIdMap,
+	const std::unordered_map<std::string, Id>& parameterIdMap,
 	const std::unordered_map<std::string, VariantParameter>& parameterMap) {
 	BuiltInMaterialMetadata::ParameterCollection parameters;
 
 	for(const std::string& parameterName : parameterNames) {
-		id_t parameterId = parameterIdMap.at(parameterName);
+		Id parameterId = parameterIdMap.at(parameterName);
 		parameters[parameterId] = parameterMap.at(parameterName);
 	}
 

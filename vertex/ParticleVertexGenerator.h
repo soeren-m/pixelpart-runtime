@@ -8,7 +8,7 @@
 namespace pixelpart {
 class ParticleVertexGenerator : public VertexGenerator {
 public:
-	ParticleVertexGenerator(const Effect& effect, id_t particleEmitterId, id_t particleTypeId,
+	ParticleVertexGenerator(const Effect& effect, Id particleEmitterId, Id particleTypeId,
 		const VertexFormat& vertexFormat,
 		std::shared_ptr<ThreadPool> threadPool);
 
@@ -24,8 +24,8 @@ private:
 	void updateBaseGenerator();
 
 	const Effect& generatorEffect;
-	id_t generatorParticleEmitterId;
-	id_t generatorParticleTypeId;
+	Id generatorParticleEmitterId;
+	Id generatorParticleTypeId;
 
 	VertexFormat generatorVertexFormat;
 

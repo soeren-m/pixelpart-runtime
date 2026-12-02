@@ -84,7 +84,7 @@ void SingleThreadedEffectEngine::reseed(std::uint32_t seed) {
 	engineState.rng().seed(seed);
 }
 
-void SingleThreadedEffectEngine::generateParticles(std::uint32_t count, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) {
+void SingleThreadedEffectEngine::generateParticles(std::uint32_t count, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) {
 	engineParticleGenerator->generate(engineState,
 		count, &engineEffect, particleEmitterId, particleTypeId, runtimeContext);
 }
@@ -92,7 +92,7 @@ void SingleThreadedEffectEngine::clearParticles() {
 	engineParticleGenerator->clear(engineState);
 }
 
-void SingleThreadedEffectEngine::activateTrigger(id_t triggerId) {
+void SingleThreadedEffectEngine::activateTrigger(Id triggerId) {
 	if(engineEffect.triggers().count(triggerId) == 0 ||
 		engineContext.triggerActivationTimes().count(triggerId) != 0) {
 		return;

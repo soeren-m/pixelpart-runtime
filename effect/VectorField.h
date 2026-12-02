@@ -15,7 +15,7 @@ public:
 	};
 
 	VectorField() = default;
-	VectorField(id_t ownId, id_t parentId = id_t());
+	VectorField(Id ownId, Id parentId = Id());
 
 	virtual void applyInputs(const ComputeGraph::InputSet& inputs) override;
 	virtual bool usesResource(const std::string& resourceId) const override;

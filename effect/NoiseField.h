@@ -10,7 +10,7 @@ namespace pixelpart {
 class NoiseField : public ForceField {
 public:
 	NoiseField() = default;
-	NoiseField(id_t ownId, id_t parentId = id_t());
+	NoiseField(Id ownId, Id parentId = Id());
 
 	virtual void applyInputs(const ComputeGraph::InputSet& inputs) override;
 

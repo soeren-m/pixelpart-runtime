@@ -6,7 +6,7 @@ namespace pixelpart {
 class PointLightSource : public LightSource {
 public:
 	PointLightSource() = default;
-	PointLightSource(id_t ownId, id_t parentId = id_t());
+	PointLightSource(Id ownId, Id parentId = Id());
 
 	virtual LightSourceType lightSourceType() const override;
 

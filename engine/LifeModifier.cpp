@@ -2,7 +2,7 @@
 
 namespace pixelpart {
 void LifeModifier::apply(ParticleCollection::WritePtr particles, std::uint32_t particleCount,
-	const Effect* effect, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) const {
+	const Effect* effect, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) const {
 	float_t dt = runtimeContext.deltaTime();
 
 	for(std::uint32_t p = 0; p < particleCount; p++) {

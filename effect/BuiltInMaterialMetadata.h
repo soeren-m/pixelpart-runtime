@@ -11,7 +11,7 @@
 namespace pixelpart {
 class BuiltInMaterialMetadata {
 public:
-	using ParameterCollection = std::unordered_map<id_t, VariantParameter>;
+	using ParameterCollection = std::unordered_map<Id, VariantParameter>;
 
 	BuiltInMaterialMetadata() = default;
 	BuiltInMaterialMetadata(const std::string& name,

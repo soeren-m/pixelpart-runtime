@@ -2,7 +2,7 @@
 #include "NodeType.h"
 
 namespace pixelpart {
-Collider::Collider(id_t ownId, id_t parentId) : Node(ownId, parentId) {
+Collider::Collider(Id ownId, Id parentId) : Node(ownId, parentId) {
 
 }
 
@@ -14,10 +14,10 @@ void Collider::applyInputs(const ComputeGraph::InputSet& inputs) {
 	colliderFriction.applyInputs(inputs);
 }
 
-std::set<id_t>& Collider::exclusionSet() {
+std::set<Id>& Collider::exclusionSet() {
 	return colliderExclusionSet;
 }
-const std::set<id_t>& Collider::exclusionSet() const {
+const std::set<Id>& Collider::exclusionSet() const {
 	return colliderExclusionSet;
 }
 
@@ -56,7 +56,7 @@ void to_json(nlohmann::ordered_json& j, const Collider& collider) {
 void from_json(const nlohmann::ordered_json& j, Collider& collider) {
 	from_json(j, static_cast<Node&>(collider));
 
-	collider.exclusionSet() = j.value("exclusion_list", std::set<id_t>());
+	collider.exclusionSet() = j.value("exclusion_list", std::set<Id>());
 	collider.killOnContact() = j.value("kill_on_contact", StaticProperty<bool>(false));
 	collider.bounce() = j.value("bounce", AnimatedProperty<float_t>(0.5));
 	collider.friction() = j.value("friction", AnimatedProperty<float_t>(0.5));

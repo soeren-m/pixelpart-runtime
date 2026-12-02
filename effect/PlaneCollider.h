@@ -9,7 +9,7 @@ public:
 	using PointList = std::vector<float3_t>;
 
 	PlaneCollider() = default;
-	PlaneCollider(id_t ownId, id_t parentId = id_t());
+	PlaneCollider(Id ownId, Id parentId = Id());
 
 	virtual ColliderType colliderType() const override;
 

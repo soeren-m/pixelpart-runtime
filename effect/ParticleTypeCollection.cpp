@@ -9,7 +9,7 @@ ParticleTypeCollection::ParticleTypeCollection(const std::vector<ParticleType>& 
 			continue;
 		}
 
-		id_t newId = 0;
+		Id newId = 0;
 		bool used = true;
 
 		while(used) {
@@ -45,7 +45,7 @@ ParticleTypeCollection::const_iterator ParticleTypeCollection::end() const {
 }
 
 ParticleType& ParticleTypeCollection::add() {
-	id_t id = 0;
+	Id id = 0;
 	while(contains(id)) {
 		id++;
 	}
@@ -55,13 +55,13 @@ ParticleType& ParticleTypeCollection::add() {
 
 	return collectionParticleTypes.back();
 }
-ParticleType& ParticleTypeCollection::add(const ParticleType& particleType, id_t baseId) {
-	id_t id = particleType.id()
-		? id_t(baseId.value() + particleType.id().value())
+ParticleType& ParticleTypeCollection::add(const ParticleType& particleType, Id baseId) {
+	Id id = particleType.id()
+		? Id(baseId.value() + particleType.id().value())
 		: baseId;
-	id_t parentId = particleType.parentId()
-		? id_t(baseId.value() + particleType.parentId().value())
-		: id_t();
+	Id parentId = particleType.parentId()
+		? Id(baseId.value() + particleType.parentId().value())
+		: Id();
 
 	while(contains(id)) {
 		id++;
@@ -76,12 +76,12 @@ ParticleType& ParticleTypeCollection::add(const ParticleType& particleType, id_t
 
 	return insertedParticleType;
 }
-ParticleType& ParticleTypeCollection::duplicate(id_t id) {
+ParticleType& ParticleTypeCollection::duplicate(Id id) {
 	const ParticleType& particleType = at(id);
 
 	return add(particleType);
 }
-void ParticleTypeCollection::remove(id_t id) {
+void ParticleTypeCollection::remove(Id id) {
 	std::optional<std::size_t> index = indexOf(id);
 	if(!index) {
 		return;
@@ -102,18 +102,18 @@ void ParticleTypeCollection::clear() {
 	rebuildIndex();
 }
 
-bool ParticleTypeCollection::contains(id_t id) const {
+bool ParticleTypeCollection::contains(Id id) const {
 	return indexOf(id).has_value();
 }
 
-ParticleType& ParticleTypeCollection::at(id_t id) {
+ParticleType& ParticleTypeCollection::at(Id id) {
 	return collectionParticleTypes.at(indexOf(id).value());
 }
-const ParticleType& ParticleTypeCollection::at(id_t id) const {
+const ParticleType& ParticleTypeCollection::at(Id id) const {
 	return collectionParticleTypes.at(indexOf(id).value());
 }
 
-void ParticleTypeCollection::parent(id_t id, id_t parentId) {
+void ParticleTypeCollection::parent(Id id, Id parentId) {
 	if(parentId == id) {
 		return;
 	}
@@ -130,11 +130,11 @@ void ParticleTypeCollection::parent(id_t id, id_t parentId) {
 
 	particleType.parent(parentId);
 }
-id_t ParticleTypeCollection::parentId(id_t id) const {
+Id ParticleTypeCollection::parentId(Id id) const {
 	return at(id).parentId();
 }
-std::vector<id_t> ParticleTypeCollection::childIds(id_t id) const {
-	std::vector<id_t> result;
+std::vector<Id> ParticleTypeCollection::childIds(Id id) const {
+	std::vector<Id> result;
 	for(const ParticleType& otherParticleType : collectionParticleTypes) {
 		if(otherParticleType.parentId() == id) {
 			result.push_back(otherParticleType.id());
@@ -143,8 +143,8 @@ std::vector<id_t> ParticleTypeCollection::childIds(id_t id) const {
 
 	return result;
 }
-std::vector<id_t> ParticleTypeCollection::siblingIds(id_t id) const {
-	std::vector<id_t> result;
+std::vector<Id> ParticleTypeCollection::siblingIds(Id id) const {
+	std::vector<Id> result;
 	std::optional<std::size_t> index = indexOf(id);
 	if(!index) {
 		return result;
@@ -160,8 +160,8 @@ std::vector<id_t> ParticleTypeCollection::siblingIds(id_t id) const {
 
 	return result;
 }
-std::vector<id_t> ParticleTypeCollection::rootIds() const {
-	std::vector<id_t> result;
+std::vector<Id> ParticleTypeCollection::rootIds() const {
+	std::vector<Id> result;
 	for(const ParticleType& particleType : collectionParticleTypes) {
 		if(!particleType.parentId()) {
 			result.push_back(particleType.id());
@@ -180,28 +180,28 @@ void ParticleTypeCollection::rebuildIndex() {
 	collectionIndexMap.reserve(collectionParticleTypes.size());
 
 	for(std::size_t index = 0; index < collectionParticleTypes.size(); index++) {
-		id_t id = collectionParticleTypes[index].particleTypeId;
+		Id id = collectionParticleTypes[index].particleTypeId;
 		if(id.value() >= collectionIndexMap.size()) {
-			collectionIndexMap.resize(id.value() + 1, id_t::nullValue);
+			collectionIndexMap.resize(id.value() + 1, invalidIndex);
 		}
 
 		collectionIndexMap[id.value()] = index;
 	}
 }
-std::optional<std::size_t> ParticleTypeCollection::indexOf(id_t id) const {
-	if(id.value() < collectionIndexMap.size() && collectionIndexMap[id.value()] != id_t::nullValue) {
+std::optional<std::size_t> ParticleTypeCollection::indexOf(Id id) const {
+	if(id.value() < collectionIndexMap.size() && collectionIndexMap[id.value()] != invalidIndex) {
 		return collectionIndexMap[id.value()];
 	}
 
 	return std::nullopt;
 }
 
-bool ParticleTypeCollection::isDescendantOf(id_t parentId, id_t targetId) const {
+bool ParticleTypeCollection::isDescendantOf(Id parentId, Id targetId) const {
 	if(!parentId) {
 		return false;
 	}
 
-	for(id_t childId : childIds(parentId)) {
+	for(Id childId : childIds(parentId)) {
 		if(childId == targetId) {
 			return true;
 		}

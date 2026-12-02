@@ -15,7 +15,7 @@
 namespace pixelpart {
 class TrailVertexGenerator : public VertexGenerator {
 public:
-	TrailVertexGenerator(const Effect& effect, id_t particleEmitterId, id_t particleTypeId,
+	TrailVertexGenerator(const Effect& effect, Id particleEmitterId, Id particleTypeId,
 		const VertexFormat& vertexFormat,
 		std::shared_ptr<ThreadPool> threadPool);
 
@@ -186,8 +186,8 @@ private:
 	}
 
 	const Effect& generatorEffect;
-	id_t generatorParticleEmitterId;
-	id_t generatorParticleTypeId;
+	Id generatorParticleEmitterId;
+	Id generatorParticleTypeId;
 
 	VertexFormat generatorVertexFormat;
 

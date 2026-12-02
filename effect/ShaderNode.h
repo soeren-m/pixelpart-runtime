@@ -13,10 +13,10 @@ class ShaderNode {
 public:
 	struct Link {
 		Link() = default;
-		Link(id_t linkId, id_t linkNodeId, std::uint32_t linkSlot);
+		Link(Id linkId, Id linkNodeId, std::uint32_t linkSlot);
 
-		id_t id;
-		id_t nodeId;
+		Id id;
+		Id nodeId;
 		std::uint32_t slot = 0;
 	};
 

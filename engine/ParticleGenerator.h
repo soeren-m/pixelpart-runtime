@@ -20,6 +20,6 @@ public:
 	virtual void clear(EffectRuntimeState& state) const = 0;
 
 	virtual void generate(EffectRuntimeState& state, std::uint32_t count,
-		const Effect* effect, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) const = 0;
+		const Effect* effect, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) const = 0;
 };
 }

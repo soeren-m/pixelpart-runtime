@@ -55,7 +55,7 @@ public:
 	ResourceCollection& resources();
 	const ResourceCollection& resources() const;
 
-	std::vector<ParticleEmissionPair> particleEmissionPairs(id_t particleEmitterId) const;
+	std::vector<ParticleEmissionPair> particleEmissionPairs(Id particleEmitterId) const;
 	std::vector<ParticleEmissionPair> particleEmissionPairs() const;
 
 	void applyInputs();

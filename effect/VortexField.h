@@ -7,7 +7,7 @@ namespace pixelpart {
 class VortexField : public ForceField {
 public:
 	VortexField() = default;
-	VortexField(id_t ownId, id_t parentId = id_t());
+	VortexField(Id ownId, Id parentId = Id());
 
 	virtual ForceFieldType forceFieldType() const override;
 

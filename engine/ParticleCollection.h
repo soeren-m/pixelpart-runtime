@@ -78,6 +78,8 @@ public:
 			const float4_t* initialColorPtr);
 	};
 
+	static constexpr std::uint32_t invalidId = 0xFFFFFFFF;
+
 	ParticleCollection(std::uint32_t maxCount = 0);
 
 	std::uint32_t add(std::uint32_t number);

@@ -2,7 +2,7 @@
 #include "NodeType.h"
 
 namespace pixelpart {
-ForceField::ForceField(id_t ownId, id_t parentId) : Node(ownId, parentId) {
+ForceField::ForceField(Id ownId, Id parentId) : Node(ownId, parentId) {
 
 }
 
@@ -19,10 +19,10 @@ bool ForceField::infinite() const {
 	return fieldInfinite;
 }
 
-std::set<id_t>& ForceField::exclusionSet() {
+std::set<Id>& ForceField::exclusionSet() {
 	return fieldExclusionSet;
 }
-const std::set<id_t>& ForceField::exclusionSet() const {
+const std::set<Id>& ForceField::exclusionSet() const {
 	return fieldExclusionSet;
 }
 
@@ -47,7 +47,7 @@ void from_json(const nlohmann::ordered_json& j, ForceField& forceField) {
 	from_json(j, static_cast<Node&>(forceField));
 
 	forceField.infinite(j.value("infinite", false));
-	forceField.exclusionSet() = j.value("exclusion_list", std::set<id_t>());
+	forceField.exclusionSet() = j.value("exclusion_list", std::set<Id>());
 	forceField.strength() = j.value("strength", AnimatedProperty<float_t>(1.0));
 }
 }

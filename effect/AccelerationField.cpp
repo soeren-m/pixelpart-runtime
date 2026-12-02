@@ -1,7 +1,7 @@
 #include "AccelerationField.h"
 
 namespace pixelpart {
-AccelerationField::AccelerationField(id_t ownId, id_t parentId) : ForceField(ownId, parentId) {
+AccelerationField::AccelerationField(Id ownId, Id parentId) : ForceField(ownId, parentId) {
 
 }
 
@@ -99,7 +99,7 @@ void to_json(nlohmann::ordered_json& j, const AccelerationField& field) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, AccelerationField& field) {
-	field = AccelerationField(j.at("id").get<id_t>());
+	field = AccelerationField(j.at("id").get<Id>());
 	from_json(j, static_cast<ForceField&>(field));
 
 	nlohmann::ordered_json jAccelerationField = j.value("acceleration", nlohmann::ordered_json::object());

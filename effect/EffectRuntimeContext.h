@@ -9,8 +9,8 @@
 namespace pixelpart {
 class EffectRuntimeContext {
 public:
-	using TriggerActivationTimeMap = std::unordered_map<id_t, float_t>;
-	using EventInvokationList = std::vector<id_t>;
+	using TriggerActivationTimeMap = std::unordered_map<Id, float_t>;
+	using EventInvokationList = std::vector<Id>;
 
 	EffectRuntimeContext() = default;
 	EffectRuntimeContext(float_t t);
@@ -26,8 +26,8 @@ public:
 
 	TriggerActivationTimeMap& triggerActivationTimes();
 	const TriggerActivationTimeMap& triggerActivationTimes() const;
-	bool triggerActivated(id_t triggerId) const;
-	float_t triggerActivationTime(id_t triggerId) const;
+	bool triggerActivated(Id triggerId) const;
+	float_t triggerActivationTime(Id triggerId) const;
 
 	EventInvokationList& invokedEvents();
 	const EventInvokationList& invokedEvents() const;

@@ -52,18 +52,18 @@ public:
 	};
 
 	ParticleEmitter() = default;
-	ParticleEmitter(id_t ownId, id_t parentId = id_t());
+	ParticleEmitter(Id ownId, Id parentId = Id());
 
 	virtual void applyInputs(const ComputeGraph::InputSet& inputs) override;
 
 	void primary(bool mode);
 	bool primary() const;
 
-	void particleTypes(const std::vector<id_t>& particleTypes);
-	void addParticleType(id_t particleTypeId);
-	void removeParticleType(id_t particleTypeId);
-	bool hasParticleType(id_t particleTypeId) const;
-	const std::vector<id_t>& particleTypes() const;
+	void particleTypes(const std::vector<Id>& particleTypes);
+	void addParticleType(Id particleTypeId);
+	void removeParticleType(Id particleTypeId);
+	bool hasParticleType(Id particleTypeId) const;
+	const std::vector<Id>& particleTypes() const;
 
 	void shape(Shape shape);
 	Shape shape() const;
@@ -99,7 +99,7 @@ protected:
 
 private:
 	bool primaryEmitter = true;
-	std::vector<id_t> emitterParticleTypes;
+	std::vector<Id> emitterParticleTypes;
 
 	Shape emitterShape = Shape::point;
 	Polyline emitterPath;

@@ -1,7 +1,7 @@
 #include "DirectionalLightSource.h"
 
 namespace pixelpart {
-DirectionalLightSource::DirectionalLightSource(id_t ownId, id_t parentId) : LightSource(ownId, parentId) {
+DirectionalLightSource::DirectionalLightSource(Id ownId, Id parentId) : LightSource(ownId, parentId) {
 
 }
 
@@ -21,7 +21,7 @@ void to_json(nlohmann::ordered_json& j, const DirectionalLightSource& lightSourc
 	});
 }
 void from_json(const nlohmann::ordered_json& j, DirectionalLightSource& lightSource) {
-	lightSource = DirectionalLightSource(j.at("id").get<id_t>());
+	lightSource = DirectionalLightSource(j.at("id").get<Id>());
 	from_json(j, static_cast<LightSource&>(lightSource));
 }
 }

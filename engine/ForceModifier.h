@@ -18,7 +18,7 @@ public:
 	ForceModifier() = default;
 
 	virtual void apply(ParticleCollection::WritePtr particles, std::uint32_t particleCount,
-		const Effect* effect, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) const override;
+		const Effect* effect, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) const override;
 
 	virtual void reset(const Effect* effect, EffectRuntimeContext runtimeContext) override;
 
@@ -30,22 +30,22 @@ private:
 	};
 
 	void applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-		const ParticleType& particleType, id_t particleEmitterId, const AttractionField& attractionField, const SceneGraph& sceneGraph,
+		const ParticleType& particleType, Id particleEmitterId, const AttractionField& attractionField, const SceneGraph& sceneGraph,
 		const matrix3_t& globalToSimulationSpaceTransform) const;
 	void applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-		const ParticleType& particleType, id_t particleEmitterId, const AccelerationFieldData& accelerationField, const SceneGraph& sceneGraph,
+		const ParticleType& particleType, Id particleEmitterId, const AccelerationFieldData& accelerationField, const SceneGraph& sceneGraph,
 		const matrix3_t& globalToSimulationSpaceTransform) const;
 	void applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-		const ParticleType& particleType, id_t particleEmitterId, const VectorField& vectorField, const SceneGraph& sceneGraph,
+		const ParticleType& particleType, Id particleEmitterId, const VectorField& vectorField, const SceneGraph& sceneGraph,
 		const matrix3_t& globalToSimulationSpaceTransform) const;
 	void applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-		const ParticleType& particleType, id_t particleEmitterId, const NoiseField& noiseField, const SceneGraph& sceneGraph,
+		const ParticleType& particleType, Id particleEmitterId, const NoiseField& noiseField, const SceneGraph& sceneGraph,
 		const matrix3_t& globalToSimulationSpaceTransform) const;
 	void applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-		const ParticleType& particleType, id_t particleEmitterId, const DragField& dragField, const SceneGraph& sceneGraph,
+		const ParticleType& particleType, Id particleEmitterId, const DragField& dragField, const SceneGraph& sceneGraph,
 		const matrix3_t& globalToSimulationSpaceTransform) const;
 	void applyForce(ParticleCollection::WritePtr particles, std::uint32_t particleCount, const EffectRuntimeContext& runtimeContext,
-		const ParticleType& particleType, id_t particleEmitterId, const VortexField& vortexField, const SceneGraph& sceneGraph,
+		const ParticleType& particleType, Id particleEmitterId, const VortexField& vortexField, const SceneGraph& sceneGraph,
 		const matrix3_t& globalToSimulationSpaceTransform) const;
 
 	float3_t computeStaticCurlNoise2d(const float2_t& samplePosition, std::uint32_t octaves, float_t frequency, float_t persistence, float_t lacunarity) const;

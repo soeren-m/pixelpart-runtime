@@ -1,7 +1,7 @@
 #include "ShaderNode.h"
 
 namespace pixelpart {
-ShaderNode::Link::Link(id_t linkId, id_t linkNodeId, std::uint32_t linkSlot) :
+ShaderNode::Link::Link(Id linkId, Id linkNodeId, std::uint32_t linkSlot) :
 	id(linkId), nodeId(linkNodeId), slot(linkSlot) {
 
 }

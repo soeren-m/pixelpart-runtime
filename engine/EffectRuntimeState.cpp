@@ -8,7 +8,7 @@ ParticleCollectionMap& EffectRuntimeState::particleCollections() {
 const ParticleCollectionMap& EffectRuntimeState::particleCollections() const {
 	return stateParticleCollections;
 }
-ParticleCollection* EffectRuntimeState::particleCollection(id_t particleEmitterId, id_t particleTypeId) {
+ParticleCollection* EffectRuntimeState::particleCollection(Id particleEmitterId, Id particleTypeId) {
 	auto it = stateParticleCollections.find(ParticleEmissionPair(particleEmitterId, particleTypeId));
 	if(it == stateParticleCollections.end()) {
 		return nullptr;
@@ -16,7 +16,7 @@ ParticleCollection* EffectRuntimeState::particleCollection(id_t particleEmitterI
 
 	return &it->second;
 }
-const ParticleCollection* EffectRuntimeState::particleCollection(id_t particleEmitterId, id_t particleTypeId) const {
+const ParticleCollection* EffectRuntimeState::particleCollection(Id particleEmitterId, Id particleTypeId) const {
 	auto it = stateParticleCollections.find(ParticleEmissionPair(particleEmitterId, particleTypeId));
 	if(it == stateParticleCollections.end()) {
 		return nullptr;
@@ -31,7 +31,7 @@ ParticleEmissionStateMap& EffectRuntimeState::particleEmissionStates() {
 const ParticleEmissionStateMap& EffectRuntimeState::particleEmissionStates() const {
 	return stateParticleEmissionStates;
 }
-ParticleEmissionState* EffectRuntimeState::particleEmissionState(id_t particleEmitterId, id_t particleTypeId) {
+ParticleEmissionState* EffectRuntimeState::particleEmissionState(Id particleEmitterId, Id particleTypeId) {
 	auto it = stateParticleEmissionStates.find(ParticleEmissionPair(particleEmitterId, particleTypeId));
 	if(it == stateParticleEmissionStates.end()) {
 		return nullptr;
@@ -39,7 +39,7 @@ ParticleEmissionState* EffectRuntimeState::particleEmissionState(id_t particleEm
 
 	return &it->second;
 }
-const ParticleEmissionState* EffectRuntimeState::particleEmissionState(id_t particleEmitterId, id_t particleTypeId) const {
+const ParticleEmissionState* EffectRuntimeState::particleEmissionState(Id particleEmitterId, Id particleTypeId) const {
 	auto it = stateParticleEmissionStates.find(ParticleEmissionPair(particleEmitterId, particleTypeId));
 	if(it == stateParticleEmissionStates.end()) {
 		return nullptr;

@@ -10,20 +10,20 @@ class EffectEvent {
 public:
 	EffectEvent() = default;
 	EffectEvent(const std::string& name, float_t time);
-	EffectEvent(const std::string& name, id_t nodeId, float_t time);
+	EffectEvent(const std::string& name, Id nodeId, float_t time);
 
 	void name(const std::string& name);
 	const std::string& name() const;
 
-	void nodeId(id_t nodeId);
-	id_t nodeId() const;
+	void nodeId(Id nodeId);
+	Id nodeId() const;
 
 	void time(float_t time);
 	float_t time() const;
 
 private:
 	std::string eventName;
-	id_t eventNodeId;
+	Id eventNodeId;
 	float_t eventTime = 0.0;
 };
 

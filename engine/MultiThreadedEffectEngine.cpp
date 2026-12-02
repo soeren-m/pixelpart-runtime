@@ -122,7 +122,7 @@ void MultiThreadedEffectEngine::reseed(std::uint32_t seed) {
 	engineState.rng().seed(seed);
 }
 
-void MultiThreadedEffectEngine::generateParticles(std::uint32_t count, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) {
+void MultiThreadedEffectEngine::generateParticles(std::uint32_t count, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) {
 	engineParticleGenerator->generate(engineState,
 		count, &engineEffect, particleEmitterId, particleTypeId, runtimeContext);
 }
@@ -130,7 +130,7 @@ void MultiThreadedEffectEngine::clearParticles() {
 	engineParticleGenerator->clear(engineState);
 }
 
-void MultiThreadedEffectEngine::activateTrigger(id_t triggerId) {
+void MultiThreadedEffectEngine::activateTrigger(Id triggerId) {
 	if(engineEffect.triggers().count(triggerId) == 0 ||
 		engineContext.triggerActivationTimes().count(triggerId) != 0) {
 		return;

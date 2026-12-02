@@ -1,7 +1,7 @@
 #include "LineCollider.h"
 
 namespace pixelpart {
-LineCollider::LineCollider(id_t ownId, id_t parentId) : Collider(ownId, parentId) {
+LineCollider::LineCollider(Id ownId, Id parentId) : Collider(ownId, parentId) {
 
 }
 
@@ -35,7 +35,7 @@ void to_json(nlohmann::ordered_json& j, const LineCollider& collider) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, LineCollider& collider) {
-	collider = LineCollider(j.at("id").get<id_t>());
+	collider = LineCollider(j.at("id").get<Id>());
 	from_json(j, static_cast<Collider&>(collider));
 
 	collider.points() = j.value("points", LineCollider::PointList{ float3_t(-0.5, 0.0, 0.0), float3_t(+0.5, 0.0, 0.0) });

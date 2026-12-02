@@ -1,7 +1,7 @@
 #include "AttractionField.h"
 
 namespace pixelpart {
-AttractionField::AttractionField(id_t ownId, id_t parentId) : ForceField(ownId, parentId) {
+AttractionField::AttractionField(Id ownId, Id parentId) : ForceField(ownId, parentId) {
 
 }
 
@@ -31,7 +31,7 @@ void to_json(nlohmann::ordered_json& j, const AttractionField& field) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, AttractionField& field) {
-	field = AttractionField(j.at("id").get<id_t>());
+	field = AttractionField(j.at("id").get<Id>());
 	from_json(j, static_cast<ForceField&>(field));
 
 	nlohmann::ordered_json jAttractionField = j.value("attraction", nlohmann::ordered_json::object());

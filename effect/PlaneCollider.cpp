@@ -1,7 +1,7 @@
 #include "PlaneCollider.h"
 
 namespace pixelpart {
-PlaneCollider::PlaneCollider(id_t ownId, id_t parentId) : Collider(ownId, parentId) {
+PlaneCollider::PlaneCollider(Id ownId, Id parentId) : Collider(ownId, parentId) {
 
 }
 
@@ -21,7 +21,7 @@ void to_json(nlohmann::ordered_json& j, const PlaneCollider& collider) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, PlaneCollider& collider) {
-	collider = PlaneCollider(j.at("id").get<id_t>());
+	collider = PlaneCollider(j.at("id").get<Id>());
 	from_json(j, static_cast<Collider&>(collider));
 }
 }

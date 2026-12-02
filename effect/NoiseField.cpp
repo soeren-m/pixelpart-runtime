@@ -1,7 +1,7 @@
 #include "NoiseField.h"
 
 namespace pixelpart {
-NoiseField::NoiseField(id_t ownId, id_t parentId) : ForceField(ownId, parentId) {
+NoiseField::NoiseField(Id ownId, Id parentId) : ForceField(ownId, parentId) {
 
 }
 
@@ -89,7 +89,7 @@ void to_json(nlohmann::ordered_json& j, const NoiseField& field) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, NoiseField& field) {
-	field = NoiseField(j.at("id").get<id_t>());
+	field = NoiseField(j.at("id").get<Id>());
 	from_json(j, static_cast<ForceField&>(field));
 
 	nlohmann::ordered_json jNoiseField = j.value("noise", nlohmann::ordered_json());

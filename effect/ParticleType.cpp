@@ -1,7 +1,7 @@
 #include "ParticleType.h"
 
 namespace pixelpart {
-ParticleType::ParticleType(id_t ownId) : particleTypeId(ownId) {
+ParticleType::ParticleType(Id ownId) : particleTypeId(ownId) {
 
 }
 
@@ -58,14 +58,14 @@ bool ParticleType::usesResource(const std::string& resourceId) const {
 	return false;
 }
 
-id_t ParticleType::id() const {
+Id ParticleType::id() const {
 	return particleTypeId;
 }
 
-void ParticleType::parent(id_t parentId) {
+void ParticleType::parent(Id parentId) {
 	parentParticleTypeId = parentId;
 }
-id_t ParticleType::parentId() const {
+Id ParticleType::parentId() const {
 	return parentParticleTypeId;
 }
 
@@ -432,8 +432,8 @@ void to_json(nlohmann::ordered_json& j, const ParticleType& particleType) {
 	};
 }
 void from_json(const nlohmann::ordered_json& j, ParticleType& particleType) {
-	particleType = ParticleType(j.at("id").get<id_t>());
-	particleType.parent(j.value("parent_id", id_t()));
+	particleType = ParticleType(j.at("id").get<Id>());
+	particleType.parent(j.value("parent_id", Id()));
 	particleType.name(j.value("name", ""));
 	particleType.displayOrder(j.value("display_order", 0u));
 

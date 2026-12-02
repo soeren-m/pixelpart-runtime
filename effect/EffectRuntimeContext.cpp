@@ -32,10 +32,10 @@ EffectRuntimeContext::TriggerActivationTimeMap& EffectRuntimeContext::triggerAct
 const EffectRuntimeContext::TriggerActivationTimeMap& EffectRuntimeContext::triggerActivationTimes() const {
 	return contextTriggerActivationTimes;
 }
-bool EffectRuntimeContext::triggerActivated(id_t triggerId) const {
+bool EffectRuntimeContext::triggerActivated(Id triggerId) const {
 	return contextTriggerActivationTimes.count(triggerId) != 0;
 }
-float_t EffectRuntimeContext::triggerActivationTime(id_t triggerId) const {
+float_t EffectRuntimeContext::triggerActivationTime(Id triggerId) const {
 	auto triggerIt = contextTriggerActivationTimes.find(triggerId);
 
 	return triggerIt != contextTriggerActivationTimes.end() ? triggerIt->second : -1.0;

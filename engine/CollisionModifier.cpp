@@ -10,7 +10,7 @@
 
 namespace pixelpart {
 void CollisionModifier::apply(ParticleCollection::WritePtr particles, std::uint32_t particleCount,
-	const Effect* effect, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) const {
+	const Effect* effect, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) const {
 	const ParticleEmitter& particleEmitter = effect->sceneGraph().at<ParticleEmitter>(particleEmitterId);
 	const ParticleType& particleType = effect->particleTypes().at(particleTypeId);
 
@@ -74,7 +74,7 @@ CollisionModifier::CollisionObject::CollisionObject(const Collider& collider) :
 	killOnContact(collider.killOnContact().value()),
 	bounce(collider.bounce().resultCurve()),
 	friction(collider.friction().resultCurve()) {
-	for(id_t particleTypeId : collider.exclusionSet()) {
+	for(Id particleTypeId : collider.exclusionSet()) {
 		exclusionSet.set(particleTypeId.value());
 	}
 }

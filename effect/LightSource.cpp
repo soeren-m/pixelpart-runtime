@@ -2,7 +2,7 @@
 #include "NodeType.h"
 
 namespace pixelpart {
-LightSource::LightSource(id_t ownId, id_t parentId) : Node(ownId, parentId) {
+LightSource::LightSource(Id ownId, Id parentId) : Node(ownId, parentId) {
 
 }
 

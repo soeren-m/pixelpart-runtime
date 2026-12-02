@@ -63,7 +63,7 @@ const ResourceCollection& Effect::resources() const {
 	return effectResources;
 }
 
-std::vector<ParticleEmissionPair> Effect::particleEmissionPairs(id_t particleEmitterId) const {
+std::vector<ParticleEmissionPair> Effect::particleEmissionPairs(Id particleEmitterId) const {
 	if(!effectSceneGraph.contains(particleEmitterId)) {
 		return std::vector<ParticleEmissionPair>();
 	}
@@ -71,7 +71,7 @@ std::vector<ParticleEmissionPair> Effect::particleEmissionPairs(id_t particleEmi
 	const ParticleEmitter& particleEmitter = effectSceneGraph.at<ParticleEmitter>(particleEmitterId);
 
 	std::vector<ParticleEmissionPair> emissionPairs;
-	for(id_t particleTypeId : particleEmitter.particleTypes()) {
+	for(Id particleTypeId : particleEmitter.particleTypes()) {
 		emissionPairs.emplace_back(particleEmitter.id(), particleTypeId);
 	}
 
@@ -80,7 +80,7 @@ std::vector<ParticleEmissionPair> Effect::particleEmissionPairs(id_t particleEmi
 std::vector<ParticleEmissionPair> Effect::particleEmissionPairs() const {
 	std::vector<ParticleEmissionPair> emissionPairs;
 	for(const ParticleEmitter* particleEmitter : effectSceneGraph.nodesWithType<ParticleEmitter>()) {
-		for(id_t particleTypeId : particleEmitter->particleTypes()) {
+		for(Id particleTypeId : particleEmitter->particleTypes()) {
 			emissionPairs.emplace_back(particleEmitter->id(), particleTypeId);
 		}
 	}

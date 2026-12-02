@@ -535,16 +535,16 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 		jRootNode["node_type"] = "group";
 		jScene.push_back(jRootNode);
 
-		id_t nextNodeId = 1;
-		std::unordered_map<id_t, id_t> newParticleEmitterIds;
-		std::unordered_map<id_t, id_t> particleEmitterParentTypeIds;
-		std::unordered_map<id_t, id_t> particleTypeParentEmitterIds;
+		Id nextNodeId = 1;
+		std::unordered_map<Id, Id> newParticleEmitterIds;
+		std::unordered_map<Id, Id> particleEmitterParentTypeIds;
+		std::unordered_map<Id, Id> particleTypeParentEmitterIds;
 
 		for(nlohmann::ordered_json& jParticleEmitter : jsonData["effect"]["particle_emitters"]) {
-			id_t parentParticleTypeId = jParticleEmitter.value("parent_id", id_t());
+			Id parentParticleTypeId = jParticleEmitter.value("parent_id", Id());
 
-			id_t oldId = jParticleEmitter["id"].get<id_t>();
-			id_t newId = nextNodeId++;
+			Id oldId = jParticleEmitter["id"].get<Id>();
+			Id newId = nextNodeId++;
 			newParticleEmitterIds[oldId] = newId;
 
 			nlohmann::ordered_json jNode;
@@ -586,7 +586,7 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 		}
 
 		for(nlohmann::ordered_json& jForceField : jsonData["effect"]["force_fields"]) {
-			id_t newId = nextNodeId++;
+			Id newId = nextNodeId++;
 
 			nlohmann::ordered_json jNode;
 			jNode["id"] = newId;
@@ -661,7 +661,7 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 		}
 
 		for(nlohmann::ordered_json& jCollider : jsonData["effect"]["colliders"]) {
-			id_t newId = nextNodeId++;
+			Id newId = nextNodeId++;
 
 			nlohmann::ordered_json jNode;
 			jNode["id"] = newId;
@@ -695,7 +695,7 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 		}
 
 		for(nlohmann::ordered_json& jLightSource : jsonData["effect"]["light_sources"]) {
-			id_t newId = nextNodeId++;
+			Id newId = nextNodeId++;
 
 			nlohmann::ordered_json jNode;
 			jNode["id"] = newId;
@@ -746,14 +746,14 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 		}
 
 		for(nlohmann::ordered_json& jParticleType : jsonData["effect"]["particle_types"]) {
-			id_t particleTypeId = jParticleType["id"];
+			Id particleTypeId = jParticleType["id"];
 
 			nlohmann::ordered_json jNewParticleType;
 			jNewParticleType["id"] = particleTypeId;
 			jNewParticleType["parent_id"] = nullptr;
 
-			id_t oldParentId = jParticleType.value("parent_id", id_t());
-			id_t emitterId;
+			Id oldParentId = jParticleType.value("parent_id", Id());
+			Id emitterId;
 			if(newParticleEmitterIds.count(oldParentId) != 0) {
 				emitterId = newParticleEmitterIds.at(oldParentId);
 			}
@@ -800,7 +800,7 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 			jNewParticleType["opacity_variance"] = jParticleType["opacity_variance"];
 
 			for(auto& jNode : jScene) {
-				if(jNode.value("id", id_t()) == emitterId) {
+				if(jNode.value("id", Id()) == emitterId) {
 					jNode["particle_types"].push_back(particleTypeId);
 				}
 			}
@@ -811,17 +811,17 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 		}
 
 		for(nlohmann::ordered_json& jParticleType : jParticles) {
-			id_t particleTypeId = jParticleType["id"];
+			Id particleTypeId = jParticleType["id"];
 			if(particleTypeParentEmitterIds.count(particleTypeId) == 0) {
 				continue;
 			}
 
-			id_t parentEmitterId = particleTypeParentEmitterIds.at(particleTypeId);
+			Id parentEmitterId = particleTypeParentEmitterIds.at(particleTypeId);
 			if(particleEmitterParentTypeIds.count(parentEmitterId) == 0) {
 				continue;
 			}
 
-			id_t parentParticleTypeId = particleEmitterParentTypeIds.at(parentEmitterId);
+			Id parentParticleTypeId = particleEmitterParentTypeIds.at(parentEmitterId);
 			jParticleType["parent_id"] = parentParticleTypeId;
 		}
 
@@ -927,7 +927,7 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 			}
 		};
 
-		std::unordered_set<id_t> lineEmittersIds;
+		std::unordered_set<Id> lineEmittersIds;
 		Transform lineEmitterCorrectionTransform(
 			float3_t(0.0),
 			float3_t(-90.0, 0.0, 0.0),
@@ -935,10 +935,10 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 		Transform inverseLineEmitterCorrectionTransform(
 			math::inverse(lineEmitterCorrectionTransform.matrix()));
 
-		std::unordered_map<id_t, std::uint32_t> nodeDisplayOrdersPerParent;
+		std::unordered_map<Id, std::uint32_t> nodeDisplayOrdersPerParent;
 
 		for(nlohmann::ordered_json& jNode : jsonData["effect"]["scene"]) {
-			id_t parentId = jNode.value("parent_id", id_t());
+			Id parentId = jNode.value("parent_id", Id());
 			std::string nodeType = jNode.value("node_type", "");
 
 			if(nodeDisplayOrdersPerParent.count(parentId) == 0) {
@@ -951,7 +951,7 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 				std::string shape = jNode.value("shape", "");
 
 				if(shape == "line") {
-					lineEmittersIds.insert(jNode["id"].get<id_t>());
+					lineEmittersIds.insert(jNode["id"].get<Id>());
 
 					jsonApplyTransformationToRotation(jNode["rotation"], lineEmitterCorrectionTransform);
 					jsonApplyTransformationToRotationFromLeft(jNode["direction"], inverseLineEmitterCorrectionTransform);
@@ -974,7 +974,7 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 		}
 
 		for(nlohmann::ordered_json& jNode : jsonData["effect"]["scene"]) {
-			id_t parentId = jNode.value("parent_id", id_t());
+			Id parentId = jNode.value("parent_id", Id());
 
 			if(lineEmittersIds.count(parentId) != 0) {
 				jsonApplyTransformationToPositionFromLeft(jNode["position"], inverseLineEmitterCorrectionTransform);
@@ -983,10 +983,10 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 			}
 		}
 
-		std::unordered_map<id_t, std::uint32_t> particleTypeDisplayOrderPerParent;
+		std::unordered_map<Id, std::uint32_t> particleTypeDisplayOrderPerParent;
 
 		for(nlohmann::ordered_json& jParticleType : jsonData["effect"]["particles"]) {
-			id_t parentId = jParticleType.value("parent_id", id_t());
+			Id parentId = jParticleType.value("parent_id", Id());
 
 			if(particleTypeDisplayOrderPerParent.count(parentId) == 0) {
 				particleTypeDisplayOrderPerParent[parentId] = 0;

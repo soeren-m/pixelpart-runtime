@@ -12,7 +12,7 @@ namespace pixelpart {
 class ForceField : public Node {
 public:
 	ForceField() = default;
-	ForceField(id_t ownId, id_t parentId = id_t());
+	ForceField(Id ownId, Id parentId = Id());
 
 	virtual void applyInputs(const ComputeGraph::InputSet& inputs) override;
 
@@ -21,15 +21,15 @@ public:
 	void infinite(bool mode);
 	bool infinite() const;
 
-	std::set<id_t>& exclusionSet();
-	const std::set<id_t>& exclusionSet() const;
+	std::set<Id>& exclusionSet();
+	const std::set<Id>& exclusionSet() const;
 
 	AnimatedProperty<float_t>& strength();
 	const AnimatedProperty<float_t>& strength() const;
 
 private:
 	bool fieldInfinite = false;
-	std::set<id_t> fieldExclusionSet;
+	std::set<Id> fieldExclusionSet;
 	AnimatedProperty<float_t> fieldStrength = AnimatedProperty<float_t>(1.0);
 };
 

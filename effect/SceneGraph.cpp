@@ -34,7 +34,7 @@ SceneGraph::SceneGraph(std::vector<std::unique_ptr<Node>>&& nodeList) : sceneNod
 			continue;
 		}
 
-		id_t id = 0;
+		Id id = 0;
 		while(contains(id)) {
 			id++;
 		}
@@ -76,13 +76,13 @@ SceneGraph::const_iterator SceneGraph::end() const {
 	return const_iterator(sceneNodes.end());
 }
 
-Node& SceneGraph::add(const Node& node, id_t baseId) {
-	id_t id = node.nodeId
-		? id_t(baseId.value() + node.nodeId.value())
+Node& SceneGraph::add(const Node& node, Id baseId) {
+	Id id = node.nodeId
+		? Id(baseId.value() + node.nodeId.value())
 		: baseId;
-	id_t parentId = node.nodeParentId
-		? id_t(baseId.value() + node.nodeParentId.value())
-		: id_t();
+	Id parentId = node.nodeParentId
+		? Id(baseId.value() + node.nodeParentId.value())
+		: Id();
 
 	while(contains(id)) {
 		id++;
@@ -97,10 +97,10 @@ Node& SceneGraph::add(const Node& node, id_t baseId) {
 
 	return *insertedNode;
 }
-Node& SceneGraph::duplicate(id_t id) {
+Node& SceneGraph::duplicate(Id id) {
 	Node& node = at(id);
 
-	id_t insertedNodeId = 0;
+	Id insertedNodeId = 0;
 	while(contains(insertedNodeId)) {
 		insertedNodeId++;
 	}
@@ -114,7 +114,7 @@ Node& SceneGraph::duplicate(id_t id) {
 
 	return *sceneNodes.back();
 }
-void SceneGraph::remove(id_t id) {
+void SceneGraph::remove(Id id) {
 	std::optional<std::size_t> index = indexOf(id);
 	if(!index) {
 		return;
@@ -135,18 +135,18 @@ void SceneGraph::clear() {
 	rebuildIndex();
 }
 
-bool SceneGraph::contains(id_t id) const {
+bool SceneGraph::contains(Id id) const {
 	return indexOf(id).has_value();
 }
 
-Node& SceneGraph::at(id_t id) {
+Node& SceneGraph::at(Id id) {
 	return *sceneNodes.at(indexOf(id).value());
 }
-const Node& SceneGraph::at(id_t id) const {
+const Node& SceneGraph::at(Id id) const {
 	return *sceneNodes.at(indexOf(id).value());
 }
 
-void SceneGraph::parent(id_t id, id_t parentId) {
+void SceneGraph::parent(Id id, Id parentId) {
 	if(parentId == id) {
 		return;
 	}
@@ -163,11 +163,11 @@ void SceneGraph::parent(id_t id, id_t parentId) {
 
 	node.parent(parentId);
 }
-id_t SceneGraph::parentId(id_t id) const {
+Id SceneGraph::parentId(Id id) const {
 	return at(id).nodeParentId;
 }
-std::vector<id_t> SceneGraph::childIds(id_t id) const {
-	std::vector<id_t> result;
+std::vector<Id> SceneGraph::childIds(Id id) const {
+	std::vector<Id> result;
 	for(const auto& otherNode : sceneNodes) {
 		if(otherNode->nodeParentId == id) {
 			result.push_back(otherNode->nodeId);
@@ -176,8 +176,8 @@ std::vector<id_t> SceneGraph::childIds(id_t id) const {
 
 	return result;
 }
-std::vector<id_t> SceneGraph::siblingIds(id_t id) const {
-	std::vector<id_t> result;
+std::vector<Id> SceneGraph::siblingIds(Id id) const {
+	std::vector<Id> result;
 	std::optional<std::size_t> index = indexOf(id);
 	if(!index) {
 		return result;
@@ -193,8 +193,8 @@ std::vector<id_t> SceneGraph::siblingIds(id_t id) const {
 
 	return result;
 }
-std::vector<id_t> SceneGraph::rootIds() const {
-	std::vector<id_t> result;
+std::vector<Id> SceneGraph::rootIds() const {
+	std::vector<Id> result;
 	for(const auto& node : sceneNodes) {
 		if(!node->nodeParentId) {
 			result.push_back(node->nodeId);
@@ -204,13 +204,13 @@ std::vector<id_t> SceneGraph::rootIds() const {
 	return result;
 }
 
-Transform SceneGraph::localTransform(id_t id, const EffectRuntimeContext& runtimeContext, bool useTriggers) const {
+Transform SceneGraph::localTransform(Id id, const EffectRuntimeContext& runtimeContext, bool useTriggers) const {
 	return at(id).transform(runtimeContext, useTriggers);
 }
-Transform SceneGraph::localBaseTransform(id_t id, const EffectRuntimeContext& runtimeContext) const {
+Transform SceneGraph::localBaseTransform(Id id, const EffectRuntimeContext& runtimeContext) const {
 	return at(id).baseTransform(runtimeContext);
 }
-Transform SceneGraph::parentTransform(id_t id, const EffectRuntimeContext& runtimeContext, bool useTriggers) const {
+Transform SceneGraph::parentTransform(Id id, const EffectRuntimeContext& runtimeContext, bool useTriggers) const {
 	const Node& node = at(id);
 	if(node.nodeParentId) {
 		return globalTransform(node.nodeParentId, runtimeContext, useTriggers);
@@ -218,7 +218,7 @@ Transform SceneGraph::parentTransform(id_t id, const EffectRuntimeContext& runti
 
 	return Transform();
 }
-Transform SceneGraph::parentBaseTransform(id_t id, const EffectRuntimeContext& runtimeContext) const {
+Transform SceneGraph::parentBaseTransform(Id id, const EffectRuntimeContext& runtimeContext) const {
 	const Node& node = at(id);
 	if(node.nodeParentId) {
 		return globalBaseTransform(node.nodeParentId, runtimeContext);
@@ -226,7 +226,7 @@ Transform SceneGraph::parentBaseTransform(id_t id, const EffectRuntimeContext& r
 
 	return Transform();
 }
-Transform SceneGraph::globalTransform(id_t id, const EffectRuntimeContext& runtimeContext, bool useTriggers) const {
+Transform SceneGraph::globalTransform(Id id, const EffectRuntimeContext& runtimeContext, bool useTriggers) const {
 	const Node& node = at(id);
 	if(node.nodeParentId) {
 		return globalTransform(node.nodeParentId, runtimeContext, useTriggers) * localTransform(id, runtimeContext, useTriggers);
@@ -234,7 +234,7 @@ Transform SceneGraph::globalTransform(id_t id, const EffectRuntimeContext& runti
 
 	return localTransform(id, runtimeContext, useTriggers);
 }
-Transform SceneGraph::globalBaseTransform(id_t id, const EffectRuntimeContext& runtimeContext) const {
+Transform SceneGraph::globalBaseTransform(Id id, const EffectRuntimeContext& runtimeContext) const {
 	const Node& node = at(id);
 	if(node.nodeParentId) {
 		return globalBaseTransform(node.nodeParentId, runtimeContext) * localBaseTransform(id, runtimeContext);
@@ -252,28 +252,28 @@ void SceneGraph::rebuildIndex() {
 	sceneIndexMap.reserve(sceneNodes.size());
 
 	for(std::size_t nodeIndex = 0; nodeIndex < sceneNodes.size(); nodeIndex++) {
-		id_t id = sceneNodes[nodeIndex]->nodeId;
+		Id id = sceneNodes[nodeIndex]->nodeId;
 		if(id.value() >= sceneIndexMap.size()) {
-			sceneIndexMap.resize(id.value() + 1, id_t::nullValue);
+			sceneIndexMap.resize(id.value() + 1, invalidIndex);
 		}
 
 		sceneIndexMap[id.value()] = nodeIndex;
 	}
 }
-std::optional<std::size_t> SceneGraph::indexOf(id_t id) const {
-	if(id.value() < sceneIndexMap.size() && sceneIndexMap[id.value()] != id_t::nullValue) {
+std::optional<std::size_t> SceneGraph::indexOf(Id id) const {
+	if(id.value() < sceneIndexMap.size() && sceneIndexMap[id.value()] != invalidIndex) {
 		return sceneIndexMap[id.value()];
 	}
 
 	return std::nullopt;
 }
 
-bool SceneGraph::isDescendantOf(id_t parentId, id_t targetId) const {
+bool SceneGraph::isDescendantOf(Id parentId, Id targetId) const {
 	if(!parentId) {
 		return false;
 	}
 
-	for(id_t childId : childIds(parentId)) {
+	for(Id childId : childIds(parentId)) {
 		if(childId == targetId) {
 			return true;
 		}

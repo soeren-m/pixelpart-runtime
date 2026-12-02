@@ -11,7 +11,7 @@ public:
 	using PointList = std::vector<float3_t>;
 
 	LineCollider() = default;
-	LineCollider(id_t ownId, id_t parentId = id_t());
+	LineCollider(Id ownId, Id parentId = Id());
 
 	virtual ColliderType colliderType() const override;
 

@@ -5,7 +5,7 @@
 #include "../effect/ParticleType.h"
 
 namespace pixelpart {
-ParticleVertexGenerator::ParticleVertexGenerator(const Effect& effect, id_t particleEmitterId, id_t particleTypeId,
+ParticleVertexGenerator::ParticleVertexGenerator(const Effect& effect, Id particleEmitterId, Id particleTypeId,
 	const VertexFormat& vertexFormat,
 	std::shared_ptr<ThreadPool> threadPool) : VertexGenerator(),
 	generatorEffect(effect),

@@ -12,7 +12,7 @@
 namespace pixelpart {
 class SpriteVertexGenerator : public VertexGenerator {
 public:
-	SpriteVertexGenerator(const Effect& effect, id_t particleEmitterId, id_t particleTypeId,
+	SpriteVertexGenerator(const Effect& effect, Id particleEmitterId, Id particleTypeId,
 		const VertexFormat& vertexFormat,
 		std::shared_ptr<ThreadPool> threadPool);
 
@@ -136,8 +136,8 @@ private:
 	static matrix3_t rotationMatrix3d(const float3_t& rollYawPitch);
 
 	const Effect& generatorEffect;
-	id_t generatorParticleEmitterId;
-	id_t generatorParticleTypeId;
+	Id generatorParticleEmitterId;
+	Id generatorParticleTypeId;
 
 	VertexFormat generatorVertexFormat;
 

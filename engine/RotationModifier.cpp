@@ -6,7 +6,7 @@
 
 namespace pixelpart {
 void RotationModifier::apply(ParticleCollection::WritePtr particles, std::uint32_t particleCount,
-	const Effect* effect, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) const {
+	const Effect* effect, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) const {
 	const ParticleType& particleType = effect->particleTypes().at(particleTypeId);
 
 	const Curve<float3_t>& particleRotationCurve = particleType.rotation().resultCurve();

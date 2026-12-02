@@ -6,7 +6,7 @@ namespace pixelpart {
 class SpotLightSource : public LightSource {
 public:
 	SpotLightSource() = default;
-	SpotLightSource(id_t ownId, id_t parentId = id_t());
+	SpotLightSource(Id ownId, Id parentId = Id());
 
 	virtual void applyInputs(const ComputeGraph::InputSet& inputs) override;
 

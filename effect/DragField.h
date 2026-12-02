@@ -9,7 +9,7 @@ namespace pixelpart {
 class DragField : public ForceField {
 public:
 	DragField() = default;
-	DragField(id_t ownId, id_t parentId = id_t());
+	DragField(Id ownId, Id parentId = Id());
 
 	virtual void applyInputs(const ComputeGraph::InputSet& inputs) override;
 

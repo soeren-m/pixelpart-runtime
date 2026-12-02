@@ -6,16 +6,16 @@
 #include <algorithm>
 
 namespace pixelpart {
-ShaderGraph::BuildException::BuildException(const char* msg, id_t node, std::optional<std::uint32_t> slot) :
+ShaderGraph::BuildException::BuildException(const char* msg, Id node, std::optional<std::uint32_t> slot) :
 	std::runtime_error(msg), exceptionNodeId(node), exceptionSlotIndex(slot) {
 
 }
-ShaderGraph::BuildException::BuildException(const std::string& msg, id_t node, std::optional<std::uint32_t> slot) :
+ShaderGraph::BuildException::BuildException(const std::string& msg, Id node, std::optional<std::uint32_t> slot) :
 	std::runtime_error(msg), exceptionNodeId(node), exceptionSlotIndex(slot) {
 
 }
 
-id_t ShaderGraph::BuildException::nodeId() const {
+Id ShaderGraph::BuildException::nodeId() const {
 	return exceptionNodeId;
 }
 std::optional<std::uint32_t> ShaderGraph::BuildException::slotIndex() const {
@@ -25,8 +25,8 @@ std::optional<std::uint32_t> ShaderGraph::BuildException::slotIndex() const {
 ShaderGraphSpecification ShaderGraph::specification = ShaderGraphSpecification();
 
 ShaderGraph::ShaderGraph(const ShaderNodeCollection& nodes) : graphNodes(nodes) {
-	id_t maxNodeId = 0;
-	id_t maxLinkId = 0;
+	Id maxNodeId = 0;
+	Id maxLinkId = 0;
 
 	for(const auto& [nodeId, node] : graphNodes) {
 		maxNodeId = std::max(maxNodeId, nodeId);
@@ -44,7 +44,7 @@ ShaderGraph::ShaderGraph(const ShaderNodeCollection& nodes) : graphNodes(nodes) 
 	graphNextLinkId = maxLinkId.value() + 1;
 }
 
-std::string ShaderGraph::build(BuildResult& result, id_t nodeId) const {
+std::string ShaderGraph::build(BuildResult& result, Id nodeId) const {
 	if(nodeId.value() == 0) {
 		result = BuildResult();
 	}
@@ -187,18 +187,18 @@ std::string ShaderGraph::build(BuildResult& result, id_t nodeId) const {
 	return inputCode + "\n" + code;
 }
 
-id_t ShaderGraph::addNode(const std::string& typeName) {
+Id ShaderGraph::addNode(const std::string& typeName) {
 	std::optional<std::uint32_t> typeIndex = findNodeType(typeName);
 	if(!typeIndex) {
-		return id_t();
+		return Id();
 	}
 
-	id_t nodeId = graphNextNodeId++;
+	Id nodeId = graphNextNodeId++;
 	graphNodes[nodeId] = ShaderNode(specification.nodes[typeIndex.value()]);
 
 	return nodeId;
 }
-void ShaderGraph::removeNode(id_t nodeId) {
+void ShaderGraph::removeNode(Id nodeId) {
 	for(auto& [otherNodeId, otherNode] : graphNodes) {
 		for(auto& link : otherNode.inputs()) {
 			if(link.nodeId == nodeId) {
@@ -210,7 +210,7 @@ void ShaderGraph::removeNode(id_t nodeId) {
 	graphNodes.erase(nodeId);
 }
 
-void ShaderGraph::linkNodes(id_t sourceNodeId, id_t targetNodeId, std::uint32_t sourceSlot, std::uint32_t targetSlot) {
+void ShaderGraph::linkNodes(Id sourceNodeId, Id targetNodeId, std::uint32_t sourceSlot, std::uint32_t targetSlot) {
 	if(!containsNode(sourceNodeId) || !containsNode(targetNodeId)) {
 		return;
 	}
@@ -226,7 +226,7 @@ void ShaderGraph::linkNodes(id_t sourceNodeId, id_t targetNodeId, std::uint32_t 
 		sourceNodeId,
 		sourceSlot);
 }
-void ShaderGraph::linkNodes(id_t sourceNodeId, id_t targetNodeId, const std::string& sourceSlotName, const std::string& targetSlotName) {
+void ShaderGraph::linkNodes(Id sourceNodeId, Id targetNodeId, const std::string& sourceSlotName, const std::string& targetSlotName) {
 	if(!containsNode(sourceNodeId) || !containsNode(targetNodeId)) {
 		return;
 	}
@@ -257,7 +257,7 @@ void ShaderGraph::linkNodes(id_t sourceNodeId, id_t targetNodeId, const std::str
 			sourceSlot.value());
 	}
 }
-void ShaderGraph::unlinkNodes(id_t sourceNodeId, id_t targetNodeId, std::uint32_t targetSlot) {
+void ShaderGraph::unlinkNodes(Id sourceNodeId, Id targetNodeId, std::uint32_t targetSlot) {
 	if(!containsNode(sourceNodeId) || !containsNode(targetNodeId)) {
 		return;
 	}
@@ -269,7 +269,7 @@ void ShaderGraph::unlinkNodes(id_t sourceNodeId, id_t targetNodeId, std::uint32_
 
 	targetNode.inputs()[targetSlot] = ShaderNode::Link();
 }
-void ShaderGraph::unlinkNodes(id_t linkId) {
+void ShaderGraph::unlinkNodes(Id linkId) {
 	for(auto& [nodeId, node] : graphNodes) {
 		for(auto& link : node.inputs()) {
 			if(link.id == linkId) {
@@ -280,21 +280,21 @@ void ShaderGraph::unlinkNodes(id_t linkId) {
 	}
 }
 
-void ShaderGraph::nodeName(id_t nodeId, const std::string& name) {
+void ShaderGraph::nodeName(Id nodeId, const std::string& name) {
 	if(!containsNode(nodeId)) {
 		return;
 	}
 
 	graphNodes[nodeId].name(name);
 }
-void ShaderGraph::nodeParameter(id_t nodeId, std::uint32_t parameterIndex, VariantParameter::Value value) {
+void ShaderGraph::nodeParameter(Id nodeId, std::uint32_t parameterIndex, VariantParameter::Value value) {
 	if(!containsNode(nodeId) || parameterIndex >= graphNodes[nodeId].parameters().size()) {
 		return;
 	}
 
 	graphNodes[nodeId].parameters()[parameterIndex] = value;
 }
-void ShaderGraph::nodeParameter(id_t nodeId, const std::string& parameterName, VariantParameter::Value value) {
+void ShaderGraph::nodeParameter(Id nodeId, const std::string& parameterName, VariantParameter::Value value) {
 	if(!containsNode(nodeId)) {
 		return;
 	}
@@ -306,14 +306,14 @@ void ShaderGraph::nodeParameter(id_t nodeId, const std::string& parameterName, V
 		}
 	}
 }
-void ShaderGraph::nodeParameterNode(id_t nodeId, bool enable) {
+void ShaderGraph::nodeParameterNode(Id nodeId, bool enable) {
 	if(!containsNode(nodeId)) {
 		return;
 	}
 
 	graphNodes[nodeId].parameterNode(enable);
 }
-void ShaderGraph::nodePosition(id_t nodeId, const float2_t& position) {
+void ShaderGraph::nodePosition(Id nodeId, const float2_t& position) {
 	if(!containsNode(nodeId)) {
 		return;
 	}
@@ -321,18 +321,18 @@ void ShaderGraph::nodePosition(id_t nodeId, const float2_t& position) {
 	graphNodes[nodeId].move(position);
 }
 
-bool ShaderGraph::containsNode(id_t nodeId) const {
+bool ShaderGraph::containsNode(Id nodeId) const {
 	return graphNodes.count(nodeId) != 0;
 }
-const ShaderNode& ShaderGraph::node(id_t nodeId) const {
+const ShaderNode& ShaderGraph::node(Id nodeId) const {
 	return graphNodes.at(nodeId);
 }
 const ShaderGraph::ShaderNodeCollection& ShaderGraph::nodes() const {
 	return graphNodes;
 }
 
-std::unordered_map<id_t, VariantParameter> ShaderGraph::shaderParameters() const {
-	std::unordered_map<id_t, VariantParameter> parameters;
+std::unordered_map<Id, VariantParameter> ShaderGraph::shaderParameters() const {
+	std::unordered_map<Id, VariantParameter> parameters;
 
 	for(const auto& [nodeId, node] : graphNodes) {
 		const ShaderNodeType& shaderNodeType = nodeType(node.type());
@@ -351,11 +351,11 @@ bool ShaderGraph::containsNodeType(const std::string& typeName) const{
 const ShaderNodeType& ShaderGraph::nodeType(const std::string& typeName) const {
 	return specification.nodes.at(findNodeType(typeName).value());
 }
-const ShaderNodeType& ShaderGraph::nodeType(id_t nodeId) const {
+const ShaderNodeType& ShaderGraph::nodeType(Id nodeId) const {
 	return specification.nodes.at(findNodeType(graphNodes.at(nodeId).type()).value());
 }
 
-std::string ShaderGraph::buildValueString(const VariantValue& value, id_t nodeId, BuildResult& buildResult) const {
+std::string ShaderGraph::buildValueString(const VariantValue& value, Id nodeId, BuildResult& buildResult) const {
 	std::string valueString;
 	switch(value.type()) {
 		case VariantValue::typeBool: {
@@ -401,7 +401,7 @@ std::string ShaderGraph::buildValueString(const VariantValue& value, id_t nodeId
 
 	return valueString;
 }
-std::string ShaderGraph::buildParameterValueString(const VariantParameter::Value& parameterValue, id_t nodeId, BuildResult& buildResult) const {
+std::string ShaderGraph::buildParameterValueString(const VariantParameter::Value& parameterValue, Id nodeId, BuildResult& buildResult) const {
 	std::string valueString;
 	switch(parameterValue.type()) {
 		case VariantParameter::Value::typeInt:
@@ -534,7 +534,7 @@ std::optional<std::uint32_t> ShaderGraph::findNodeSignature(const ShaderNode& no
 		std::vector<TypeMatch> currentMatch(node.inputs().size(), TypeMatch::none);
 		for(std::size_t inputIndex = 0; inputIndex < node.inputs().size(); inputIndex++) {
 			VariantValue::Type inputType = VariantValue::typeNull;
-			id_t sourceNodeId = node.inputs()[inputIndex].nodeId;
+			Id sourceNodeId = node.inputs()[inputIndex].nodeId;
 
 			if(graphNodes.count(sourceNodeId) != 0) {
 				std::uint32_t sourceSlot = node.inputs()[inputIndex].slot;

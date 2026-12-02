@@ -1,7 +1,7 @@
 #include "ParticleEmissionPair.h"
 
 namespace pixelpart {
-ParticleEmissionPair::ParticleEmissionPair(id_t emitter, id_t type) :
+ParticleEmissionPair::ParticleEmissionPair(Id emitter, Id type) :
 	emitterId(emitter), typeId(type) {
 
 }

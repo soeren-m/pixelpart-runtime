@@ -3,16 +3,16 @@
 #include <algorithm>
 
 namespace pixelpart {
-ComputeGraph::EvaluationException::EvaluationException(const char* msg, id_t node, std::optional<std::uint32_t> slot) :
+ComputeGraph::EvaluationException::EvaluationException(const char* msg, Id node, std::optional<std::uint32_t> slot) :
 	std::runtime_error(msg), exceptionNodeId(node), exceptionSlotIndex(slot) {
 
 }
-ComputeGraph::EvaluationException::EvaluationException(const std::string& msg, id_t node, std::optional<std::uint32_t> slot) :
+ComputeGraph::EvaluationException::EvaluationException(const std::string& msg, Id node, std::optional<std::uint32_t> slot) :
 	std::runtime_error(msg), exceptionNodeId(node), exceptionSlotIndex(slot) {
 
 }
 
-id_t ComputeGraph::EvaluationException::nodeId() const {
+Id ComputeGraph::EvaluationException::nodeId() const {
 	return exceptionNodeId;
 }
 std::optional<std::uint32_t> ComputeGraph::EvaluationException::slotIndex() const {
@@ -28,8 +28,8 @@ ComputeGraph::ComputeGraph(const ComputeNodeCollection& initialNodes) {
 		}
 	}
 
-	id_t maxNodeId = 0;
-	id_t maxLinkId = 0;
+	Id maxNodeId = 0;
+	Id maxLinkId = 0;
 
 	for(const auto& [nodeId, node] : graphNodes) {
 		maxNodeId = std::max(maxNodeId, nodeId);
@@ -89,7 +89,7 @@ std::vector<VariantValue> ComputeGraph::evaluate(const InputSet& graphInputs) co
 
 	return evaluate(graphInputs, buildResult);
 }
-std::vector<VariantValue> ComputeGraph::evaluate(const InputSet& graphInputs, BuildResult& result, id_t nodeId) const {
+std::vector<VariantValue> ComputeGraph::evaluate(const InputSet& graphInputs, BuildResult& result, Id nodeId) const {
 	auto nodeIt = graphNodes.find(nodeId);
 	if(nodeIt == graphNodes.end()) {
 		return std::vector<VariantValue>();
@@ -151,8 +151,8 @@ std::vector<VariantValue> ComputeGraph::evaluate(const InputSet& graphInputs, Bu
 	return activeNode->evaluate(in);
 }
 
-id_t ComputeGraph::addNode(const std::string& typeName) {
-	id_t nodeId = graphNextNodeId;
+Id ComputeGraph::addNode(const std::string& typeName) {
+	Id nodeId = graphNextNodeId;
 
 	ComputeGraph::nodeFactory.registerNodes();
 	std::unique_ptr<ComputeNode> node = nodeFactory.createNode(typeName);
@@ -164,7 +164,7 @@ id_t ComputeGraph::addNode(const std::string& typeName) {
 
 	return nodeId;
 }
-void ComputeGraph::removeNode(id_t nodeId) {
+void ComputeGraph::removeNode(Id nodeId) {
 	for(auto& [otherNodeId, otherNode] : graphNodes) {
 		for(auto& link : otherNode->inputLinks()) {
 			if(link.nodeId == nodeId) {
@@ -175,7 +175,7 @@ void ComputeGraph::removeNode(id_t nodeId) {
 
 	graphNodes.erase(nodeId);
 }
-bool ComputeGraph::containsNode(id_t nodeId) const {
+bool ComputeGraph::containsNode(Id nodeId) const {
 	auto nodeIt = graphNodes.find(nodeId);
 	if(nodeIt == graphNodes.end()) {
 		return false;
@@ -184,7 +184,7 @@ bool ComputeGraph::containsNode(id_t nodeId) const {
 	return nodeIt->second != nullptr;
 }
 
-void ComputeGraph::linkNodes(id_t sourceNodeId, id_t targetNodeId, std::uint32_t sourceSlot, std::uint32_t targetSlot) {
+void ComputeGraph::linkNodes(Id sourceNodeId, Id targetNodeId, std::uint32_t sourceSlot, std::uint32_t targetSlot) {
 	if(!containsNode(sourceNodeId) || !containsNode(targetNodeId)) {
 		return;
 	}
@@ -200,7 +200,7 @@ void ComputeGraph::linkNodes(id_t sourceNodeId, id_t targetNodeId, std::uint32_t
 		sourceNodeId,
 		sourceSlot);
 }
-void ComputeGraph::linkNodes(id_t sourceNodeId, id_t targetNodeId, const std::string& sourceSlotName, const std::string& targetSlotName) {
+void ComputeGraph::linkNodes(Id sourceNodeId, Id targetNodeId, const std::string& sourceSlotName, const std::string& targetSlotName) {
 	if(!containsNode(sourceNodeId) || !containsNode(targetNodeId)) {
 		return;
 	}
@@ -218,7 +218,7 @@ void ComputeGraph::linkNodes(id_t sourceNodeId, id_t targetNodeId, const std::st
 			sourceSlot.value());
 	}
 }
-void ComputeGraph::linkNodeToInput(id_t targetNodeId, std::uint32_t targetSlot, id_t inputId) {
+void ComputeGraph::linkNodeToInput(Id targetNodeId, std::uint32_t targetSlot, Id inputId) {
 	if(!containsNode(targetNodeId)) {
 		return;
 	}
@@ -230,10 +230,10 @@ void ComputeGraph::linkNodeToInput(id_t targetNodeId, std::uint32_t targetSlot, 
 
 	targetNode->inputLinks()[targetSlot] = ComputeNode::Link(
 		graphNextLinkId++,
-		id_t(),
+		Id(),
 		inputId.value());
 }
-void ComputeGraph::unlinkNodes(id_t sourceNodeId, id_t targetNodeId, std::uint32_t targetSlot) {
+void ComputeGraph::unlinkNodes(Id sourceNodeId, Id targetNodeId, std::uint32_t targetSlot) {
 	if(!containsNode(sourceNodeId) || !containsNode(targetNodeId)) {
 		return;
 	}
@@ -245,7 +245,7 @@ void ComputeGraph::unlinkNodes(id_t sourceNodeId, id_t targetNodeId, std::uint32
 
 	targetNode->inputLinks()[targetSlot] = ComputeNode::Link();
 }
-void ComputeGraph::unlinkNodes(id_t linkId) {
+void ComputeGraph::unlinkNodes(Id linkId) {
 	for(auto& [nodeId, node] : graphNodes) {
 		for(auto& link : node->inputLinks()) {
 			if(link.id == linkId) {
@@ -265,7 +265,7 @@ void ComputeGraph::unlinkRemovedInputs(const InputSet& graphInputs) {
 	}
 }
 
-void ComputeGraph::nodeName(id_t nodeId, const std::string& name) {
+void ComputeGraph::nodeName(Id nodeId, const std::string& name) {
 	if(!containsNode(nodeId)) {
 		return;
 	}
@@ -273,7 +273,7 @@ void ComputeGraph::nodeName(id_t nodeId, const std::string& name) {
 	auto& node = graphNodes.at(nodeId);
 	node->name(name);
 }
-void ComputeGraph::nodeParameter(id_t nodeId, std::uint32_t parameterIndex, VariantParameter::Value value) {
+void ComputeGraph::nodeParameter(Id nodeId, std::uint32_t parameterIndex, VariantParameter::Value value) {
 	if(!containsNode(nodeId)) {
 		return;
 	}
@@ -281,7 +281,7 @@ void ComputeGraph::nodeParameter(id_t nodeId, std::uint32_t parameterIndex, Vari
 	auto& node = graphNodes.at(nodeId);
 	node->parameterValue(parameterIndex) = value;
 }
-void ComputeGraph::nodeParameter(id_t nodeId, const std::string& parameterName, VariantParameter::Value value) {
+void ComputeGraph::nodeParameter(Id nodeId, const std::string& parameterName, VariantParameter::Value value) {
 	if(!containsNode(nodeId)) {
 		return;
 	}
@@ -295,7 +295,7 @@ void ComputeGraph::nodeParameter(id_t nodeId, const std::string& parameterName, 
 
 	node->parameterValue(parameterIndex.value()) = value;
 }
-void ComputeGraph::nodePosition(id_t nodeId, const float2_t& position) {
+void ComputeGraph::nodePosition(Id nodeId, const float2_t& position) {
 	if(!containsNode(nodeId)) {
 		return;
 	}
@@ -304,7 +304,7 @@ void ComputeGraph::nodePosition(id_t nodeId, const float2_t& position) {
 	node->move(position);
 }
 
-const ComputeNode& ComputeGraph::node(id_t nodeId) const {
+const ComputeNode& ComputeGraph::node(Id nodeId) const {
 	return *(graphNodes.at(nodeId));
 }
 const ComputeGraph::ComputeNodeCollection& ComputeGraph::nodes() const {
@@ -345,7 +345,7 @@ std::optional<std::uint32_t> ComputeGraph::findNodeSignature(const InputSet& gra
 		std::vector<TypeMatch> currentMatch(activeNode.inputLinks().size(), TypeMatch::none);
 		for(std::size_t inputIndex = 0; inputIndex < activeNode.inputLinks().size(); inputIndex++) {
 			VariantValue::Type inputType = VariantValue::typeNull;
-			id_t sourceNodeId = activeNode.inputLinks()[inputIndex].nodeId;
+			Id sourceNodeId = activeNode.inputLinks()[inputIndex].nodeId;
 
 			if(containsNode(sourceNodeId)) {
 				std::uint32_t sourceSlot = activeNode.inputLinks()[inputIndex].slot;
@@ -385,7 +385,7 @@ std::optional<std::uint32_t> ComputeGraph::findNodeSignature(const InputSet& gra
 }
 
 void to_json(nlohmann::ordered_json& j, const ComputeGraph& computeGraph) {
-	std::vector<id_t> nodeIds;
+	std::vector<Id> nodeIds;
 	nodeIds.reserve(computeGraph.nodes().size());
 	for(const auto& [nodeId, node] : computeGraph.nodes()) {
 		nodeIds.push_back(nodeId);
@@ -395,7 +395,7 @@ void to_json(nlohmann::ordered_json& j, const ComputeGraph& computeGraph) {
 
 	nlohmann::ordered_json& jNodes = j["nodes"];
 
-	for(id_t nodeId : nodeIds) {
+	for(Id nodeId : nodeIds) {
 		nlohmann::ordered_json jNodeEntry;
 		jNodeEntry.push_back(nodeId);
 		jNodeEntry.push_back(computeGraph.node(nodeId));
@@ -413,7 +413,7 @@ void from_json(const nlohmann::ordered_json& j, ComputeGraph& computeGraph) {
 
 	ComputeGraph::ComputeNodeCollection nodes;
 	for(const nlohmann::ordered_json& jNodeEntry : j.at("nodes")) {
-		id_t nodeId = jNodeEntry.at(0);
+		Id nodeId = jNodeEntry.at(0);
 
 		const nlohmann::ordered_json& jNode = jNodeEntry.at(1);
 		std::string nodeType = jNode.at("type");

@@ -23,15 +23,15 @@ public:
 	friend class ParticleTypeCollection;
 
 	ParticleType() = default;
-	ParticleType(id_t ownId);
+	ParticleType(Id ownId);
 
 	void applyInputs(const ComputeGraph::InputSet& inputs);
 	bool usesResource(const std::string& resourceId) const;
 
-	id_t id() const;
+	Id id() const;
 
-	void parent(id_t parentId);
-	id_t parentId() const;
+	void parent(Id parentId);
+	Id parentId() const;
 
 	void name(const std::string& name);
 	const std::string& name() const;
@@ -162,8 +162,8 @@ public:
 	const StaticProperty<float_t>& opacityVariance() const;
 
 private:
-	id_t particleTypeId = id_t();
-	id_t parentParticleTypeId = id_t();
+	Id particleTypeId = Id();
+	Id parentParticleTypeId = Id();
 	std::string particleTypeName;
 	std::uint32_t particleTypeDisplayOrder = 0;
 

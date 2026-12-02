@@ -11,7 +11,7 @@ namespace pixelpart {
 class LightSource : public Node {
 public:
 	LightSource() = default;
-	LightSource(id_t ownId, id_t parentId = id_t());
+	LightSource(Id ownId, Id parentId = Id());
 
 	virtual void applyInputs(const ComputeGraph::InputSet& inputs) override;
 

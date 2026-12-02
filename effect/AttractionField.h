@@ -9,7 +9,7 @@ namespace pixelpart {
 class AttractionField : public ForceField {
 public:
 	AttractionField() = default;
-	AttractionField(id_t ownId, id_t parentId = id_t());
+	AttractionField(Id ownId, Id parentId = Id());
 
 	virtual ForceFieldType forceFieldType() const override;
 

@@ -3,7 +3,7 @@
 #include <algorithm>
 
 namespace pixelpart {
-ParticleEmitter::ParticleEmitter(id_t ownId, id_t parentId) : Node(ownId, parentId) {
+ParticleEmitter::ParticleEmitter(Id ownId, Id parentId) : Node(ownId, parentId) {
 
 }
 
@@ -21,20 +21,20 @@ bool ParticleEmitter::primary() const {
 	return primaryEmitter;
 }
 
-void ParticleEmitter::particleTypes(const std::vector<id_t>& particleTypes) {
+void ParticleEmitter::particleTypes(const std::vector<Id>& particleTypes) {
 	emitterParticleTypes = particleTypes;
 }
-void ParticleEmitter::addParticleType(id_t particleTypeId) {
+void ParticleEmitter::addParticleType(Id particleTypeId) {
 	emitterParticleTypes.push_back(particleTypeId);
 }
-void ParticleEmitter::removeParticleType(id_t particleTypeId) {
+void ParticleEmitter::removeParticleType(Id particleTypeId) {
 	emitterParticleTypes.erase(
 		std::remove(emitterParticleTypes.begin(), emitterParticleTypes.end(), particleTypeId), emitterParticleTypes.end());
 }
-bool ParticleEmitter::hasParticleType(id_t particleTypeId) const {
+bool ParticleEmitter::hasParticleType(Id particleTypeId) const {
 	return std::find(emitterParticleTypes.begin(), emitterParticleTypes.end(), particleTypeId) != emitterParticleTypes.end();
 }
-const std::vector<id_t>& ParticleEmitter::particleTypes() const {
+const std::vector<Id>& ParticleEmitter::particleTypes() const {
 	return emitterParticleTypes;
 }
 
@@ -133,12 +133,12 @@ void to_json(nlohmann::ordered_json& j, const ParticleEmitter& particleEmitter) 
 	});
 }
 void from_json(const nlohmann::ordered_json& j, ParticleEmitter& particleEmitter) {
-	particleEmitter = ParticleEmitter(j.at("id").get<id_t>());
+	particleEmitter = ParticleEmitter(j.at("id").get<Id>());
 
 	from_json(j, static_cast<Node&>(particleEmitter));
 
 	particleEmitter.primary(j.value("primary", true));
-	particleEmitter.particleTypes(j.value("particle_types", std::vector<id_t>()));
+	particleEmitter.particleTypes(j.value("particle_types", std::vector<Id>()));
 	particleEmitter.shape(j.value("shape", ParticleEmitter::Shape::point));
 	particleEmitter.path() = j.value("path", Polyline());
 	particleEmitter.distribution(j.value("distribution", ParticleEmitter::Distribution::uniform));

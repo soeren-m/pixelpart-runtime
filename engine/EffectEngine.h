@@ -17,10 +17,10 @@ public:
 	virtual void reset(const EffectRuntimeState& initialState, EffectRuntimeContext initialContext) = 0;
 	virtual void reseed(std::uint32_t seed) = 0;
 
-	virtual void generateParticles(std::uint32_t count, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) = 0;
+	virtual void generateParticles(std::uint32_t count, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) = 0;
 	virtual void clearParticles() = 0;
 
-	virtual void activateTrigger(id_t triggerId) = 0;
+	virtual void activateTrigger(Id triggerId) = 0;
 
 	virtual void selectLod(std::uint32_t lod) = 0;
 

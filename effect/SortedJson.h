@@ -9,8 +9,8 @@
 
 namespace pixelpart {
 template <typename T>
-nlohmann::ordered_json toSortedJson(const std::unordered_map<id_t, T>& objects) {
-	std::vector<id_t> ids;
+nlohmann::ordered_json toSortedJson(const std::unordered_map<Id, T>& objects) {
+	std::vector<Id> ids;
 	ids.reserve(objects.size());
 	for(const auto& entry : objects) {
 		ids.push_back(entry.first);
@@ -19,7 +19,7 @@ nlohmann::ordered_json toSortedJson(const std::unordered_map<id_t, T>& objects) 
 	std::sort(ids.begin(), ids.end());
 
 	nlohmann::ordered_json j = nlohmann::ordered_json::array();
-	for(id_t id : ids) {
+	for(Id id : ids) {
 		j.push_back(nlohmann::ordered_json::array({
 			nlohmann::ordered_json(id),
 			nlohmann::ordered_json(objects.at(id))

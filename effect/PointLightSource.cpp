@@ -1,7 +1,7 @@
 #include "PointLightSource.h"
 
 namespace pixelpart {
-PointLightSource::PointLightSource(id_t ownId, id_t parentId) : LightSource(ownId, parentId) {
+PointLightSource::PointLightSource(Id ownId, Id parentId) : LightSource(ownId, parentId) {
 
 }
 
@@ -21,7 +21,7 @@ void to_json(nlohmann::ordered_json& j, const PointLightSource& lightSource) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, PointLightSource& lightSource) {
-	lightSource = PointLightSource(j.at("id").get<id_t>());
+	lightSource = PointLightSource(j.at("id").get<Id>());
 	from_json(j, static_cast<LightSource&>(lightSource));
 }
 }

@@ -20,7 +20,7 @@ public:
 	virtual void clear(EffectRuntimeState& state) const override;
 
 	virtual void generate(EffectRuntimeState& state, std::uint32_t count,
-		const Effect* effect, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) const override;
+		const Effect* effect, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) const override;
 
 private:
 	struct ParticleEmitterEmissionData {
@@ -41,7 +41,7 @@ private:
 		float_t spread;
 		float3_t velocity;
 
-		ParticleEmitterEmissionData(const Effect* effect, id_t particleEmitterId, EffectRuntimeContext runtimeContext, bool useTriggers, const Transform& prevTransform);
+		ParticleEmitterEmissionData(const Effect* effect, Id particleEmitterId, EffectRuntimeContext runtimeContext, bool useTriggers, const Transform& prevTransform);
 	};
 
 	struct ParticleTypeEmissionData {

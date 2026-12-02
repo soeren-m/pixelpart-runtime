@@ -10,7 +10,7 @@
 #include <algorithm>
 
 namespace pixelpart {
-TrailVertexGenerator::TrailVertexGenerator(const Effect& effect, id_t particleEmitterId, id_t particleTypeId,
+TrailVertexGenerator::TrailVertexGenerator(const Effect& effect, Id particleEmitterId, Id particleTypeId,
 	const VertexFormat& vertexFormat,
 	std::shared_ptr<ThreadPool> threadPool) : VertexGenerator(),
 	generatorEffect(effect),

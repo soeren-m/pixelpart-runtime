@@ -1,7 +1,7 @@
 #include "VortexField.h"
 
 namespace pixelpart {
-VortexField::VortexField(id_t ownId, id_t parentId) : ForceField(ownId, parentId) {
+VortexField::VortexField(Id ownId, Id parentId) : ForceField(ownId, parentId) {
 
 }
 
@@ -39,7 +39,7 @@ void to_json(nlohmann::ordered_json& j, const VortexField& field) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, VortexField& field) {
-	field = VortexField(j.at("id").get<id_t>());
+	field = VortexField(j.at("id").get<Id>());
 	from_json(j, static_cast<ForceField&>(field));
 
 	nlohmann::ordered_json jVortexField = j.value("vortex", nlohmann::ordered_json::object());

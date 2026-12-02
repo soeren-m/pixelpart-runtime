@@ -15,14 +15,14 @@ public:
 	using PointList = std::vector<float3_t>;
 
 	Collider() = default;
-	Collider(id_t ownId, id_t parentId = id_t());
+	Collider(Id ownId, Id parentId = Id());
 
 	virtual void applyInputs(const ComputeGraph::InputSet& inputs) override;
 
 	virtual ColliderType colliderType() const = 0;
 
-	std::set<id_t>& exclusionSet();
-	const std::set<id_t>& exclusionSet() const;
+	std::set<Id>& exclusionSet();
+	const std::set<Id>& exclusionSet() const;
 
 	StaticProperty<bool>& killOnContact();
 	const StaticProperty<bool>& killOnContact() const;
@@ -34,7 +34,7 @@ public:
 	const AnimatedProperty<float_t>& friction() const;
 
 private:
-	std::set<id_t> colliderExclusionSet;
+	std::set<Id> colliderExclusionSet;
 
 	StaticProperty<bool> colliderKillOnContact = StaticProperty<bool>(false);
 

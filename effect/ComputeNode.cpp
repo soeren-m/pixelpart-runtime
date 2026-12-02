@@ -14,7 +14,7 @@ std::optional<std::uint32_t> ComputeNode::InputException::index() const {
 	return exceptionIndex;
 }
 
-ComputeNode::Link::Link(id_t linkId, id_t linkNodeId, std::uint32_t linkSlot) :
+ComputeNode::Link::Link(Id linkId, Id linkNodeId, std::uint32_t linkSlot) :
 	id(linkId), nodeId(linkNodeId), slot(linkSlot) {
 
 }
@@ -208,8 +208,8 @@ void from_json(const nlohmann::ordered_json& j, ComputeNode::Signature& signatur
 }
 void from_json(const nlohmann::ordered_json& j, ComputeNode::Link& link) {
 	link = ComputeNode::Link(
-		j.value("id", id_t()),
-		j.value("node", id_t()),
+		j.value("id", Id()),
+		j.value("node", Id()),
 		j.value("slot", 0));
 }
 void from_json(const nlohmann::ordered_json& j, ComputeNode& node) {

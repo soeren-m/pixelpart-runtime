@@ -5,7 +5,7 @@ EffectEvent::EffectEvent(const std::string& name, float_t time) :
 	eventName(name), eventTime(time) {
 
 }
-EffectEvent::EffectEvent(const std::string& name, id_t nodeId, float_t time) :
+EffectEvent::EffectEvent(const std::string& name, Id nodeId, float_t time) :
 	eventName(name), eventNodeId(nodeId), eventTime(time) {
 
 }
@@ -17,10 +17,10 @@ const std::string& EffectEvent::name() const {
 	return eventName;
 }
 
-void EffectEvent::nodeId(id_t nodeId) {
+void EffectEvent::nodeId(Id nodeId) {
 	eventNodeId = nodeId;
 }
-id_t EffectEvent::nodeId() const {
+Id EffectEvent::nodeId() const {
 	return eventNodeId;
 }
 
@@ -41,7 +41,7 @@ void to_json(nlohmann::ordered_json& j, const EffectEvent& event) {
 void from_json(const nlohmann::ordered_json& j, EffectEvent& event) {
 	event = EffectEvent(
 		j.value("name", ""),
-		j.value("node_id", id_t()),
+		j.value("node_id", Id()),
 		j.value("time", 0.0));
 }
 }

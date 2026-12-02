@@ -5,5 +5,5 @@
 #include <unordered_map>
 
 namespace pixelpart {
-using EffectTriggerCollection = std::unordered_map<id_t, EffectTrigger>;
+using EffectTriggerCollection = std::unordered_map<Id, EffectTrigger>;
 }

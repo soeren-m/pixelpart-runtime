@@ -13,13 +13,13 @@ public:
 
 	ParticleCollectionMap& particleCollections();
 	const ParticleCollectionMap& particleCollections() const;
-	ParticleCollection* particleCollection(id_t particleEmitterId, id_t particleTypeId);
-	const ParticleCollection* particleCollection(id_t particleEmitterId, id_t particleTypeId) const;
+	ParticleCollection* particleCollection(Id particleEmitterId, Id particleTypeId);
+	const ParticleCollection* particleCollection(Id particleEmitterId, Id particleTypeId) const;
 
 	ParticleEmissionStateMap& particleEmissionStates();
 	const ParticleEmissionStateMap& particleEmissionStates() const;
-	ParticleEmissionState* particleEmissionState(id_t particleEmitterId, id_t particleTypeId);
-	const ParticleEmissionState* particleEmissionState(id_t particleEmitterId, id_t particleTypeId) const;
+	ParticleEmissionState* particleEmissionState(Id particleEmitterId, Id particleTypeId);
+	const ParticleEmissionState* particleEmissionState(Id particleEmitterId, Id particleTypeId) const;
 
 	std::uint32_t& particleIdCounter();
 	std::uint32_t particleIdCounter() const;

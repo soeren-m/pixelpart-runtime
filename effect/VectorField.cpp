@@ -1,7 +1,7 @@
 #include "VectorField.h"
 
 namespace pixelpart {
-VectorField::VectorField(id_t ownId, id_t parentId) : ForceField(ownId, parentId) {
+VectorField::VectorField(Id ownId, Id parentId) : ForceField(ownId, parentId) {
 
 }
 
@@ -55,7 +55,7 @@ void to_json(nlohmann::ordered_json& j, const VectorField& field) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, VectorField& field) {
-	field = VectorField(j.at("id").get<id_t>());
+	field = VectorField(j.at("id").get<Id>());
 	from_json(j, static_cast<ForceField&>(field));
 
 	nlohmann::ordered_json jVectorField = j.value("vector", nlohmann::ordered_json());

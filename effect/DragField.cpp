@@ -1,7 +1,7 @@
 #include "DragField.h"
 
 namespace pixelpart {
-DragField::DragField(id_t ownId, id_t parentId) : ForceField(ownId, parentId) {
+DragField::DragField(Id ownId, Id parentId) : ForceField(ownId, parentId) {
 
 }
 
@@ -46,7 +46,7 @@ void to_json(nlohmann::ordered_json& j, const DragField& field) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, DragField& field) {
-	field = DragField(j.at("id").get<id_t>());
+	field = DragField(j.at("id").get<Id>());
 	from_json(j, static_cast<ForceField&>(field));
 
 	nlohmann::ordered_json jDragField = j.value("drag", nlohmann::ordered_json::object());

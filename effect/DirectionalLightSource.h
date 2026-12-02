@@ -6,7 +6,7 @@ namespace pixelpart {
 class DirectionalLightSource : public LightSource {
 public:
 	DirectionalLightSource() = default;
-	DirectionalLightSource(id_t ownId, id_t parentId = id_t());
+	DirectionalLightSource(Id ownId, Id parentId = Id());
 
 	virtual LightSourceType lightSourceType() const override;
 

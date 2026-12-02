@@ -72,7 +72,7 @@ void DefaultParticleGenerator::generate(EffectRuntimeState& state,
 
 			emissionState.emissionCount -= static_cast<float_t>(initializeParticles(emittedParticleCount, lodStrategy.lifetimeFactor(),
 				state, emissionState,
-				particleCollection, nullptr, id_t::nullValue,
+				particleCollection, nullptr, ParticleCollection::invalidId,
 				effect, emissionPair, runtimeContext,
 				emitterEmissionData, ptypeEmissionData));
 		}
@@ -202,7 +202,7 @@ void DefaultParticleGenerator::clear(EffectRuntimeState& state) const {
 }
 
 void DefaultParticleGenerator::generate(EffectRuntimeState& state, std::uint32_t count,
-	const Effect* effect, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext) const {
+	const Effect* effect, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext) const {
 	ParticleEmissionPair emissionPair(particleEmitterId, particleTypeId);
 	ParticleCollection* particleCollection = state.particleCollection(particleEmitterId, particleTypeId);
 	ParticleEmissionState* particleEmissionState = state.particleEmissionState(particleEmitterId, particleTypeId);
@@ -215,12 +215,12 @@ void DefaultParticleGenerator::generate(EffectRuntimeState& state, std::uint32_t
 
 	initializeParticles(count, 1.0,
 		state, *particleEmissionState,
-		*particleCollection, nullptr, id_t::nullValue,
+		*particleCollection, nullptr, ParticleCollection::invalidId,
 		effect, emissionPair, runtimeContext,
 		emitterEmissionData, ptypeEmissionData);
 }
 
-DefaultParticleGenerator::ParticleEmitterEmissionData::ParticleEmitterEmissionData(const Effect* effect, id_t particleEmitterId, EffectRuntimeContext runtimeContext, bool useTriggers, const Transform& prevTransform) {
+DefaultParticleGenerator::ParticleEmitterEmissionData::ParticleEmitterEmissionData(const Effect* effect, Id particleEmitterId, EffectRuntimeContext runtimeContext, bool useTriggers, const Transform& prevTransform) {
 	const ParticleEmitter& particleEmitter = effect->sceneGraph().at<ParticleEmitter>(particleEmitterId);
 
 	float_t life = particleEmitter.life(runtimeContext, useTriggers);
@@ -282,10 +282,10 @@ std::uint32_t DefaultParticleGenerator::initializeParticles(std::uint32_t numPar
 
 	matrix4_t simulationSpaceToGlobalTransform = ptypeEmissionData.localCoords ? emitterEmissionData.globalTransform : matrix4_t(1.0);
 	matrix4_t localToSimulationSpaceTransform;
-	std::uint32_t parentId = id_t::nullValue;
+	std::uint32_t parentId = ParticleCollection::invalidId;
 	float3_t parentVelocity;
 
-	if(parentParticle == id_t::nullValue) {
+	if(parentParticle == ParticleCollection::invalidId) {
 		localToSimulationSpaceTransform = !ptypeEmissionData.localCoords ? emitterEmissionData.globalTransform : matrix4_t(1.0);
 		parentVelocity = emitterEmissionData.velocity;
 	}

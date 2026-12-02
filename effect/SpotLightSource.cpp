@@ -1,7 +1,7 @@
 #include "SpotLightSource.h"
 
 namespace pixelpart {
-SpotLightSource::SpotLightSource(id_t ownId, id_t parentId) : LightSource(ownId, parentId) {
+SpotLightSource::SpotLightSource(Id ownId, Id parentId) : LightSource(ownId, parentId) {
 
 }
 
@@ -44,7 +44,7 @@ void to_json(nlohmann::ordered_json& j, const SpotLightSource& lightSource) {
 	});
 }
 void from_json(const nlohmann::ordered_json& j, SpotLightSource& lightSource) {
-	lightSource = SpotLightSource(j.at("id").get<id_t>());
+	lightSource = SpotLightSource(j.at("id").get<Id>());
 	from_json(j, static_cast<LightSource&>(lightSource));
 
 	lightSource.spotAngle() = j.value("spot_angle", AnimatedProperty<float_t>(45.0));

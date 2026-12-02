@@ -10,7 +10,7 @@
 namespace pixelpart {
 class MaterialInstance {
 public:
-	using ParameterValueMap = std::unordered_map<id_t, VariantParameter::Value>;
+	using ParameterValueMap = std::unordered_map<Id, VariantParameter::Value>;
 
 	MaterialInstance() = default;
 	MaterialInstance(const std::string& materialId, bool builtIn);

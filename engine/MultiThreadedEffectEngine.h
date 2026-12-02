@@ -31,10 +31,10 @@ public:
 	virtual void reset(const EffectRuntimeState& initialState, EffectRuntimeContext initialContext) override;
 	virtual void reseed(std::uint32_t seed) override;
 
-	virtual void generateParticles(std::uint32_t count, id_t particleEmitterId, id_t particleTypeId, EffectRuntimeContext runtimeContext = EffectRuntimeContext()) override;
+	virtual void generateParticles(std::uint32_t count, Id particleEmitterId, Id particleTypeId, EffectRuntimeContext runtimeContext = EffectRuntimeContext()) override;
 	virtual void clearParticles() override;
 
-	virtual void activateTrigger(id_t triggerId) override;
+	virtual void activateTrigger(Id triggerId) override;
 
 	virtual void selectLod(std::uint32_t lod) override;
 
