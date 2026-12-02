@@ -170,7 +170,7 @@ private:
 	ParticleSimulationSpace particleSimulationSpace = ParticleSimulationSpace::global;
 	std::vector<ParticleLodStrategy> particleLodStrategy;
 	RotationMode particleRotationMode = RotationMode::angle;
-	AlignmentMode particleAlignmentMode = AlignmentMode::view_position;
+	AlignmentMode particleAlignmentMode = AlignmentMode::viewPosition;
 
 	StaticProperty<float3_t> particlePivot = StaticProperty<float3_t>(float3_t(0.0));
 	StaticProperty<float_t> particleMotionPathForce = StaticProperty<float_t>(0.0);

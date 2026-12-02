@@ -54,10 +54,10 @@ float3_t generateLineSpawnPosition(float_t length,
 		case ParticleEmitter::Distribution::hole: {
 			return float3_t(randomInverseCentered(rng, -length, +length) * 0.5, 0.0, 0.0);
 		}
-		case ParticleEmitter::Distribution::grid_random: {
+		case ParticleEmitter::Distribution::gridRandom: {
 			return float3_t(randomUniformGrid(rng, gridSize, -length, +length) * 0.5, 0.0, 0.0);
 		}
-		case ParticleEmitter::Distribution::grid_ordered: {
+		case ParticleEmitter::Distribution::gridOrdered: {
 			float_t x = sampleGrid1d(gridIndex, gridSize, -length, +length) * 0.5;
 			gridIndex = (gridIndex + 1) % gridSize;
 			return float3_t(x, 0.0, 0.0);
@@ -118,7 +118,7 @@ float3_t generateEllipseSpawnPosition(const float2_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_random: {
+		case ParticleEmitter::Distribution::gridRandom: {
 			r = randomUniformGrid(rng, gridSizeX, 0.0, 1.0);
 			phi = randomUniformGrid(rng, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 			point = float3_t(
@@ -128,17 +128,17 @@ float3_t generateEllipseSpawnPosition(const float2_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_ordered: {
+		case ParticleEmitter::Distribution::gridOrdered: {
 			switch(gridOrder) {
-				case ParticleEmitter::GridOrder::x_y_z:
-				case ParticleEmitter::GridOrder::x_z_y:
-				case ParticleEmitter::GridOrder::z_x_y:
+				case ParticleEmitter::GridOrder::xyz:
+				case ParticleEmitter::GridOrder::xzy:
+				case ParticleEmitter::GridOrder::zxy:
 					r = sampleGrid1d(gridIndex, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid2d(gridIndex, gridSizeX, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					break;
-				case ParticleEmitter::GridOrder::y_x_z:
-				case ParticleEmitter::GridOrder::y_z_x:
-				case ParticleEmitter::GridOrder::z_y_x:
+				case ParticleEmitter::GridOrder::yxz:
+				case ParticleEmitter::GridOrder::yzx:
+				case ParticleEmitter::GridOrder::zyx:
 					r = sampleGrid2d(gridIndex, gridSizeY, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid1d(gridIndex, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					break;
@@ -230,7 +230,7 @@ float3_t generateRectangleSpawnPosition(const float2_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_random: {
+		case ParticleEmitter::Distribution::gridRandom: {
 			point = float3_t(
 				randomUniformGrid(rng, gridSizeX, -size.x, +size.x),
 				randomUniformGrid(rng, gridSizeY, -size.y, +size.y),
@@ -238,19 +238,19 @@ float3_t generateRectangleSpawnPosition(const float2_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_ordered: {
+		case ParticleEmitter::Distribution::gridOrdered: {
 			switch(gridOrder) {
-				case ParticleEmitter::GridOrder::x_y_z:
-				case ParticleEmitter::GridOrder::x_z_y:
-				case ParticleEmitter::GridOrder::z_x_y:
+				case ParticleEmitter::GridOrder::xyz:
+				case ParticleEmitter::GridOrder::xzy:
+				case ParticleEmitter::GridOrder::zxy:
 					point = float3_t(
 						sampleGrid1d(gridIndex, gridSizeX, -size.x, +size.x),
 						sampleGrid2d(gridIndex, gridSizeX, gridSizeY, -size.y, +size.y),
 						0.0) * 0.5;
 					break;
-				case ParticleEmitter::GridOrder::y_x_z:
-				case ParticleEmitter::GridOrder::y_z_x:
-				case ParticleEmitter::GridOrder::z_y_x:
+				case ParticleEmitter::GridOrder::yxz:
+				case ParticleEmitter::GridOrder::yzx:
+				case ParticleEmitter::GridOrder::zyx:
 					point = float3_t(
 						sampleGrid2d(gridIndex, gridSizeY, gridSizeX, -size.x, +size.x),
 						sampleGrid1d(gridIndex, gridSizeY, -size.y, +size.y),
@@ -294,11 +294,11 @@ float3_t generatePathSpawnPosition(const float3_t& size,
 			d = randomInverseCentered(rng, 0.0, path.length());
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_random: {
+		case ParticleEmitter::Distribution::gridRandom: {
 			d = randomUniformGrid(rng, gridSize, 0.0, path.length());
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_ordered: {
+		case ParticleEmitter::Distribution::gridOrdered: {
 			d = sampleGrid1d(gridIndex, gridSize, 0.0, path.length());
 			gridIndex = (gridIndex + 1) % gridSize;
 			break;
@@ -375,7 +375,7 @@ float3_t generateEllipsoidSpawnPosition(const float3_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_random: {
+		case ParticleEmitter::Distribution::gridRandom: {
 			float_t r = randomUniformGrid(rng, gridSizeX, 0.0, 1.0);
 			float_t phi = randomUniformGrid(rng, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 			float_t theta = randomUniformGrid(rng, gridSizeZ, 0.0, math::pi);
@@ -389,37 +389,37 @@ float3_t generateEllipsoidSpawnPosition(const float3_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_ordered: {
+		case ParticleEmitter::Distribution::gridOrdered: {
 			float_t r = 0.0;
 			float_t phi = 0.0;
 			float_t theta = 0.0;
 			switch(gridOrder) {
-				case ParticleEmitter::GridOrder::x_y_z:
+				case ParticleEmitter::GridOrder::xyz:
 					r = sampleGrid1d(gridIndex, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid2d(gridIndex, gridSizeX, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					theta = sampleGrid3d(gridIndex, gridSizeX, gridSizeY, gridSizeZ, 0.0, math::pi);
 					break;
-				case ParticleEmitter::GridOrder::x_z_y:
+				case ParticleEmitter::GridOrder::xzy:
 					r = sampleGrid1d(gridIndex, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid3d(gridIndex, gridSizeX, gridSizeZ, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					theta = sampleGrid2d(gridIndex, gridSizeX, gridSizeZ, 0.0, math::pi);
 					break;
-				case ParticleEmitter::GridOrder::y_x_z:
+				case ParticleEmitter::GridOrder::yxz:
 					r = sampleGrid2d(gridIndex, gridSizeY, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid1d(gridIndex, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					theta = sampleGrid3d(gridIndex, gridSizeY, gridSizeX, gridSizeZ, 0.0, math::pi);
 					break;
-				case ParticleEmitter::GridOrder::y_z_x:
+				case ParticleEmitter::GridOrder::yzx:
 					r = sampleGrid3d(gridIndex, gridSizeY, gridSizeZ, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid1d(gridIndex, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					theta = sampleGrid2d(gridIndex, gridSizeY, gridSizeZ, 0.0, math::pi);
 					break;
-				case ParticleEmitter::GridOrder::z_x_y:
+				case ParticleEmitter::GridOrder::zxy:
 					r = sampleGrid2d(gridIndex, gridSizeZ, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid3d(gridIndex, gridSizeZ, gridSizeX, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					theta = sampleGrid1d(gridIndex, gridSizeZ, 0.0, math::pi);
 					break;
-				case ParticleEmitter::GridOrder::z_y_x:
+				case ParticleEmitter::GridOrder::zyx:
 					r = sampleGrid3d(gridIndex, gridSizeZ, gridSizeY, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid2d(gridIndex, gridSizeZ, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					theta = sampleGrid1d(gridIndex, gridSizeZ, 0.0, math::pi);
@@ -531,7 +531,7 @@ float3_t generateCuboidSpawnPosition(const float3_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_random: {
+		case ParticleEmitter::Distribution::gridRandom: {
 			point = float3_t(
 				randomUniformGrid(rng, gridSizeX, -size.x, +size.x),
 				randomUniformGrid(rng, gridSizeY, -size.y, +size.y),
@@ -539,39 +539,39 @@ float3_t generateCuboidSpawnPosition(const float3_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_ordered: {
+		case ParticleEmitter::Distribution::gridOrdered: {
 			switch(gridOrder) {
-				case ParticleEmitter::GridOrder::x_y_z:
+				case ParticleEmitter::GridOrder::xyz:
 					point = float3_t(
 						sampleGrid1d(gridIndex, gridSizeX, -size.x, +size.x),
 						sampleGrid2d(gridIndex, gridSizeX, gridSizeY, -size.y, +size.y),
 						sampleGrid3d(gridIndex, gridSizeX, gridSizeY, gridSizeZ, -size.z, +size.z)) * 0.5;
 					break;
-				case ParticleEmitter::GridOrder::x_z_y:
+				case ParticleEmitter::GridOrder::xzy:
 					point = float3_t(
 						sampleGrid1d(gridIndex, gridSizeX, -size.x, +size.x),
 						sampleGrid3d(gridIndex, gridSizeX, gridSizeZ, gridSizeY, -size.y, +size.y),
 						sampleGrid2d(gridIndex, gridSizeX, gridSizeZ, -size.z, +size.z)) * 0.5;
 					break;
-				case ParticleEmitter::GridOrder::y_x_z:
+				case ParticleEmitter::GridOrder::yxz:
 					point = float3_t(
 						sampleGrid2d(gridIndex, gridSizeY, gridSizeX, -size.x, +size.x),
 						sampleGrid1d(gridIndex, gridSizeY, -size.y, +size.y),
 						sampleGrid3d(gridIndex, gridSizeY, gridSizeX, gridSizeZ, -size.z, +size.z)) * 0.5;
 					break;
-				case ParticleEmitter::GridOrder::y_z_x:
+				case ParticleEmitter::GridOrder::yzx:
 					point = float3_t(
 						sampleGrid3d(gridIndex, gridSizeY, gridSizeZ, gridSizeX, -size.x, +size.x),
 						sampleGrid1d(gridIndex, gridSizeY, -size.y, +size.y),
 						sampleGrid2d(gridIndex, gridSizeY, gridSizeZ, -size.z, +size.z)) * 0.5;
 					break;
-				case ParticleEmitter::GridOrder::z_x_y:
+				case ParticleEmitter::GridOrder::zxy:
 					point = float3_t(
 						sampleGrid2d(gridIndex, gridSizeZ, gridSizeX, -size.x, +size.y),
 						sampleGrid3d(gridIndex, gridSizeZ, gridSizeX, gridSizeY, -size.y, +size.y),
 						sampleGrid1d(gridIndex, gridSizeZ, -size.z, +size.z)) * 0.5;
 					break;
-				case ParticleEmitter::GridOrder::z_y_x:
+				case ParticleEmitter::GridOrder::zyx:
 					point = float3_t(
 						sampleGrid3d(gridIndex, gridSizeZ, gridSizeY, gridSizeX, -size.x, +size.x),
 						sampleGrid2d(gridIndex, gridSizeZ, gridSizeY, -size.y, +size.y),
@@ -683,7 +683,7 @@ float3_t generateCylinderSpawnPosition(const float3_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_random: {
+		case ParticleEmitter::Distribution::gridRandom: {
 			float_t r = randomUniformGrid(rng, gridSizeX, 0.0, 1.0);
 			float_t phi = randomUniformGrid(rng, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 			float_t h = randomUniformGrid(rng, gridSizeZ, -1.0, +1.0);
@@ -694,37 +694,37 @@ float3_t generateCylinderSpawnPosition(const float3_t& size,
 
 			break;
 		}
-		case ParticleEmitter::Distribution::grid_ordered: {
+		case ParticleEmitter::Distribution::gridOrdered: {
 			float_t r = 0.0;
 			float_t phi = 0.0;
 			float_t h = 0.0;
 			switch(gridOrder) {
-				case ParticleEmitter::GridOrder::x_y_z:
+				case ParticleEmitter::GridOrder::xyz:
 					r = sampleGrid1d(gridIndex, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid2d(gridIndex, gridSizeX, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					h = sampleGrid3d(gridIndex, gridSizeX, gridSizeY, gridSizeZ, -1.0, +1.0);
 					break;
-				case ParticleEmitter::GridOrder::x_z_y:
+				case ParticleEmitter::GridOrder::xzy:
 					r = sampleGrid1d(gridIndex, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid3d(gridIndex, gridSizeX, gridSizeZ, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					h = sampleGrid2d(gridIndex, gridSizeX, gridSizeZ, -1.0, +1.0);
 					break;
-				case ParticleEmitter::GridOrder::y_x_z:
+				case ParticleEmitter::GridOrder::yxz:
 					r = sampleGrid2d(gridIndex, gridSizeY, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid1d(gridIndex, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					h = sampleGrid3d(gridIndex, gridSizeY, gridSizeX, gridSizeZ, -1.0, +1.0);
 					break;
-				case ParticleEmitter::GridOrder::y_z_x:
+				case ParticleEmitter::GridOrder::yzx:
 					r = sampleGrid3d(gridIndex, gridSizeY, gridSizeZ, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid1d(gridIndex, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					h = sampleGrid2d(gridIndex, gridSizeY, gridSizeZ, -1.0, +1.0);
 					break;
-				case ParticleEmitter::GridOrder::z_x_y:
+				case ParticleEmitter::GridOrder::zxy:
 					r = sampleGrid2d(gridIndex, gridSizeZ, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid3d(gridIndex, gridSizeZ, gridSizeX, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					h = sampleGrid1d(gridIndex, gridSizeZ, -1.0, +1.0);
 					break;
-				case ParticleEmitter::GridOrder::z_y_x:
+				case ParticleEmitter::GridOrder::zyx:
 					r = sampleGrid3d(gridIndex, gridSizeZ, gridSizeY, gridSizeX, 0.0, 1.0);
 					phi = sampleGrid2d(gridIndex, gridSizeZ, gridSizeY, 0.0, math::twoPi * (1.0 - 1.0 / static_cast<float_t>(gridSizeY)));
 					h = sampleGrid1d(gridIndex, gridSizeZ, -1.0, +1.0);

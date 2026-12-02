@@ -40,11 +40,11 @@ AddComputeNode::AddComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue::Int(0), VariantValue::Int(0) },
 	{ }) {
@@ -59,11 +59,11 @@ SubtractComputeNode::SubtractComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue::Int(0), VariantValue::Int(0) },
 	{ }) {
@@ -78,11 +78,11 @@ MultiplyComputeNode::MultiplyComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue::Int(1), VariantValue::Int(1) },
 	{ }) {
@@ -97,11 +97,11 @@ DivideComputeNode::DivideComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue::Int(1), VariantValue::Int(1) },
 	{ }) {
@@ -116,11 +116,11 @@ ModComputeNode::ModComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue(), VariantValue::Int(1) },
 	{ }) {
@@ -129,19 +129,19 @@ ModComputeNode::ModComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> ModComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_int:
+		case VariantValue::typeInt:
 			result = VariantValue::Int(in[0].valueInt() % in[1].toInt());
 			break;
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::mod(in[0].valueFloat(), in[1].toFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::mod(in[0].valueFloat2(), in[1].toFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::mod(in[0].valueFloat3(), in[1].toFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::mod(in[0].valueFloat4(), in[1].toFloat4()));
 			break;
 		default:
@@ -156,11 +156,11 @@ PowComputeNode::PowComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue(), VariantValue::Float(1.0) },
 	{ }) {
@@ -169,19 +169,19 @@ PowComputeNode::PowComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> PowComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_int:
+		case VariantValue::typeInt:
 			result = VariantValue::Int(math::pow(in[0].valueInt(), in[1].toInt()));
 			break;
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::pow(in[0].valueFloat(), in[1].toFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::pow(in[0].valueFloat2(), in[1].toFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::pow(in[0].valueFloat3(), in[1].toFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::pow(in[0].valueFloat4(), in[1].toFloat4()));
 			break;
 		default:
@@ -196,10 +196,10 @@ ExpComputeNode::ExpComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -208,16 +208,16 @@ ExpComputeNode::ExpComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> ExpComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::exp(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::exp(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::exp(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::exp(in[0].valueFloat4()));
 			break;
 		default:
@@ -232,10 +232,10 @@ LogComputeNode::LogComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -244,16 +244,16 @@ LogComputeNode::LogComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> LogComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::log(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::log(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::log(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::log(in[0].valueFloat4()));
 			break;
 		default:
@@ -268,11 +268,11 @@ SignComputeNode::SignComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -281,19 +281,19 @@ SignComputeNode::SignComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> SignComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_int:
+		case VariantValue::typeInt:
 			result = VariantValue::Int(math::sign(in[0].valueInt()));
 			break;
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::sign(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::sign(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::sign(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::sign(in[0].valueFloat4()));
 			break;
 		default:
@@ -308,11 +308,11 @@ AbsComputeNode::AbsComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -321,19 +321,19 @@ AbsComputeNode::AbsComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> AbsComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_int:
+		case VariantValue::typeInt:
 			result = VariantValue::Int(math::abs(in[0].valueInt()));
 			break;
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::abs(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::abs(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::abs(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::abs(in[0].valueFloat4()));
 			break;
 		default:
@@ -348,11 +348,11 @@ MinComputeNode::MinComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -361,19 +361,19 @@ MinComputeNode::MinComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> MinComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_int:
+		case VariantValue::typeInt:
 			result = VariantValue::Int(math::min(in[0].valueInt(), in[1].toInt()));
 			break;
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::min(in[0].valueFloat(), in[1].toFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::min(in[0].valueFloat2(), in[1].toFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::min(in[0].valueFloat3(), in[1].toFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::min(in[0].valueFloat4(), in[1].toFloat4()));
 			break;
 		default:
@@ -388,11 +388,11 @@ MaxComputeNode::MaxComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -401,19 +401,19 @@ MaxComputeNode::MaxComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> MaxComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_int:
+		case VariantValue::typeInt:
 			result = VariantValue::Int(math::max(in[0].valueInt(), in[1].toInt()));
 			break;
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::max(in[0].valueFloat(), in[1].toFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::max(in[0].valueFloat2(), in[1].toFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::max(in[0].valueFloat3(), in[1].toFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::max(in[0].valueFloat4(), in[1].toFloat4()));
 			break;
 		default:
@@ -428,11 +428,11 @@ ClampComputeNode::ClampComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value", "compute_slot_min", "compute_slot_max" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_int } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue(), VariantValue::Float(0.0), VariantValue::Float(1.0) },
 	{ }) {
@@ -441,19 +441,19 @@ ClampComputeNode::ClampComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> ClampComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_int:
+		case VariantValue::typeInt:
 			result = VariantValue::Int(math::clamp(in[0].valueInt(), in[1].toInt(), in[2].toInt()));
 			break;
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::clamp(in[0].valueFloat(), in[1].toFloat(), in[2].toFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::clamp(in[0].valueFloat2(), in[1].toFloat2(), in[2].toFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::clamp(in[0].valueFloat3(), in[1].toFloat3(), in[2].toFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::clamp(in[0].valueFloat4(), in[1].toFloat4(), in[2].toFloat4()));
 			break;
 		default:
@@ -468,10 +468,10 @@ LerpComputeNode::LerpComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b", "compute_slot_factor" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float, VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2, VariantValue::type_float }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3, VariantValue::type_float }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4, VariantValue::type_float }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2, VariantValue::typeFloat }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3, VariantValue::typeFloat }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4, VariantValue::typeFloat }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue(), VariantValue(), VariantValue::Float(0.5) },
 	{ }) {
@@ -480,16 +480,16 @@ LerpComputeNode::LerpComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> LerpComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::linearInterpolation(in[0].valueFloat(), in[1].toFloat(), in[2].toFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::linearInterpolation(in[0].valueFloat2(), in[1].toFloat2(), in[2].toFloat()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::linearInterpolation(in[0].valueFloat3(), in[1].toFloat3(), in[2].toFloat()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::linearInterpolation(in[0].valueFloat4(), in[1].toFloat4(), in[2].toFloat()));
 			break;
 		default:
@@ -504,10 +504,10 @@ FloorComputeNode::FloorComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -516,16 +516,16 @@ FloorComputeNode::FloorComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> FloorComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::floor(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::floor(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::floor(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::floor(in[0].valueFloat4()));
 			break;
 		default:
@@ -540,10 +540,10 @@ CeilComputeNode::CeilComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -552,16 +552,16 @@ CeilComputeNode::CeilComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> CeilComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::ceil(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::ceil(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::ceil(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::ceil(in[0].valueFloat4()));
 			break;
 		default:
@@ -576,10 +576,10 @@ RoundComputeNode::RoundComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -588,16 +588,16 @@ RoundComputeNode::RoundComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> RoundComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::round(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::round(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::round(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::round(in[0].valueFloat4()));
 			break;
 		default:
@@ -612,10 +612,10 @@ SqrtComputeNode::SqrtComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -624,16 +624,16 @@ SqrtComputeNode::SqrtComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> SqrtComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::sqrt(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::sqrt(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::sqrt(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::sqrt(in[0].valueFloat4()));
 			break;
 		default:
@@ -648,10 +648,10 @@ SinComputeNode::SinComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -660,16 +660,16 @@ SinComputeNode::SinComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> SinComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::sin(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::sin(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::sin(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::sin(in[0].valueFloat4()));
 			break;
 		default:
@@ -684,10 +684,10 @@ CosComputeNode::CosComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -696,16 +696,16 @@ CosComputeNode::CosComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> CosComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::cos(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::cos(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::cos(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::cos(in[0].valueFloat4()));
 			break;
 		default:
@@ -720,10 +720,10 @@ AsinComputeNode::AsinComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -732,16 +732,16 @@ AsinComputeNode::AsinComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> AsinComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::asin(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::asin(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::asin(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::asin(in[0].valueFloat4()));
 			break;
 		default:
@@ -756,10 +756,10 @@ AcosComputeNode::AcosComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -768,16 +768,16 @@ AcosComputeNode::AcosComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> AcosComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::acos(in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::acos(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::acos(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::acos(in[0].valueFloat4()));
 			break;
 		default:
@@ -792,9 +792,9 @@ DotComputeNode::DotComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float } }
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -803,13 +803,13 @@ DotComputeNode::DotComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> DotComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float(math::dot(in[0].valueFloat2(), in[1].toFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float(math::dot(in[0].valueFloat3(), in[1].toFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float(math::dot(in[0].valueFloat4(), in[1].toFloat4()));
 			break;
 		default:
@@ -824,7 +824,7 @@ CrossComputeNode::CrossComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } }
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -839,9 +839,9 @@ NormalizeComputeNode::NormalizeComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_vector" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -850,13 +850,13 @@ NormalizeComputeNode::NormalizeComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> NormalizeComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::normalize(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::normalize(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::normalize(in[0].valueFloat4()));
 			break;
 		default:
@@ -871,9 +871,9 @@ VectorLengthComputeNode::VectorLengthComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_vector" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float2 }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float3 }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float4 }, { VariantValue::type_float } }
+		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat } }
 	},
 	{ VariantValue() },
 	{ }) {
@@ -882,13 +882,13 @@ VectorLengthComputeNode::VectorLengthComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> VectorLengthComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float(math::length(in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float(math::length(in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float(math::length(in[0].valueFloat4()));
 			break;
 		default:
@@ -903,10 +903,10 @@ StepComputeNode::StepComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value", "compute_slot_edge" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue(), VariantValue::Float(0.0) },
 	{ }) {
@@ -915,16 +915,16 @@ StepComputeNode::StepComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> StepComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::stepInterpolation(0.0, 1.0, in[1].toFloat(), in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::stepInterpolation(float2_t(0.0), float2_t(1.0), in[1].toFloat2(), in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::stepInterpolation(float3_t(0.0), float3_t(1.0), in[1].toFloat3(), in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::stepInterpolation(float4_t(0.0), float4_t(1.0), in[1].toFloat4(), in[0].valueFloat4()));
 			break;
 		default:
@@ -939,10 +939,10 @@ SmoothstepComputeNode::SmoothstepComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_value", "compute_slot_edge1", "compute_slot_edge2" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_float, VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_float2 } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_float3 } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } }
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } }
 	},
 	{ VariantValue(), VariantValue::Float(0.0), VariantValue::Float(1.0) },
 	{ }) {
@@ -951,16 +951,16 @@ SmoothstepComputeNode::SmoothstepComputeNode() : ComputeNodeBase(typeName,
 std::vector<VariantValue> SmoothstepComputeNode::evaluate(const std::vector<VariantValue>& in) const {
 	VariantValue result;
 	switch(in[0].type()) {
-		case VariantValue::type_float:
+		case VariantValue::typeFloat:
 			result = VariantValue::Float(math::smoothstepInterpolation(0.0, 1.0, in[1].toFloat(), in[2].toFloat(), in[0].valueFloat()));
 			break;
-		case VariantValue::type_float2:
+		case VariantValue::typeFloat2:
 			result = VariantValue::Float2(math::smoothstepInterpolation(float2_t(0.0), float2_t(1.0), in[1].toFloat2(), in[2].toFloat2(), in[0].valueFloat2()));
 			break;
-		case VariantValue::type_float3:
+		case VariantValue::typeFloat3:
 			result = VariantValue::Float3(math::smoothstepInterpolation(float3_t(0.0), float3_t(1.0), in[1].toFloat3(), in[2].toFloat3(), in[0].valueFloat3()));
 			break;
-		case VariantValue::type_float4:
+		case VariantValue::typeFloat4:
 			result = VariantValue::Float4(math::smoothstepInterpolation(float4_t(0.0), float4_t(1.0), in[1].toFloat4(), in[2].toFloat4(), in[0].valueFloat4()));
 			break;
 		default:

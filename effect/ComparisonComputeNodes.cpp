@@ -16,12 +16,12 @@ EqualComputeNode::EqualComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_bool, VariantValue::type_bool }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_bool } }
+		Signature{ { VariantValue::typeBool, VariantValue::typeBool }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeBool } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -36,12 +36,12 @@ NotEqualComputeNode::NotEqualComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_bool, VariantValue::type_bool }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float2, VariantValue::type_float2 }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float3, VariantValue::type_float3 }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_bool } }
+		Signature{ { VariantValue::typeBool, VariantValue::typeBool }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeBool } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -56,8 +56,8 @@ ApproxEqualComputeNode::ApproxEqualComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_bool } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ VariantParameter::FloatParameter("compute_param_epsilon", 0.001, 0.0, std::numeric_limits<float>::max()) }) {
@@ -74,8 +74,8 @@ LessComputeNode::LessComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_bool } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -90,8 +90,8 @@ LessOrEqualComputeNode::LessOrEqualComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_bool } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -106,8 +106,8 @@ GreaterComputeNode::GreaterComputeNode() : ComputeNodeBase(typeName,
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_bool } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -122,8 +122,8 @@ GreaterOrEqualComputeNode::GreaterOrEqualComputeNode() : ComputeNodeBase(typeNam
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_result" },
 	{
-		Signature{ { VariantValue::type_int, VariantValue::type_int }, { VariantValue::type_bool } },
-		Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_bool } }
+		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
+		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
 	},
 	{ VariantValue(), VariantValue() },
 	{ }) {

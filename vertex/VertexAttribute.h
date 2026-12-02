@@ -9,7 +9,7 @@ namespace pixelpart {
 struct VertexAttribute {
 	VertexAttributeUsage usage = VertexAttributeUsage::position3d;
 	VertexDataGenerationMode dataGenerationMode = VertexDataGenerationMode::vertex;
-	VertexDataType componentType = VertexDataType::type_float;
+	VertexDataType componentType = VertexDataType::typeFloat;
 	std::size_t bufferIndex = 0;
 	std::size_t byteOffset = 0;
 	std::size_t byteStride = 0;

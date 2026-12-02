@@ -116,7 +116,7 @@ Node* ParticleEmitter::cloneImpl() const {
 void to_json(nlohmann::ordered_json& j, const ParticleEmitter& particleEmitter) {
 	to_json(j, static_cast<const Node&>(particleEmitter));
 	j.update(nlohmann::ordered_json{
-		{ "node_type", NodeType::particle_emitter },
+		{ "node_type", NodeType::particleEmitter },
 		{ "primary", particleEmitter.primary() },
 		{ "particle_types", particleEmitter.particleTypes() },
 		{ "shape", particleEmitter.shape() },
@@ -142,7 +142,7 @@ void from_json(const nlohmann::ordered_json& j, ParticleEmitter& particleEmitter
 	particleEmitter.shape(j.value("shape", ParticleEmitter::Shape::point));
 	particleEmitter.path() = j.value("path", Polyline());
 	particleEmitter.distribution(j.value("distribution", ParticleEmitter::Distribution::uniform));
-	particleEmitter.gridOrder(j.value("grid_order", ParticleEmitter::GridOrder::x_y_z));
+	particleEmitter.gridOrder(j.value("grid_order", ParticleEmitter::GridOrder::xyz));
 	particleEmitter.gridSize(
 		j.value("grid_size_x", 5u),
 		j.value("grid_size_y", 5u),

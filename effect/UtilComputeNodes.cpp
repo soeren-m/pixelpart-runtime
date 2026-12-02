@@ -13,7 +13,7 @@ CurveComputeNode::CurveComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_util",
 	{ "compute_slot_value" },
 	{ "compute_slot_result" },
-	{ Signature{ { VariantValue::type_float }, { VariantValue::type_float } } },
+	{ Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } } },
 	{ VariantValue::Float(0.0) },
 	{ VariantParameter::CurveParameter("compute_param_curve", Curve<float_t>(0.5, CurveInterpolation::linear)) }) {
 
@@ -26,7 +26,7 @@ Split2ComputeNode::Split2ComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_util",
 	{ "compute_slot_vector" },
 	{ "compute_slot_x", "compute_slot_y" },
-	{ Signature{ { VariantValue::type_float2 }, { VariantValue::type_float, VariantValue::type_float } } },
+	{ Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat, VariantValue::typeFloat } } },
 	{ VariantValue() },
 	{ }) {
 
@@ -42,7 +42,7 @@ Split3ComputeNode::Split3ComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_util",
 	{ "compute_slot_vector" },
 	{ "compute_slot_x", "compute_slot_y", "compute_slot_z" },
-	{ Signature{ { VariantValue::type_float3 }, { VariantValue::type_float, VariantValue::type_float, VariantValue::type_float } } },
+	{ Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat } } },
 	{ VariantValue() },
 	{ }) {
 
@@ -59,7 +59,7 @@ Split4ComputeNode::Split4ComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_util",
 	{ "compute_slot_vector" },
 	{ "compute_slot_x", "compute_slot_y", "compute_slot_z", "compute_slot_w" },
-	{ Signature{ { VariantValue::type_float4 }, { VariantValue::type_float, VariantValue::type_float, VariantValue::type_float, VariantValue::type_float } } },
+	{ Signature{ { VariantValue::typeFloat4 }, { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat } } },
 	{ VariantValue() },
 	{ }) {
 
@@ -77,7 +77,7 @@ Merge2ComputeNode::Merge2ComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_util",
 	{ "compute_slot_x", "compute_slot_y" },
 	{ "compute_slot_vector" },
-	{ Signature{ { VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float2 } } },
+	{ Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat2 } } },
 	{ VariantValue::Float(0.0), VariantValue::Float(0.0) },
 	{ }) {
 
@@ -92,7 +92,7 @@ Merge3ComputeNode::Merge3ComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_util",
 	{ "compute_slot_x", "compute_slot_y", "compute_slot_z" },
 	{ "compute_slot_vector" },
-	{ Signature{ { VariantValue::type_float, VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float3 } } },
+	{ Signature{ { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat3 } } },
 	{ VariantValue::Float(0.0), VariantValue::Float(0.0), VariantValue::Float(0.0) },
 	{ }) {
 
@@ -107,7 +107,7 @@ Merge4ComputeNode::Merge4ComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_util",
 	{ "compute_slot_x", "compute_slot_y", "compute_slot_z", "compute_slot_w" },
 	{ "compute_slot_vector" },
-	{ Signature{ { VariantValue::type_float, VariantValue::type_float, VariantValue::type_float, VariantValue::type_float }, { VariantValue::type_float4 } } },
+	{ Signature{ { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue::Float(0.0), VariantValue::Float(0.0), VariantValue::Float(0.0), VariantValue::Float(0.0) },
 	{ }) {
 

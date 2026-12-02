@@ -23,7 +23,7 @@ float3_t generateParticleSpawnDirection(
 		case ParticleEmitter::DirectionMode::inherit:
 			spawnDirection = parentDirection;
 			break;
-		case ParticleEmitter::DirectionMode::inherit_inverse:
+		case ParticleEmitter::DirectionMode::inheritInverse:
 			spawnDirection = -parentDirection;
 			break;
 		default:

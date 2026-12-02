@@ -91,22 +91,22 @@ void SpriteVertexGenerator::generateVertexData(const VertexDataBufferCollection&
 		switch(attribute.usage) {
 			case VertexAttributeUsage::index:
 				switch(attribute.componentType) {
-					case VertexDataType::type_uint8:
+					case VertexDataType::typeUInt8:
 						generateIndex<std::uint8_t>(buffer, attribute, particleCount);
 						break;
-					case VertexDataType::type_uint16:
+					case VertexDataType::typeUInt16:
 						generateIndex<std::uint16_t>(buffer, attribute, particleCount);
 						break;
-					case VertexDataType::type_uint32:
+					case VertexDataType::typeUInt32:
 						generateIndex<std::uint32_t>(buffer, attribute, particleCount);
 						break;
-					case VertexDataType::type_int8:
+					case VertexDataType::typeInt8:
 						generateIndex<std::int8_t>(buffer, attribute, particleCount);
 						break;
-					case VertexDataType::type_int16:
+					case VertexDataType::typeInt16:
 						generateIndex<std::int16_t>(buffer, attribute, particleCount);
 						break;
-					case VertexDataType::type_int32:
+					case VertexDataType::typeInt32:
 						generateIndex<std::int32_t>(buffer, attribute, particleCount);
 						break;
 					default:
@@ -122,15 +122,15 @@ void SpriteVertexGenerator::generateVertexData(const VertexDataBufferCollection&
 			case VertexAttributeUsage::normal:
 				generateNormal(buffer, attribute, particles, particleCount, runtimeContext, sceneContext);
 				break;
-			case VertexAttributeUsage::texture_coord:
+			case VertexAttributeUsage::textureCoord:
 				generateTextureCoord(buffer, attribute, particles, particleCount);
 				break;
 			case VertexAttributeUsage::color:
 				switch(attribute.componentType) {
-					case VertexDataType::type_uint8:
+					case VertexDataType::typeUInt8:
 						generateColorByte(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_float:
+					case VertexDataType::typeFloat:
 						generateColorFloat(buffer, attribute, particles, particleCount);
 						break;
 					default:
@@ -142,25 +142,25 @@ void SpriteVertexGenerator::generateVertexData(const VertexDataBufferCollection&
 				break;
 			case VertexAttributeUsage::id:
 				switch(attribute.componentType) {
-					case VertexDataType::type_uint8:
+					case VertexDataType::typeUInt8:
 						generateId<std::uint8_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_uint16:
+					case VertexDataType::typeUInt16:
 						generateId<std::uint16_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_uint32:
+					case VertexDataType::typeUInt32:
 						generateId<std::uint32_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_int8:
+					case VertexDataType::typeInt8:
 						generateId<std::int8_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_int16:
+					case VertexDataType::typeInt16:
 						generateId<std::int16_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_int32:
+					case VertexDataType::typeInt32:
 						generateId<std::int32_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_float:
+					case VertexDataType::typeFloat:
 						generateId<float>(buffer, attribute, particles, particleCount);
 						break;
 					default:
@@ -185,7 +185,7 @@ void SpriteVertexGenerator::validateVertexFormat() const {
 	for(const VertexAttribute& attribute : generatorVertexFormat.attributes()) {
 		switch(attribute.usage) {
 			case VertexAttributeUsage::index:
-				if(attribute.componentType == VertexDataType::type_float) {
+				if(attribute.componentType == VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				if(attribute.dataGenerationMode != VertexDataGenerationMode::vertex) {
@@ -198,12 +198,12 @@ void SpriteVertexGenerator::validateVertexFormat() const {
 			case VertexAttributeUsage::life:
 			case VertexAttributeUsage::velocity2d:
 			case VertexAttributeUsage::velocity3d:
-				if(attribute.componentType != VertexDataType::type_float) {
+				if(attribute.componentType != VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				break;
-			case VertexAttributeUsage::texture_coord:
-				if(attribute.componentType != VertexDataType::type_float) {
+			case VertexAttributeUsage::textureCoord:
+				if(attribute.componentType != VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				if(attribute.dataGenerationMode == VertexDataGenerationMode::instance) {
@@ -211,7 +211,7 @@ void SpriteVertexGenerator::validateVertexFormat() const {
 				}
 				break;
 			case VertexAttributeUsage::color:
-				if(attribute.componentType != VertexDataType::type_uint8 && attribute.componentType != VertexDataType::type_float) {
+				if(attribute.componentType != VertexDataType::typeUInt8 && attribute.componentType != VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				break;
@@ -256,11 +256,11 @@ void SpriteVertexGenerator::generatePosition2d(unsigned char* buffer, const Vert
 			case AlignmentMode::motion:
 				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix2d(simulationSpaceToGlobalMatrix * particles.velocity[p]));
 				break;
-			case AlignmentMode::emission_direction:
-			case AlignmentMode::emission_plane:
+			case AlignmentMode::emissionDirection:
+			case AlignmentMode::emissionPlane:
 				particleAlignmentMatrix = math::matrix3x3<float>(emissionDirectionAlignmentMatrix2d(particles.globalPosition[p], emitterTransformMatrix));
 				break;
-			case AlignmentMode::emitter_orientation:
+			case AlignmentMode::emitterOrientation:
 				particleAlignmentMatrix = math::matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 				break;
 			default:
@@ -339,22 +339,22 @@ void SpriteVertexGenerator::generatePosition3d(unsigned char* buffer, const Vert
 
 		math::matrix3x3<float> particleAlignmentMatrix(1.0f);
 		switch(alignmentMode) {
-			case AlignmentMode::view_direction:
+			case AlignmentMode::viewDirection:
 				particleAlignmentMatrix = math::matrix3x3<float>(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
 				break;
-			case AlignmentMode::view_position:
+			case AlignmentMode::viewPosition:
 				particleAlignmentMatrix = math::matrix3x3<float>(viewPositionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition));
 				break;
 			case AlignmentMode::motion:
 				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[p]));
 				break;
-			case AlignmentMode::emission_direction:
+			case AlignmentMode::emissionDirection:
 				particleAlignmentMatrix = math::matrix3x3<float>(emissionDirectionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, emitterTransformMatrix));
 				break;
-			case AlignmentMode::emission_plane:
+			case AlignmentMode::emissionPlane:
 				particleAlignmentMatrix = math::matrix3x3<float>(emissionPlaneAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
 				break;
-			case AlignmentMode::emitter_orientation:
+			case AlignmentMode::emitterOrientation:
 				particleAlignmentMatrix = math::matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 				break;
 			default:
@@ -425,22 +425,22 @@ void SpriteVertexGenerator::generateNormal(unsigned char* buffer, const VertexAt
 		math::matrix3x3<float> particleRotationMatrix(rotationMatrix3d(particles.rotation[p]));
 		math::matrix3x3<float> particleAlignmentMatrix(1.0f);
 		switch(alignmentMode) {
-			case AlignmentMode::view_direction:
+			case AlignmentMode::viewDirection:
 				particleAlignmentMatrix = math::matrix3x3<float>(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
 				break;
-			case AlignmentMode::view_position:
+			case AlignmentMode::viewPosition:
 				particleAlignmentMatrix = math::matrix3x3<float>(viewPositionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition));
 				break;
 			case AlignmentMode::motion:
 				particleAlignmentMatrix = math::matrix3x3<float>(motionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[p]));
 				break;
-			case AlignmentMode::emission_direction:
+			case AlignmentMode::emissionDirection:
 				particleAlignmentMatrix = math::matrix3x3<float>(emissionDirectionAlignmentMatrix(particles.globalPosition[p], sceneContext.cameraPosition, emitterTransformMatrix));
 				break;
-			case AlignmentMode::emission_plane:
+			case AlignmentMode::emissionPlane:
 				particleAlignmentMatrix = math::matrix3x3<float>(emissionPlaneAlignmentMatrix(particles.globalPosition[p], emitterTransformMatrix));
 				break;
-			case AlignmentMode::emitter_orientation:
+			case AlignmentMode::emitterOrientation:
 				particleAlignmentMatrix = math::matrix3x3<float>(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 				break;
 			default:

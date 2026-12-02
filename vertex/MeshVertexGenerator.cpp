@@ -90,10 +90,10 @@ void MeshVertexGenerator::generateVertexData(const VertexDataBufferCollection& d
 				break;
 			case VertexAttributeUsage::color:
 				switch(attribute.componentType) {
-					case VertexDataType::type_uint8:
+					case VertexDataType::typeUInt8:
 						generateColorByte(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_float:
+					case VertexDataType::typeFloat:
 						generateColorFloat(buffer, attribute, particles, particleCount);
 						break;
 					default:
@@ -105,25 +105,25 @@ void MeshVertexGenerator::generateVertexData(const VertexDataBufferCollection& d
 				break;
 			case VertexAttributeUsage::id:
 				switch(attribute.componentType) {
-					case VertexDataType::type_uint8:
+					case VertexDataType::typeUInt8:
 						generateId<std::uint8_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_uint16:
+					case VertexDataType::typeUInt16:
 						generateId<std::uint16_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_uint32:
+					case VertexDataType::typeUInt32:
 						generateId<std::uint32_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_int8:
+					case VertexDataType::typeInt8:
 						generateId<std::int8_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_int16:
+					case VertexDataType::typeInt16:
 						generateId<std::int16_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_int32:
+					case VertexDataType::typeInt32:
 						generateId<std::int32_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_float:
+					case VertexDataType::typeFloat:
 						generateId<float>(buffer, attribute, particles, particleCount);
 						break;
 					default:
@@ -136,16 +136,16 @@ void MeshVertexGenerator::generateVertexData(const VertexDataBufferCollection& d
 			case VertexAttributeUsage::velocity3d:
 				generateVelocity3d(buffer, attribute, particles, particleCount);
 				break;
-			case VertexAttributeUsage::matrix4x4_column_major:
+			case VertexAttributeUsage::matrix4x4ColumnMajor:
 				generateMatrix4x4ColumnMajor(buffer, attribute, particles, particleCount, runtimeContext, sceneContext);
 				break;
-			case VertexAttributeUsage::matrix4x3_column_major:
+			case VertexAttributeUsage::matrix4x3ColumnMajor:
 				generateMatrix4x3ColumnMajor(buffer, attribute, particles, particleCount, runtimeContext, sceneContext);
 				break;
-			case VertexAttributeUsage::matrix4x4_row_major:
+			case VertexAttributeUsage::matrix4x4RowMajor:
 				generateMatrix4x4RowMajor(buffer, attribute, particles, particleCount, runtimeContext, sceneContext);
 				break;
-			case VertexAttributeUsage::matrix4x3_row_major:
+			case VertexAttributeUsage::matrix4x3RowMajor:
 				generateMatrix4x3RowMajor(buffer, attribute, particles, particleCount, runtimeContext, sceneContext);
 				break;
 			default:
@@ -168,16 +168,16 @@ void MeshVertexGenerator::validateVertexFormat() const {
 			case VertexAttributeUsage::life:
 			case VertexAttributeUsage::velocity2d:
 			case VertexAttributeUsage::velocity3d:
-			case VertexAttributeUsage::matrix4x4_column_major:
-			case VertexAttributeUsage::matrix4x3_column_major:
-			case VertexAttributeUsage::matrix4x4_row_major:
-			case VertexAttributeUsage::matrix4x3_row_major:
-				if(attribute.componentType != VertexDataType::type_float) {
+			case VertexAttributeUsage::matrix4x4ColumnMajor:
+			case VertexAttributeUsage::matrix4x3ColumnMajor:
+			case VertexAttributeUsage::matrix4x4RowMajor:
+			case VertexAttributeUsage::matrix4x3RowMajor:
+				if(attribute.componentType != VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				break;
 			case VertexAttributeUsage::color:
-				if(attribute.componentType != VertexDataType::type_uint8 && attribute.componentType != VertexDataType::type_float) {
+				if(attribute.componentType != VertexDataType::typeUInt8 && attribute.componentType != VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				break;
@@ -393,22 +393,22 @@ matrix4_t MeshVertexGenerator::particleTransformationMatrix(AlignmentMode alignm
 	ParticleCollection::ReadPtr particles, std::uint32_t particleIndex) {
 	matrix4_t alignmentMatrix(1.0);
 	switch(alignmentMode) {
-		case AlignmentMode::view_direction:
+		case AlignmentMode::viewDirection:
 			alignmentMatrix = matrix4_t(viewDirectionAlignmentMatrix(sceneContext.cameraForward, sceneContext.cameraRight, sceneContext.cameraUp));
 			break;
-		case AlignmentMode::view_position:
+		case AlignmentMode::viewPosition:
 			alignmentMatrix = matrix4_t(viewPositionAlignmentMatrix(particles.globalPosition[particleIndex], sceneContext.cameraPosition));
 			break;
 		case AlignmentMode::motion:
 			alignmentMatrix = matrix4_t(motionAlignmentMatrix(particles.globalPosition[particleIndex], sceneContext.cameraPosition, simulationSpaceToGlobalMatrix * particles.velocity[particleIndex]));
 			break;
-		case AlignmentMode::emission_direction:
+		case AlignmentMode::emissionDirection:
 			alignmentMatrix = matrix4_t(emissionDirectionAlignmentMatrix(particles.globalPosition[particleIndex], sceneContext.cameraPosition, emitterTransformMatrix));
 			break;
-		case AlignmentMode::emission_plane:
+		case AlignmentMode::emissionPlane:
 			alignmentMatrix = matrix4_t(emissionPlaneAlignmentMatrix(particles.globalPosition[particleIndex], emitterTransformMatrix));
 			break;
-		case AlignmentMode::emitter_orientation:
+		case AlignmentMode::emitterOrientation:
 			alignmentMatrix = matrix4_t(emitterOrientationAlignmentMatrix(emitterTransformMatrix));
 			break;
 		default:

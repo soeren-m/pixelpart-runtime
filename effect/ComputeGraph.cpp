@@ -101,7 +101,7 @@ std::vector<VariantValue> ComputeGraph::evaluate(const InputSet& graphInputs, Bu
 	for(std::uint32_t inputSlot = 0; inputSlot < activeNode->inputLinks().size(); inputSlot++) {
 		const ComputeNode::Link& link = activeNode->inputLinks()[inputSlot];
 
-		VariantValue::Type sourceValueType = VariantValue::type_null;
+		VariantValue::Type sourceValueType = VariantValue::typeNull;
 		VariantValue inputValue;
 
 		if(link.id && containsNode(link.nodeId)) {
@@ -123,7 +123,7 @@ std::vector<VariantValue> ComputeGraph::evaluate(const InputSet& graphInputs, Bu
 			sourceValueType = graphInputs.at(link.slot).type();
 			inputValue = graphInputs.at(link.slot);
 		}
-		else if(inputSlot < activeNode->defaultInputs().size() && activeNode->defaultInputs()[inputSlot].type() != VariantValue::type_null) {
+		else if(inputSlot < activeNode->defaultInputs().size() && activeNode->defaultInputs()[inputSlot].type() != VariantValue::typeNull) {
 			sourceValueType = activeNode->defaultInputs()[inputSlot].type();
 			inputValue = activeNode->defaultInputs()[inputSlot];
 		}
@@ -320,7 +320,7 @@ bool ComputeGraph::empty() const {
 
 std::optional<std::uint32_t> ComputeGraph::findNodeSignature(const InputSet& graphInputs, const BuildResult& result, const ComputeNode& activeNode, std::vector<TypeMatch>& typeMatch) const {
 	const auto matchTypes = [](VariantValue::Type type1, VariantValue::Type type2) {
-		if(type1 == VariantValue::type_null || type2 == VariantValue::type_null) {
+		if(type1 == VariantValue::typeNull || type2 == VariantValue::typeNull) {
 			return TypeMatch::none;
 		}
 		else if(type1 == type2) {
@@ -329,7 +329,7 @@ std::optional<std::uint32_t> ComputeGraph::findNodeSignature(const InputSet& gra
 		else if(type1 > type2) {
 			return TypeMatch::downcast;
 		}
-		else if(type1 < type2 && (type1 == VariantValue::type_bool || type1 == VariantValue::type_int || type1 == VariantValue::type_float)) {
+		else if(type1 < type2 && (type1 == VariantValue::typeBool || type1 == VariantValue::typeInt || type1 == VariantValue::typeFloat)) {
 			return TypeMatch::upcast;
 		}
 
@@ -344,7 +344,7 @@ std::optional<std::uint32_t> ComputeGraph::findNodeSignature(const InputSet& gra
 
 		std::vector<TypeMatch> currentMatch(activeNode.inputLinks().size(), TypeMatch::none);
 		for(std::size_t inputIndex = 0; inputIndex < activeNode.inputLinks().size(); inputIndex++) {
-			VariantValue::Type inputType = VariantValue::type_null;
+			VariantValue::Type inputType = VariantValue::typeNull;
 			id_t sourceNodeId = activeNode.inputLinks()[inputIndex].nodeId;
 
 			if(containsNode(sourceNodeId)) {

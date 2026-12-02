@@ -39,7 +39,7 @@ void to_json(nlohmann::ordered_json& j, const LightSource& lightSource) {
 	to_json(j, static_cast<const Node&>(lightSource));
 
 	j.update(nlohmann::ordered_json{
-		{ "node_type", NodeType::light_source },
+		{ "node_type", NodeType::lightSource },
 		{ "attenuation", lightSource.attenuation() },
 		{ "color", lightSource.color() },
 		{ "intensity", lightSource.intensity() }

@@ -51,12 +51,12 @@ void DefaultParticleGenerator::generate(EffectRuntimeState& state,
 				emissionState.emissionCount +=
 					particleType.count().at(emissionTime / particleEmitter.lifetimeDuration()) * dt * lodStrategy.emissionFactor();
 				break;
-			case ParticleEmitter::EmissionMode::burst_start:
+			case ParticleEmitter::EmissionMode::burstStart:
 				if(emissionTime < dt) {
 					emissionState.emissionCount += particleType.count().at(0) * lodStrategy.emissionFactor();
 				}
 				break;
-			case ParticleEmitter::EmissionMode::burst_end:
+			case ParticleEmitter::EmissionMode::burstEnd:
 				if(emissionTime > particleEmitter.lifetimeDuration() - dt) {
 					emissionState.emissionCount += particleType.count().at(1) * lodStrategy.emissionFactor();
 				}
@@ -147,14 +147,14 @@ void DefaultParticleGenerator::generate(EffectRuntimeState& state,
 
 						break;
 					}
-					case ParticleEmitter::EmissionMode::burst_start: {
+					case ParticleEmitter::EmissionMode::burstStart: {
 						if(particleTime < dt) {
 							childEmissionState.emissionCount += childParticleTypeCountCurve.at(0) * lodEmissionFactor;
 						}
 
 						break;
 					}
-					case ParticleEmitter::EmissionMode::burst_end: {
+					case ParticleEmitter::EmissionMode::burstEnd: {
 						if(particles.life[p] > 1.0) {
 							childEmissionState.emissionCount += childParticleTypeCountCurve.at(1) * lodEmissionFactor;
 						}

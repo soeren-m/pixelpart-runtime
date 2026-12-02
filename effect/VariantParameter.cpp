@@ -4,21 +4,21 @@
 namespace pixelpart {
 VariantParameter::Value VariantParameter::Value::IntValue(int_t v) {
 	VariantParameter::Value value;
-	value.valueType = type_int;
+	value.valueType = typeInt;
 	value.data.integer = v;
 
 	return value;
 }
 VariantParameter::Value VariantParameter::Value::FloatValue(float_t v) {
 	VariantParameter::Value value;
-	value.valueType = type_float;
+	value.valueType = typeFloat;
 	value.data.numbers[0] = v;
 
 	return value;
 }
 VariantParameter::Value VariantParameter::Value::Float2Value(const float2_t& v) {
 	VariantParameter::Value value;
-	value.valueType = type_float2;
+	value.valueType = typeFloat2;
 	value.data.numbers[0] = v.x;
 	value.data.numbers[1] = v.y;
 
@@ -26,7 +26,7 @@ VariantParameter::Value VariantParameter::Value::Float2Value(const float2_t& v) 
 }
 VariantParameter::Value VariantParameter::Value::Float3Value(const float3_t& v) {
 	VariantParameter::Value value;
-	value.valueType = type_float3;
+	value.valueType = typeFloat3;
 	value.data.numbers[0] = v.x;
 	value.data.numbers[1] = v.y;
 	value.data.numbers[2] = v.z;
@@ -35,7 +35,7 @@ VariantParameter::Value VariantParameter::Value::Float3Value(const float3_t& v) 
 }
 VariantParameter::Value VariantParameter::Value::Float4Value(const float4_t& v) {
 	VariantParameter::Value value;
-	value.valueType = type_float4;
+	value.valueType = typeFloat4;
 	value.data.numbers[0] = v.x;
 	value.data.numbers[1] = v.y;
 	value.data.numbers[2] = v.z;
@@ -45,21 +45,21 @@ VariantParameter::Value VariantParameter::Value::Float4Value(const float4_t& v) 
 }
 VariantParameter::Value VariantParameter::Value::BoolValue(bool v) {
 	VariantParameter::Value value;
-	value.valueType = type_bool;
+	value.valueType = typeBool;
 	value.data.integer = v ? 1 : 0;
 
 	return value;
 }
 VariantParameter::Value VariantParameter::Value::EnumValue(int_t v) {
 	VariantParameter::Value value;
-	value.valueType = type_enum;
+	value.valueType = typeEnum;
 	value.data.integer = v;
 
 	return value;
 }
 VariantParameter::Value VariantParameter::Value::ColorValue(const float4_t& v) {
 	VariantParameter::Value value;
-	value.valueType = type_color;
+	value.valueType = typeColor;
 	value.data.numbers[0] = v.x;
 	value.data.numbers[1] = v.y;
 	value.data.numbers[2] = v.z;
@@ -69,7 +69,7 @@ VariantParameter::Value VariantParameter::Value::ColorValue(const float4_t& v) {
 }
 VariantParameter::Value VariantParameter::Value::CurveValue(const Curve<float_t>& v) {
 	VariantParameter::Value value;
-	value.valueType = type_curve;
+	value.valueType = typeCurve;
 	value.data.integer = static_cast<int_t>(v.interpolation());
 
 	for(std::size_t pointIndex = 0; pointIndex < 64; pointIndex++) {
@@ -89,7 +89,7 @@ VariantParameter::Value VariantParameter::Value::CurveValue(const Curve<float_t>
 }
 VariantParameter::Value VariantParameter::Value::GradientValue(const Curve<float3_t>& v) {
 	VariantParameter::Value value;
-	value.valueType = type_gradient;
+	value.valueType = typeGradient;
 	value.data.integer = static_cast<int_t>(v.interpolation());
 
 	for(std::size_t pointIndex = 0; pointIndex < 64; pointIndex++) {
@@ -113,7 +113,7 @@ VariantParameter::Value VariantParameter::Value::GradientValue(const Curve<float
 }
 VariantParameter::Value VariantParameter::Value::GradientValue(const Curve<float4_t>& v) {
 	VariantParameter::Value value;
-	value.valueType = type_gradient;
+	value.valueType = typeGradient;
 	value.data.integer = static_cast<int_t>(v.interpolation());
 
 	for(std::size_t pointIndex = 0; pointIndex < 64; pointIndex++) {
@@ -137,7 +137,7 @@ VariantParameter::Value VariantParameter::Value::GradientValue(const Curve<float
 }
 VariantParameter::Value VariantParameter::Value::ImageResourceValue(const std::string& v) {
 	VariantParameter::Value value;
-	value.valueType = type_resource_image;
+	value.valueType = typeResourceImage;
 	value.data.string = v;
 
 	return value;
@@ -385,31 +385,31 @@ void to_json(nlohmann::ordered_json& j, const VariantParameter::Value& value) {
 	};
 
 	switch(value.type()) {
-		case VariantParameter::Value::type_int:
-		case VariantParameter::Value::type_bool:
-		case VariantParameter::Value::type_enum:
+		case VariantParameter::Value::typeInt:
+		case VariantParameter::Value::typeBool:
+		case VariantParameter::Value::typeEnum:
 			j["value"] = value.valueInt();
 			break;
-		case VariantParameter::Value::type_float:
+		case VariantParameter::Value::typeFloat:
 			j["value"] = value.valueFloat();
 			break;
-		case VariantParameter::Value::type_float2:
+		case VariantParameter::Value::typeFloat2:
 			j["value"] = value.valueFloat2();
 			break;
-		case VariantParameter::Value::type_float3:
+		case VariantParameter::Value::typeFloat3:
 			j["value"] = value.valueFloat3();
 			break;
-		case VariantParameter::Value::type_float4:
-		case VariantParameter::Value::type_color:
+		case VariantParameter::Value::typeFloat4:
+		case VariantParameter::Value::typeColor:
 			j["value"] = value.valueFloat4();
 			break;
-		case VariantParameter::Value::type_curve:
+		case VariantParameter::Value::typeCurve:
 			j["value"] = value.valueCurve();
 			break;
-		case VariantParameter::Value::type_gradient:
+		case VariantParameter::Value::typeGradient:
 			j["value"] = value.valueGradient();
 			break;
-		case VariantParameter::Value::type_resource_image:
+		case VariantParameter::Value::typeResourceImage:
 			j["value"] = value.valueResourceId();
 			break;
 		default:
@@ -429,37 +429,37 @@ void from_json(const nlohmann::ordered_json& j, VariantParameter::Value& value) 
 	VariantParameter::Value::Type type = j.at("type");
 
 	switch(type) {
-		case VariantParameter::Value::type_int:
+		case VariantParameter::Value::typeInt:
 			value = VariantParameter::Value::IntValue(j.at("value").get<int_t>());
 			break;
-		case VariantParameter::Value::type_float:
+		case VariantParameter::Value::typeFloat:
 			value = VariantParameter::Value::FloatValue(j.at("value").get<float_t>());
 			break;
-		case VariantParameter::Value::type_float2:
+		case VariantParameter::Value::typeFloat2:
 			value = VariantParameter::Value::Float2Value(j.at("value").get<float2_t>());
 			break;
-		case VariantParameter::Value::type_float3:
+		case VariantParameter::Value::typeFloat3:
 			value = VariantParameter::Value::Float3Value(j.at("value").get<float3_t>());
 			break;
-		case VariantParameter::Value::type_float4:
+		case VariantParameter::Value::typeFloat4:
 			value = VariantParameter::Value::Float4Value(j.at("value").get<float4_t>());
 			break;
-		case VariantParameter::Value::type_bool:
+		case VariantParameter::Value::typeBool:
 			value = VariantParameter::Value::BoolValue(static_cast<bool>(j.at("value").get<int_t>()));
 			break;
-		case VariantParameter::Value::type_enum:
+		case VariantParameter::Value::typeEnum:
 			value = VariantParameter::Value::EnumValue(j.at("value").get<int_t>());
 			break;
-		case VariantParameter::Value::type_color:
+		case VariantParameter::Value::typeColor:
 			value = VariantParameter::Value::ColorValue(j.at("value").get<float4_t>());
 			break;
-		case VariantParameter::Value::type_curve:
+		case VariantParameter::Value::typeCurve:
 			value = VariantParameter::Value::CurveValue(j.at("value").get<Curve<float_t>>());
 			break;
-		case VariantParameter::Value::type_gradient:
+		case VariantParameter::Value::typeGradient:
 			value = VariantParameter::Value::GradientValue(j.at("value").get<Curve<float3_t>>());
 			break;
-		case VariantParameter::Value::type_resource_image:
+		case VariantParameter::Value::typeResourceImage:
 			value = VariantParameter::Value::ImageResourceValue(j.at("value").get<std::string>());
 			break;
 		default:

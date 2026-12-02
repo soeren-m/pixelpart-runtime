@@ -71,7 +71,7 @@ VertexDataBufferDimensions TrailVertexGenerator::buildGeometry(
 
 	generatorTangents[generatorTotalSegmentVertexCount - 1] = generatorTangents[generatorTotalSegmentVertexCount - 2];
 
-	if(generatorEffect.is3d() && particleType.alignmentMode() == AlignmentMode::view_position) {
+	if(generatorEffect.is3d() && particleType.alignmentMode() == AlignmentMode::viewPosition) {
 		math::vector3<float> cameraPosition(sceneContext.cameraPosition);
 
 		for(std::uint32_t s = 0; s < generatorTotalSegmentVertexCount; s++) {
@@ -150,22 +150,22 @@ void TrailVertexGenerator::generateVertexData(const VertexDataBufferCollection& 
 		switch(attribute.usage) {
 			case VertexAttributeUsage::index:
 				switch(attribute.componentType) {
-					case VertexDataType::type_uint8:
+					case VertexDataType::typeUInt8:
 						generateIndex<std::uint8_t>(buffer, attribute);
 						break;
-					case VertexDataType::type_uint16:
+					case VertexDataType::typeUInt16:
 						generateIndex<std::uint16_t>(buffer, attribute);
 						break;
-					case VertexDataType::type_uint32:
+					case VertexDataType::typeUInt32:
 						generateIndex<std::uint32_t>(buffer, attribute);
 						break;
-					case VertexDataType::type_int8:
+					case VertexDataType::typeInt8:
 						generateIndex<std::int8_t>(buffer, attribute);
 						break;
-					case VertexDataType::type_int16:
+					case VertexDataType::typeInt16:
 						generateIndex<std::int16_t>(buffer, attribute);
 						break;
-					case VertexDataType::type_int32:
+					case VertexDataType::typeInt32:
 						generateIndex<std::int32_t>(buffer, attribute);
 						break;
 					default:
@@ -181,15 +181,15 @@ void TrailVertexGenerator::generateVertexData(const VertexDataBufferCollection& 
 			case VertexAttributeUsage::normal:
 				generateNormal(buffer, attribute, particles, particleCount, sceneContext);
 				break;
-			case VertexAttributeUsage::texture_coord:
+			case VertexAttributeUsage::textureCoord:
 				generateTextureCoord(buffer, attribute, particles, particleCount);
 				break;
 			case VertexAttributeUsage::color:
 				switch(attribute.componentType) {
-					case VertexDataType::type_uint8:
+					case VertexDataType::typeUInt8:
 						generateColorByte(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_float:
+					case VertexDataType::typeFloat:
 						generateColorFloat(buffer, attribute, particles, particleCount);
 						break;
 					default:
@@ -201,25 +201,25 @@ void TrailVertexGenerator::generateVertexData(const VertexDataBufferCollection& 
 				break;
 			case VertexAttributeUsage::id:
 				switch(attribute.componentType) {
-					case VertexDataType::type_uint8:
+					case VertexDataType::typeUInt8:
 						generateId<std::uint8_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_uint16:
+					case VertexDataType::typeUInt16:
 						generateId<std::uint16_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_uint32:
+					case VertexDataType::typeUInt32:
 						generateId<std::uint32_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_int8:
+					case VertexDataType::typeInt8:
 						generateId<std::int8_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_int16:
+					case VertexDataType::typeInt16:
 						generateId<std::int16_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_int32:
+					case VertexDataType::typeInt32:
 						generateId<std::int32_t>(buffer, attribute, particles, particleCount);
 						break;
-					case VertexDataType::type_float:
+					case VertexDataType::typeFloat:
 						generateId<float>(buffer, attribute, particles, particleCount);
 						break;
 					default:
@@ -248,7 +248,7 @@ void TrailVertexGenerator::validateVertexFormat() const {
 
 		switch(attribute.usage) {
 			case VertexAttributeUsage::index:
-				if(attribute.componentType == VertexDataType::type_float) {
+				if(attribute.componentType == VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				if(attribute.dataGenerationMode != VertexDataGenerationMode::vertex) {
@@ -261,17 +261,17 @@ void TrailVertexGenerator::validateVertexFormat() const {
 			case VertexAttributeUsage::life:
 			case VertexAttributeUsage::velocity2d:
 			case VertexAttributeUsage::velocity3d:
-				if(attribute.componentType != VertexDataType::type_float) {
+				if(attribute.componentType != VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				break;
-			case VertexAttributeUsage::texture_coord:
-				if(attribute.componentType != VertexDataType::type_float) {
+			case VertexAttributeUsage::textureCoord:
+				if(attribute.componentType != VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				break;
 			case VertexAttributeUsage::color:
-				if(attribute.componentType != VertexDataType::type_uint8 && attribute.componentType != VertexDataType::type_float) {
+				if(attribute.componentType != VertexDataType::typeUInt8 && attribute.componentType != VertexDataType::typeFloat) {
 					throw VertexFormatException("Unsupported component type", attributeIndex);
 				}
 				break;

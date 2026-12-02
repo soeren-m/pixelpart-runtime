@@ -12,17 +12,17 @@ public:
 	class Value {
 	public:
 		enum Type : std::uint32_t {
-			type_int,
-			type_float,
-			type_float2,
-			type_float3,
-			type_float4,
-			type_bool,
-			type_enum,
-			type_color,
-			type_curve,
-			type_gradient,
-			type_resource_image
+			typeInt,
+			typeFloat,
+			typeFloat2,
+			typeFloat3,
+			typeFloat4,
+			typeBool,
+			typeEnum,
+			typeColor,
+			typeCurve,
+			typeGradient,
+			typeResourceImage
 		};
 
 		static Value IntValue(int_t v);
@@ -60,7 +60,7 @@ public:
 			std::string string;
 		};
 
-		Type valueType = type_int;
+		Type valueType = typeInt;
 		Data data;
 	};
 
@@ -106,17 +106,17 @@ private:
 };
 
 NLOHMANN_JSON_SERIALIZE_ENUM(VariantParameter::Value::Type, {
-	{ VariantParameter::Value::type_int, "int" },
-	{ VariantParameter::Value::type_float, "float" },
-	{ VariantParameter::Value::type_float2, "float2" },
-	{ VariantParameter::Value::type_float3, "float3" },
-	{ VariantParameter::Value::type_float4, "float4" },
-	{ VariantParameter::Value::type_bool, "bool" },
-	{ VariantParameter::Value::type_enum, "enum" },
-	{ VariantParameter::Value::type_color, "color" },
-	{ VariantParameter::Value::type_curve, "curve" },
-	{ VariantParameter::Value::type_gradient, "gradient" },
-	{ VariantParameter::Value::type_resource_image, "resource_image" }
+	{ VariantParameter::Value::typeInt, "int" },
+	{ VariantParameter::Value::typeFloat, "float" },
+	{ VariantParameter::Value::typeFloat2, "float2" },
+	{ VariantParameter::Value::typeFloat3, "float3" },
+	{ VariantParameter::Value::typeFloat4, "float4" },
+	{ VariantParameter::Value::typeBool, "bool" },
+	{ VariantParameter::Value::typeEnum, "enum" },
+	{ VariantParameter::Value::typeColor, "color" },
+	{ VariantParameter::Value::typeCurve, "curve" },
+	{ VariantParameter::Value::typeGradient, "gradient" },
+	{ VariantParameter::Value::typeResourceImage, "resource_image" }
 })
 
 void to_json(nlohmann::ordered_json& j, const VariantParameter::Value& value);

@@ -29,13 +29,13 @@ struct VariantTag<float4_t> { typedef Float4Tag Type; };
 class VariantValue {
 public:
 	enum Type : std::int32_t {
-		type_null = -1,
-		type_bool,
-		type_int,
-		type_float,
-		type_float2,
-		type_float3,
-		type_float4
+		typeNull = -1,
+		typeBool,
+		typeInt,
+		typeFloat,
+		typeFloat2,
+		typeFloat3,
+		typeFloat4
 	};
 
 	static VariantValue Bool(bool v);
@@ -81,7 +81,7 @@ private:
 	float3_t value(Float3Tag t) const;
 	float4_t value(Float4Tag t) const;
 
-	Type dataType = type_null;
+	Type dataType = typeNull;
 
 	union {
 		bool boolean;
@@ -103,13 +103,13 @@ bool operator<=(const VariantValue& v1, const VariantValue& v2);
 bool operator>=(const VariantValue& v1, const VariantValue& v2);
 
 NLOHMANN_JSON_SERIALIZE_ENUM(VariantValue::Type, {
-	{ VariantValue::Type::type_null, nullptr },
-	{ VariantValue::Type::type_bool, "bool" },
-	{ VariantValue::Type::type_int, "int" },
-	{ VariantValue::Type::type_float, "float" },
-	{ VariantValue::Type::type_float2, "float2" },
-	{ VariantValue::Type::type_float3, "float3" },
-	{ VariantValue::Type::type_float4, "float4" }
+	{ VariantValue::Type::typeNull, nullptr },
+	{ VariantValue::Type::typeBool, "bool" },
+	{ VariantValue::Type::typeInt, "int" },
+	{ VariantValue::Type::typeFloat, "float" },
+	{ VariantValue::Type::typeFloat2, "float2" },
+	{ VariantValue::Type::typeFloat3, "float3" },
+	{ VariantValue::Type::typeFloat4, "float4" }
 })
 
 void to_json(nlohmann::ordered_json& j, const VariantValue& value);

@@ -357,12 +357,12 @@ void from_json(const nlohmann::ordered_json& j, SceneGraph& sceneGraph) {
 				break;
 			}
 
-			case NodeType::particle_emitter: {
+			case NodeType::particleEmitter: {
 				nodes.emplace_back(std::make_unique<ParticleEmitter>(jNode.get<ParticleEmitter>()));
 				break;
 			}
 
-			case NodeType::force_field: {
+			case NodeType::forceField: {
 				ForceFieldType forceFieldType = jNode.at("force_field_type");
 				switch(forceFieldType) {
 					case ForceFieldType::attraction:
@@ -406,7 +406,7 @@ void from_json(const nlohmann::ordered_json& j, SceneGraph& sceneGraph) {
 				break;
 			}
 
-			case NodeType::light_source: {
+			case NodeType::lightSource: {
 				LightSourceType lightSourceType = jNode.at("light_source_type");
 				switch(lightSourceType) {
 					case LightSourceType::directional:

@@ -18,7 +18,7 @@ struct ParticleTrailRendererSettings {
 	enum class TextureMode : std::uint32_t {
 		stretch = 0,
 		tile = 1,
-		repeat_per_segment = 2
+		repeatPerSegment = 2
 	};
 	enum class TextureRotation : std::uint32_t {
 		up = 0,
@@ -46,7 +46,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(ParticleTrailRendererSettings::SmoothingMethod, {
 NLOHMANN_JSON_SERIALIZE_ENUM(ParticleTrailRendererSettings::TextureMode, {
 	{ ParticleTrailRendererSettings::TextureMode::stretch, "stretch" },
 	{ ParticleTrailRendererSettings::TextureMode::tile, "tile" },
-	{ ParticleTrailRendererSettings::TextureMode::repeat_per_segment, "repeat_per_segment" }
+	{ ParticleTrailRendererSettings::TextureMode::repeatPerSegment, "repeat_per_segment" }
 })
 NLOHMANN_JSON_SERIALIZE_ENUM(ParticleTrailRendererSettings::TextureRotation, {
 	{ ParticleTrailRendererSettings::TextureRotation::up, "up" },

@@ -37,7 +37,7 @@ void to_json(nlohmann::ordered_json& j, const ForceField& forceField) {
 	to_json(j, static_cast<const Node&>(forceField));
 
 	j.update(nlohmann::ordered_json{
-		{ "node_type", NodeType::force_field },
+		{ "node_type", NodeType::forceField },
 		{ "infinite", forceField.infinite() },
 		{ "exclusion_list", forceField.exclusionSet() },
 		{ "strength", forceField.strength() },

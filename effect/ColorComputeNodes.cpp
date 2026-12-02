@@ -16,7 +16,7 @@ BlendComputeNode::BlendComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_color",
 	{ "compute_slot_a", "compute_slot_b" },
 	{ "compute_slot_color" },
-	{ Signature{ { VariantValue::type_float4, VariantValue::type_float4 }, { VariantValue::type_float4 } } },
+	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue() },
 	{
 		VariantParameter::EnumParameter("compute_param_mode", 0, std::vector<std::string>{
@@ -89,7 +89,7 @@ ColorRampComputeNode::ColorRampComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_color",
 	{ "compute_slot_value" },
 	{ "compute_slot_color" },
-	{ Signature{ { VariantValue::type_float }, { VariantValue::type_float4 } } },
+	{ Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue::Float(0.0) },
 	{ VariantParameter::GradientParameter("compute_param_gradient", Curve<float4_t>(float4_t(0.5), CurveInterpolation::linear)) }) {
 
@@ -104,7 +104,7 @@ BrightnessComputeNode::BrightnessComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_color",
 	{ "compute_slot_color", "compute_slot_brightness" },
 	{ "compute_slot_color" },
-	{ Signature{ { VariantValue::type_float4, VariantValue::type_float }, { VariantValue::type_float4 } } },
+	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::Float(0.0) },
 	{ }) {
 
@@ -121,7 +121,7 @@ ExposureComputeNode::ExposureComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_color",
 	{ "compute_slot_color", "compute_slot_exposure" },
 	{ "compute_slot_color" },
-	{ Signature{ { VariantValue::type_float4, VariantValue::type_float }, { VariantValue::type_float4 } } },
+	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::Float(0.0) },
 	{ }) {
 
@@ -138,7 +138,7 @@ ContrastComputeNode::ContrastComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_color",
 	{ "compute_slot_color", "compute_slot_contrast" },
 	{ "compute_slot_color" },
-	{ Signature{ { VariantValue::type_float4, VariantValue::type_float }, { VariantValue::type_float4 } } },
+	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::Float(0.0) },
 	{ }) {
 
@@ -155,7 +155,7 @@ SaturationComputeNode::SaturationComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_color",
 	{ "compute_slot_color", "compute_slot_saturation" },
 	{ "compute_slot_color" },
-	{ Signature{ { VariantValue::type_float4, VariantValue::type_float }, { VariantValue::type_float4 } } },
+	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::Float(0.0) },
 	{ }) {
 
@@ -175,7 +175,7 @@ PosterizeComputeNode::PosterizeComputeNode() : ComputeNodeBase(typeName,
 	"compute_category_color",
 	{ "compute_slot_color", "compute_slot_number" },
 	{ "compute_slot_color" },
-	{ Signature{ { VariantValue::type_float4, VariantValue::type_int }, { VariantValue::type_float4 } } },
+	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeInt }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::Int(256) },
 	{ }) {
 

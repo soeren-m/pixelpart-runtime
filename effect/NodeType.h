@@ -4,19 +4,19 @@
 #include <cstdint>
 
 namespace pixelpart {
-enum class NodeType {
+enum class NodeType : std::uint32_t {
 	group,
-	particle_emitter,
-	force_field,
+	particleEmitter,
+	forceField,
 	collider,
-	light_source
+	lightSource
 };
 
 NLOHMANN_JSON_SERIALIZE_ENUM(NodeType, {
 	{ NodeType::group, "group" },
-	{ NodeType::particle_emitter, "particle_emitter" },
-	{ NodeType::force_field, "force_field" },
+	{ NodeType::particleEmitter, "particle_emitter" },
+	{ NodeType::forceField, "force_field" },
 	{ NodeType::collider, "collider" },
-	{ NodeType::light_source, "light_source" }
+	{ NodeType::lightSource, "light_source" }
 })
 }

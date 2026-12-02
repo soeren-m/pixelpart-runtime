@@ -70,7 +70,7 @@ std::string ShaderGraph::build(BuildResult& result, id_t nodeId) const {
 		std::string valueString;
 
 		if(node.parameterNode()) {
-			if(parameterValue.type() == VariantParameter::Value::type_resource_image) {
+			if(parameterValue.type() == VariantParameter::Value::typeResourceImage) {
 				std::size_t samplerIndex = result.textureResourceIds.size();
 				if(samplerIndex < specification.textureSamplers.size()) {
 					result.textureResourceIds.push_back(parameterValue.valueResourceId());
@@ -118,7 +118,7 @@ std::string ShaderGraph::build(BuildResult& result, id_t nodeId) const {
 				inputCode += build(result, link.nodeId);
 			}
 		}
-		else if(shaderNodeType.defaultInputs[inputSlot].type() != VariantValue::type_null) {
+		else if(shaderNodeType.defaultInputs[inputSlot].type() != VariantValue::typeNull) {
 			std::string defaultValueString = buildValueString(shaderNodeType.defaultInputs[inputSlot], nodeId, result);
 
 			code = replaceString(code,
@@ -358,36 +358,36 @@ const ShaderNodeType& ShaderGraph::nodeType(id_t nodeId) const {
 std::string ShaderGraph::buildValueString(const VariantValue& value, id_t nodeId, BuildResult& buildResult) const {
 	std::string valueString;
 	switch(value.type()) {
-		case VariantValue::type_bool: {
-			valueString = specification.typeConstructors[VariantValue::type_bool];
+		case VariantValue::typeBool: {
+			valueString = specification.typeConstructors[VariantValue::typeBool];
 			valueString = replaceString(valueString, value.valueBool() ? "true" : "false", "{0}");
 			break;
 		}
-		case VariantValue::type_int: {
-			valueString = specification.typeConstructors[VariantValue::type_int];
+		case VariantValue::typeInt: {
+			valueString = specification.typeConstructors[VariantValue::typeInt];
 			valueString = replaceString(valueString, serializeInt(value.valueInt()), "{0}");
 			break;
 		}
-		case VariantValue::type_float: {
-			valueString = specification.typeConstructors[VariantValue::type_float];
+		case VariantValue::typeFloat: {
+			valueString = specification.typeConstructors[VariantValue::typeFloat];
 			valueString = replaceString(valueString, serializeFloat(value.valueFloat(), FloatFormat::fixed, floatPrecision), "{0}");
 			break;
 		}
-		case VariantValue::type_float2: {
-			valueString = specification.typeConstructors[VariantValue::type_float2];
+		case VariantValue::typeFloat2: {
+			valueString = specification.typeConstructors[VariantValue::typeFloat2];
 			valueString = replaceString(valueString, serializeFloat(value.valueFloat2().x, FloatFormat::fixed, floatPrecision), "{0}");
 			valueString = replaceString(valueString, serializeFloat(value.valueFloat2().y, FloatFormat::fixed, floatPrecision), "{1}");
 			break;
 		}
-		case VariantValue::type_float3: {
-			valueString = specification.typeConstructors[VariantValue::type_float3];
+		case VariantValue::typeFloat3: {
+			valueString = specification.typeConstructors[VariantValue::typeFloat3];
 			valueString = replaceString(valueString, serializeFloat(value.valueFloat3().x, FloatFormat::fixed, floatPrecision), "{0}");
 			valueString = replaceString(valueString, serializeFloat(value.valueFloat3().y, FloatFormat::fixed, floatPrecision), "{1}");
 			valueString = replaceString(valueString, serializeFloat(value.valueFloat3().z, FloatFormat::fixed, floatPrecision), "{2}");
 			break;
 		}
-		case VariantValue::type_float4: {
-			valueString = specification.typeConstructors[VariantValue::type_float4];
+		case VariantValue::typeFloat4: {
+			valueString = specification.typeConstructors[VariantValue::typeFloat4];
 			valueString = replaceString(valueString, serializeFloat(value.valueFloat4().x, FloatFormat::fixed, floatPrecision), "{0}");
 			valueString = replaceString(valueString, serializeFloat(value.valueFloat4().y, FloatFormat::fixed, floatPrecision), "{1}");
 			valueString = replaceString(valueString, serializeFloat(value.valueFloat4().z, FloatFormat::fixed, floatPrecision), "{2}");
@@ -404,50 +404,50 @@ std::string ShaderGraph::buildValueString(const VariantValue& value, id_t nodeId
 std::string ShaderGraph::buildParameterValueString(const VariantParameter::Value& parameterValue, id_t nodeId, BuildResult& buildResult) const {
 	std::string valueString;
 	switch(parameterValue.type()) {
-		case VariantParameter::Value::type_int:
-		case VariantParameter::Value::type_enum: {
-			valueString = specification.typeConstructors[VariantValue::type_int];
+		case VariantParameter::Value::typeInt:
+		case VariantParameter::Value::typeEnum: {
+			valueString = specification.typeConstructors[VariantValue::typeInt];
 			valueString = replaceString(valueString, serializeInt(parameterValue.valueInt()), "{0}");
 			break;
 		}
-		case VariantParameter::Value::type_float: {
-			valueString = specification.typeConstructors[VariantValue::type_float];
+		case VariantParameter::Value::typeFloat: {
+			valueString = specification.typeConstructors[VariantValue::typeFloat];
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat(), FloatFormat::fixed, floatPrecision), "{0}");
 			break;
 		}
-		case VariantParameter::Value::type_float2: {
-			valueString = specification.typeConstructors[VariantValue::type_float2];
+		case VariantParameter::Value::typeFloat2: {
+			valueString = specification.typeConstructors[VariantValue::typeFloat2];
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat2().x, FloatFormat::fixed, floatPrecision), "{0}");
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat2().y, FloatFormat::fixed, floatPrecision), "{1}");
 			break;
 		}
-		case VariantParameter::Value::type_float3: {
-			valueString = specification.typeConstructors[VariantValue::type_float3];
+		case VariantParameter::Value::typeFloat3: {
+			valueString = specification.typeConstructors[VariantValue::typeFloat3];
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat3().x, FloatFormat::fixed, floatPrecision), "{0}");
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat3().y, FloatFormat::fixed, floatPrecision), "{1}");
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat3().z, FloatFormat::fixed, floatPrecision), "{2}");
 			break;
 		}
-		case VariantParameter::Value::type_float4:
-		case VariantParameter::Value::type_color: {
-			valueString = specification.typeConstructors[VariantValue::type_float4];
+		case VariantParameter::Value::typeFloat4:
+		case VariantParameter::Value::typeColor: {
+			valueString = specification.typeConstructors[VariantValue::typeFloat4];
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat4().x, FloatFormat::fixed, floatPrecision), "{0}");
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat4().y, FloatFormat::fixed, floatPrecision), "{1}");
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat4().z, FloatFormat::fixed, floatPrecision), "{2}");
 			valueString = replaceString(valueString, serializeFloat(parameterValue.valueFloat4().w, FloatFormat::fixed, floatPrecision), "{3}");
 			break;
 		}
-		case VariantParameter::Value::type_bool: {
-			valueString = specification.typeConstructors[VariantValue::type_bool];
+		case VariantParameter::Value::typeBool: {
+			valueString = specification.typeConstructors[VariantValue::typeBool];
 			valueString = replaceString(valueString, parameterValue.valueBool() ? "true" : "false", "{0}");
 			break;
 		}
-		case VariantParameter::Value::type_curve: {
+		case VariantParameter::Value::typeCurve: {
 			Curve<float_t> curve = parameterValue.valueCurve();
 
 			for(std::uint32_t pointIndex = 0; pointIndex < curveInterpolationPointCount; pointIndex++) {
 				float_t pointValue = curve.at(static_cast<float_t>(pointIndex) / static_cast<float_t>(curveInterpolationPointCount - 1));
-				std::string pointValueString = specification.typeConstructors[VariantValue::type_float];
+				std::string pointValueString = specification.typeConstructors[VariantValue::typeFloat];
 				pointValueString = replaceString(pointValueString, serializeFloat(pointValue, FloatFormat::fixed, floatPrecision), "{0}");
 
 				valueString += pointValueString;
@@ -458,12 +458,12 @@ std::string ShaderGraph::buildParameterValueString(const VariantParameter::Value
 
 			break;
 		}
-		case VariantParameter::Value::type_gradient: {
+		case VariantParameter::Value::typeGradient: {
 			Curve<float3_t> gradient = parameterValue.valueGradient();
 
 			for(std::uint32_t pointIndex = 0; pointIndex < curveInterpolationPointCount; pointIndex++) {
 				float3_t pointValue = gradient.at(static_cast<float_t>(pointIndex) / static_cast<float_t>(curveInterpolationPointCount - 1));
-				std::string pointValueString = specification.typeConstructors[VariantValue::type_float3];
+				std::string pointValueString = specification.typeConstructors[VariantValue::typeFloat3];
 				pointValueString = replaceString(pointValueString, serializeFloat(pointValue.x, FloatFormat::fixed, floatPrecision), "{0}");
 				pointValueString = replaceString(pointValueString, serializeFloat(pointValue.y, FloatFormat::fixed, floatPrecision), "{1}");
 				pointValueString = replaceString(pointValueString, serializeFloat(pointValue.z, FloatFormat::fixed, floatPrecision), "{2}");
@@ -476,7 +476,7 @@ std::string ShaderGraph::buildParameterValueString(const VariantParameter::Value
 
 			break;
 		}
-		case VariantParameter::Value::type_resource_image: {
+		case VariantParameter::Value::typeResourceImage: {
 			std::size_t samplerIndex = buildResult.textureResourceIds.size();
 			if(samplerIndex < specification.textureSamplers.size()) {
 				buildResult.textureResourceIds.push_back(parameterValue.valueResourceId());
@@ -507,7 +507,7 @@ std::optional<std::uint32_t> ShaderGraph::findNodeType(const std::string& typeNa
 }
 std::optional<std::uint32_t> ShaderGraph::findNodeSignature(const ShaderNode& node, const BuildResult& buildResult, std::vector<TypeMatch>& typeMatch) const {
 	const auto matchTypes = [](VariantValue::Type type1, VariantValue::Type type2) {
-		if(type1 == VariantValue::type_null || type2 == VariantValue::type_null) {
+		if(type1 == VariantValue::typeNull || type2 == VariantValue::typeNull) {
 			return ShaderGraph::TypeMatch::none;
 		}
 		else if(type1 == type2) {
@@ -516,7 +516,7 @@ std::optional<std::uint32_t> ShaderGraph::findNodeSignature(const ShaderNode& no
 		else if(type1 > type2) {
 			return ShaderGraph::TypeMatch::downcast;
 		}
-		else if(type1 < type2 && (type1 == VariantValue::type_bool || type1 == VariantValue::type_int || type1 == VariantValue::type_float)) {
+		else if(type1 < type2 && (type1 == VariantValue::typeBool || type1 == VariantValue::typeInt || type1 == VariantValue::typeFloat)) {
 			return ShaderGraph::TypeMatch::upcast;
 		}
 
@@ -533,7 +533,7 @@ std::optional<std::uint32_t> ShaderGraph::findNodeSignature(const ShaderNode& no
 
 		std::vector<TypeMatch> currentMatch(node.inputs().size(), TypeMatch::none);
 		for(std::size_t inputIndex = 0; inputIndex < node.inputs().size(); inputIndex++) {
-			VariantValue::Type inputType = VariantValue::type_null;
+			VariantValue::Type inputType = VariantValue::typeNull;
 			id_t sourceNodeId = node.inputs()[inputIndex].nodeId;
 
 			if(graphNodes.count(sourceNodeId) != 0) {
