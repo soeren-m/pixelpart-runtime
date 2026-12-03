@@ -47,7 +47,9 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 
 	const std::vector<std::string> litParameters = std::vector<std::string>{
 		"Roughness",
-		"Metallic"
+		"Metallic",
+		"SphericalNormals",
+		"SphericalNormalFactor"
 	};
 
 	const std::unordered_map<std::string, Id> materialParameterIds = std::unordered_map<std::string, Id> {
@@ -57,6 +59,8 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 		{ "Emission", 20 },
 		{ "Roughness", 21 },
 		{ "Metallic", 22 },
+		{ "SphericalNormals", 23 },
+		{ "SphericalNormalFactor", 24 },
 		{ "SpriteSheetRowNumber", 30 },
 		{ "SpriteSheetColumnNumber", 31 },
 		{ "SpriteSheetOrigin", 32 },
@@ -87,6 +91,8 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 		{ "Emission", VariantParameter::float3Parameter("Emission", float3_t(0.0), float3_t(0.0), float3_t(1000.0)) },
 		{ "Roughness", VariantParameter::floatParameter("Roughness", 0.5, 0.0, 1.0) },
 		{ "Metallic", VariantParameter::floatParameter("Metallic", 0.0, 0.0, 1.0) },
+		{ "SphericalNormals", VariantParameter::boolParameter("SphericalNormals", false) },
+		{ "SphericalNormalFactor", VariantParameter::floatParameter("SphericalNormalFactor", 0.0, 0.0, 1.0) },
 		{ "SpriteSheetRowNumber", VariantParameter::intParameter("SpriteSheetRowNumber", 1, 1, 1000) },
 		{ "SpriteSheetColumnNumber", VariantParameter::intParameter("SpriteSheetColumnNumber", 1, 1, 1000) },
 		{ "SpriteSheetOrigin", VariantParameter::enumParameter("SpriteSheetOrigin", 0, {
