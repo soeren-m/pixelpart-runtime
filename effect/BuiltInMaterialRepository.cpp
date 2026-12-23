@@ -49,6 +49,10 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 		"Roughness",
 		"Metallic"
 	};
+	const std::vector<std::string> sphericalNormalParameters = std::vector<std::string>{
+		"SphericalNormals",
+		"SphericalNormalFactor"
+	};
 
 	const std::unordered_map<std::string, Id> materialParameterIds = std::unordered_map<std::string, Id> {
 		{ "MainTexture", 0 },
@@ -57,6 +61,8 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 		{ "Emission", 20 },
 		{ "Roughness", 21 },
 		{ "Metallic", 22 },
+		{ "SphericalNormals", 23 },
+		{ "SphericalNormalFactor", 24 },
 		{ "SpriteSheetRowNumber", 30 },
 		{ "SpriteSheetColumnNumber", 31 },
 		{ "SpriteSheetOrigin", 32 },
@@ -87,6 +93,8 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 		{ "Emission", VariantParameter::float3Parameter("Emission", float3_t(0.0), float3_t(0.0), float3_t(1000.0)) },
 		{ "Roughness", VariantParameter::floatParameter("Roughness", 0.5, 0.0, 1.0) },
 		{ "Metallic", VariantParameter::floatParameter("Metallic", 0.0, 0.0, 1.0) },
+		{ "SphericalNormals", VariantParameter::boolParameter("SphericalNormals", false) },
+		{ "SphericalNormalFactor", VariantParameter::floatParameter("SphericalNormalFactor", 0.0, 0.0, 1.0) },
 		{ "SpriteSheetRowNumber", VariantParameter::intParameter("SpriteSheetRowNumber", 1, 1, 1000) },
 		{ "SpriteSheetColumnNumber", VariantParameter::intParameter("SpriteSheetColumnNumber", 1, 1, 1000) },
 		{ "SpriteSheetOrigin", VariantParameter::enumParameter("SpriteSheetOrigin", 0, {
@@ -108,16 +116,16 @@ BuiltInMaterialRepository::BuiltInMaterialRepository() {
 	addMaterial("SpriteUnlitOpaque", ParticleRendererType::sprite, BlendMode::off, LightingMode::unlit, concat(spriteParameters, opaqueParameters), materialParameterIds, materialParameterInfo);
 	addMaterial("SpriteUnlitAlpha", ParticleRendererType::sprite, BlendMode::alpha, LightingMode::unlit, concat(spriteParameters, transparentParameters), materialParameterIds, materialParameterInfo);
 	addMaterial("SpriteUnlitAdditive", ParticleRendererType::sprite, BlendMode::additive, LightingMode::unlit, concat(spriteParameters, transparentParameters), materialParameterIds, materialParameterInfo);
-	addMaterial("SpriteLitOpaque", ParticleRendererType::sprite, BlendMode::off, LightingMode::lit, concat(spriteParameters, opaqueParameters, litParameters), materialParameterIds, materialParameterInfo);
-	addMaterial("SpriteLitAlpha", ParticleRendererType::sprite, BlendMode::alpha, LightingMode::lit, concat(spriteParameters, transparentParameters, litParameters), materialParameterIds, materialParameterInfo);
-	addMaterial("SpriteLitAdditive", ParticleRendererType::sprite, BlendMode::additive, LightingMode::lit, concat(spriteParameters, transparentParameters, litParameters), materialParameterIds, materialParameterInfo);
+	addMaterial("SpriteLitOpaque", ParticleRendererType::sprite, BlendMode::off, LightingMode::lit, concat(spriteParameters, opaqueParameters, litParameters, sphericalNormalParameters), materialParameterIds, materialParameterInfo);
+	addMaterial("SpriteLitAlpha", ParticleRendererType::sprite, BlendMode::alpha, LightingMode::lit, concat(spriteParameters, transparentParameters, litParameters, sphericalNormalParameters), materialParameterIds, materialParameterInfo);
+	addMaterial("SpriteLitAdditive", ParticleRendererType::sprite, BlendMode::additive, LightingMode::lit, concat(spriteParameters, transparentParameters, litParameters, sphericalNormalParameters), materialParameterIds, materialParameterInfo);
 
 	addMaterial("TrailUnlitOpaque", ParticleRendererType::trail, BlendMode::off, LightingMode::unlit, concat(trailParameters, opaqueParameters), materialParameterIds, materialParameterInfo);
 	addMaterial("TrailUnlitAlpha", ParticleRendererType::trail, BlendMode::alpha, LightingMode::unlit, concat(trailParameters, transparentParameters), materialParameterIds, materialParameterInfo);
 	addMaterial("TrailUnlitAdditive", ParticleRendererType::trail, BlendMode::additive, LightingMode::unlit, concat(trailParameters, transparentParameters), materialParameterIds, materialParameterInfo);
-	addMaterial("TrailLitOpaque", ParticleRendererType::trail, BlendMode::off, LightingMode::lit, concat(trailParameters, opaqueParameters, litParameters), materialParameterIds, materialParameterInfo);
-	addMaterial("TrailLitAlpha", ParticleRendererType::trail, BlendMode::alpha, LightingMode::lit, concat(trailParameters, transparentParameters, litParameters), materialParameterIds, materialParameterInfo);
-	addMaterial("TrailLitAdditive", ParticleRendererType::trail, BlendMode::additive, LightingMode::lit, concat(trailParameters, transparentParameters, litParameters), materialParameterIds, materialParameterInfo);
+	addMaterial("TrailLitOpaque", ParticleRendererType::trail, BlendMode::off, LightingMode::lit, concat(trailParameters, opaqueParameters, litParameters, sphericalNormalParameters), materialParameterIds, materialParameterInfo);
+	addMaterial("TrailLitAlpha", ParticleRendererType::trail, BlendMode::alpha, LightingMode::lit, concat(trailParameters, transparentParameters, litParameters, sphericalNormalParameters), materialParameterIds, materialParameterInfo);
+	addMaterial("TrailLitAdditive", ParticleRendererType::trail, BlendMode::additive, LightingMode::lit, concat(trailParameters, transparentParameters, litParameters, sphericalNormalParameters), materialParameterIds, materialParameterInfo);
 
 	addMaterial("MeshUnlitOpaque", ParticleRendererType::mesh, BlendMode::off, LightingMode::unlit, meshParameters, materialParameterIds, materialParameterInfo);
 	addMaterial("MeshUnlitAlpha", ParticleRendererType::mesh, BlendMode::alpha, LightingMode::unlit, concat(meshParameters, transparentParameters), materialParameterIds, materialParameterInfo);
