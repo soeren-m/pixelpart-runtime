@@ -1063,6 +1063,13 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 			}
 		}
 
+		for(nlohmann::ordered_json& jImageEffect : jsonData["image_effects"]["effects"]) {
+			std::string effectName = jImageEffect["type"];
+			effectName.erase(0, 7);
+
+			jImageEffect["type"] = effectName;
+		}
+
 		version = 12;
 		jsonData["version"] = 12;
 	}
