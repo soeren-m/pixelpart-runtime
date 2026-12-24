@@ -1070,6 +1070,16 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 			jImageEffect["type"] = effectName;
 		}
 
+		for(auto& [jMaterialKey, jMaterial] : jsonData["effect"]["resources"]["materials"].items()) {
+			for(nlohmann::ordered_json& jShaderNodeEntry : jMaterial["shader_graph"]["nodes"]) {
+				nlohmann::ordered_json& jShaderNode = jShaderNodeEntry[1];
+				std::string nodeType = jShaderNode["type"];
+				nodeType.erase(0, 12);
+
+				jShaderNode["type"] = nodeType;
+			}
+		}
+
 		version = 12;
 		jsonData["version"] = 12;
 	}

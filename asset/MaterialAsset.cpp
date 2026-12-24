@@ -42,10 +42,24 @@ void migrateMaterialAssetJson(nlohmann::ordered_json& jsonData) {
 		version = 11;
 		jsonData["version"] = 11;
 	}
+
+	// Migration 1.10.x -> 1.11.x
+	if(version == 11) {
+		for(nlohmann::ordered_json& jShaderNodeEntry : jsonData["material"]["shader_graph"]["nodes"]) {
+			nlohmann::ordered_json& jShaderNode = jShaderNodeEntry[1];
+			std::string nodeType = jShaderNode["type"];
+			nodeType.erase(0, 12);
+
+			jShaderNode["type"] = nodeType;
+		}
+
+		version = 12;
+		jsonData["version"] = 12;
+	}
 }
 }
 
-const std::uint32_t MaterialAsset::version = 11;
+const std::uint32_t MaterialAsset::version = 12;
 
 MaterialResource& MaterialAsset::material() {
 	return assetMaterial;
