@@ -3,18 +3,18 @@
 #include <limits>
 
 namespace pixelpart {
-std::string EqualComputeNode::typeName = "compute_node_equal";
-std::string NotEqualComputeNode::typeName = "compute_node_notequal";
-std::string ApproxEqualComputeNode::typeName = "compute_node_approxequal";
-std::string LessComputeNode::typeName = "compute_node_less";
-std::string LessOrEqualComputeNode::typeName = "compute_node_lessorequal";
-std::string GreaterComputeNode::typeName = "compute_node_greater";
-std::string GreaterOrEqualComputeNode::typeName = "compute_node_greaterorequal";
+std::string EqualComputeNode::typeName = "equal";
+std::string NotEqualComputeNode::typeName = "notequal";
+std::string ApproxEqualComputeNode::typeName = "approxequal";
+std::string LessComputeNode::typeName = "less";
+std::string LessOrEqualComputeNode::typeName = "lessorequal";
+std::string GreaterComputeNode::typeName = "greater";
+std::string GreaterOrEqualComputeNode::typeName = "greaterorequal";
 
 EqualComputeNode::EqualComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_comparison",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"comparison",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeBool, VariantValue::typeBool }, { VariantValue::typeBool } },
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
@@ -32,9 +32,9 @@ std::vector<VariantValue> EqualComputeNode::evaluate(const std::vector<VariantVa
 }
 
 NotEqualComputeNode::NotEqualComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_comparison",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"comparison",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeBool, VariantValue::typeBool }, { VariantValue::typeBool } },
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
@@ -52,15 +52,15 @@ std::vector<VariantValue> NotEqualComputeNode::evaluate(const std::vector<Varian
 }
 
 ApproxEqualComputeNode::ApproxEqualComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_comparison",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"comparison",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
 	},
 	{ VariantValue(), VariantValue() },
-	{ VariantParameter::floatParameter("compute_param_epsilon", 0.001, 0.0, std::numeric_limits<float>::max()) }) {
+	{ VariantParameter::floatParameter("epsilon", 0.001, 0.0, std::numeric_limits<float>::max()) }) {
 
 }
 std::vector<VariantValue> ApproxEqualComputeNode::evaluate(const std::vector<VariantValue>& in) const {
@@ -70,9 +70,9 @@ std::vector<VariantValue> ApproxEqualComputeNode::evaluate(const std::vector<Var
 }
 
 LessComputeNode::LessComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_comparison",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"comparison",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
@@ -86,9 +86,9 @@ std::vector<VariantValue> LessComputeNode::evaluate(const std::vector<VariantVal
 }
 
 LessOrEqualComputeNode::LessOrEqualComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_comparison",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"comparison",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
@@ -102,9 +102,9 @@ std::vector<VariantValue> LessOrEqualComputeNode::evaluate(const std::vector<Var
 }
 
 GreaterComputeNode::GreaterComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_comparison",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"comparison",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }
@@ -118,9 +118,9 @@ std::vector<VariantValue> GreaterComputeNode::evaluate(const std::vector<Variant
 }
 
 GreaterOrEqualComputeNode::GreaterOrEqualComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_comparison",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"comparison",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeBool } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeBool } }

@@ -1026,6 +1026,16 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 			}
 		};
 
+		const auto jsonRemoveComputeGraphPrefix = [](nlohmann::ordered_json& jProperty) {
+			for(nlohmann::ordered_json& jComputeNodeEntry : jProperty["compute_graph"]["nodes"]) {
+				nlohmann::ordered_json& jComputeNode = jComputeNodeEntry[1];
+				std::string nodeType = jComputeNode["type"];
+				nodeType.erase(0, 13);
+
+				jComputeNode["type"] = nodeType;
+			}
+		};
+
 		bool effect3d = jsonData["effect"]["3d"];
 
 		for(nlohmann::ordered_json& jParticleType : jsonData["effect"]["particles"]) {
@@ -1077,6 +1087,33 @@ void migrateEffectAssetJson(nlohmann::ordered_json& jsonData) {
 				nodeType.erase(0, 12);
 
 				jShaderNode["type"] = nodeType;
+			}
+		}
+
+		for(nlohmann::ordered_json& jNode : jsonData["effect"]["scene"]) {
+			for(auto& [jPropertyKey, jProperty] : jNode.items()) {
+				if(jProperty.contains("compute_graph")) {
+					jsonRemoveComputeGraphPrefix(jProperty);
+				}
+				else if(jProperty.is_object()) {
+					for(auto& [jSubPropertyKey, jSubProperty] : jProperty.items()) {
+						if(!jSubProperty.contains("compute_graph")) {
+							continue;
+						}
+
+						jsonRemoveComputeGraphPrefix(jSubProperty);
+					}
+				}
+			}
+		}
+
+		for(nlohmann::ordered_json& jParticleType : jsonData["effect"]["particles"]) {
+			for(auto& [jPropertyKey, jProperty] : jParticleType.items()) {
+				if(!jProperty.contains("compute_graph")) {
+					continue;
+				}
+
+				jsonRemoveComputeGraphPrefix(jProperty);
 			}
 		}
 

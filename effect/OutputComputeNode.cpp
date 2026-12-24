@@ -1,11 +1,11 @@
 #include "OutputComputeNode.h"
 
 namespace pixelpart {
-std::string OutputComputeNode::typeName = "compute_node_output";
+std::string OutputComputeNode::typeName = "output";
 
 OutputComputeNode::OutputComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_output",
-	{ "compute_slot_value" },
+	"output",
+	{ "value" },
 	{ },
 	{
 		Signature{ { VariantValue::typeBool }, { } },

@@ -1,16 +1,16 @@
 #include "LogicComputeNodes.h"
 
 namespace pixelpart {
-std::string NegateComputeNode::typeName = "compute_node_negate";
-std::string AndComputeNode::typeName = "compute_node_and";
-std::string OrComputeNode::typeName = "compute_node_or";
-std::string XorComputeNode::typeName = "compute_node_xor";
-std::string BranchComputeNode::typeName = "compute_node_branch";
+std::string NegateComputeNode::typeName = "negate";
+std::string AndComputeNode::typeName = "and";
+std::string OrComputeNode::typeName = "or";
+std::string XorComputeNode::typeName = "xor";
+std::string BranchComputeNode::typeName = "branch";
 
 NegateComputeNode::NegateComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_logic",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"logic",
+	{ "value" },
+	{ "result" },
 	{ Signature{ { VariantValue::typeBool }, { VariantValue::typeBool } } },
 	{ VariantValue() },
 	{ }) {
@@ -21,9 +21,9 @@ std::vector<VariantValue> NegateComputeNode::evaluate(const std::vector<VariantV
 }
 
 AndComputeNode::AndComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_logic",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"logic",
+	{ "a", "b" },
+	{ "result" },
 	{ Signature{ { VariantValue::typeBool, VariantValue::typeBool }, { VariantValue::typeBool } } },
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -34,9 +34,9 @@ std::vector<VariantValue> AndComputeNode::evaluate(const std::vector<VariantValu
 }
 
 OrComputeNode::OrComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_logic",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"logic",
+	{ "a", "b" },
+	{ "result" },
 	{ Signature{ { VariantValue::typeBool, VariantValue::typeBool }, { VariantValue::typeBool } } },
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -47,9 +47,9 @@ std::vector<VariantValue> OrComputeNode::evaluate(const std::vector<VariantValue
 }
 
 XorComputeNode::XorComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_logic",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"logic",
+	{ "a", "b" },
+	{ "result" },
 	{ Signature{ { VariantValue::typeBool, VariantValue::typeBool }, { VariantValue::typeBool } } },
 	{ VariantValue(), VariantValue() },
 	{ }) {
@@ -60,9 +60,9 @@ std::vector<VariantValue> XorComputeNode::evaluate(const std::vector<VariantValu
 }
 
 BranchComputeNode::BranchComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_logic",
-	{ "compute_slot_predicate", "compute_slot_true", "compute_slot_false" },
-	{ "compute_slot_result" },
+	"logic",
+	{ "predicate", "true", "false" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeBool, VariantValue::typeBool, VariantValue::typeBool }, { VariantValue::typeBool } },
 		Signature{ { VariantValue::typeBool, VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },

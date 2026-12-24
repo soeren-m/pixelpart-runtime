@@ -6,39 +6,39 @@
 #include "../math/Interpolation.h"
 
 namespace pixelpart {
-std::string AddComputeNode::typeName = "compute_node_add";
-std::string SubtractComputeNode::typeName = "compute_node_subtract";
-std::string MultiplyComputeNode::typeName = "compute_node_multiply";
-std::string DivideComputeNode::typeName = "compute_node_divide";
-std::string ModComputeNode::typeName = "compute_node_mod";
-std::string PowComputeNode::typeName = "compute_node_pow";
-std::string ExpComputeNode::typeName = "compute_node_exp";
-std::string LogComputeNode::typeName = "compute_node_log";
-std::string SignComputeNode::typeName = "compute_node_sign";
-std::string AbsComputeNode::typeName = "compute_node_abs";
-std::string MinComputeNode::typeName = "compute_node_min";
-std::string MaxComputeNode::typeName = "compute_node_max";
-std::string ClampComputeNode::typeName = "compute_node_clamp";
-std::string LerpComputeNode::typeName = "compute_node_lerp";
-std::string FloorComputeNode::typeName = "compute_node_floor";
-std::string CeilComputeNode::typeName = "compute_node_ceil";
-std::string RoundComputeNode::typeName = "compute_node_round";
-std::string SqrtComputeNode::typeName = "compute_node_sqrt";
-std::string SinComputeNode::typeName = "compute_node_sin";
-std::string CosComputeNode::typeName = "compute_node_cos";
-std::string AsinComputeNode::typeName = "compute_node_asin";
-std::string AcosComputeNode::typeName = "compute_node_acos";
-std::string DotComputeNode::typeName = "compute_node_dot";
-std::string CrossComputeNode::typeName = "compute_node_cross";
-std::string NormalizeComputeNode::typeName = "compute_node_normalize";
-std::string VectorLengthComputeNode::typeName = "compute_node_vectorlength";
-std::string StepComputeNode::typeName = "compute_node_step";
-std::string SmoothstepComputeNode::typeName = "compute_node_smoothstep";
+std::string AddComputeNode::typeName = "add";
+std::string SubtractComputeNode::typeName = "subtract";
+std::string MultiplyComputeNode::typeName = "multiply";
+std::string DivideComputeNode::typeName = "divide";
+std::string ModComputeNode::typeName = "mod";
+std::string PowComputeNode::typeName = "pow";
+std::string ExpComputeNode::typeName = "exp";
+std::string LogComputeNode::typeName = "log";
+std::string SignComputeNode::typeName = "sign";
+std::string AbsComputeNode::typeName = "abs";
+std::string MinComputeNode::typeName = "min";
+std::string MaxComputeNode::typeName = "max";
+std::string ClampComputeNode::typeName = "clamp";
+std::string LerpComputeNode::typeName = "lerp";
+std::string FloorComputeNode::typeName = "floor";
+std::string CeilComputeNode::typeName = "ceil";
+std::string RoundComputeNode::typeName = "round";
+std::string SqrtComputeNode::typeName = "sqrt";
+std::string SinComputeNode::typeName = "sin";
+std::string CosComputeNode::typeName = "cos";
+std::string AsinComputeNode::typeName = "asin";
+std::string AcosComputeNode::typeName = "acos";
+std::string DotComputeNode::typeName = "dot";
+std::string CrossComputeNode::typeName = "cross";
+std::string NormalizeComputeNode::typeName = "normalize";
+std::string VectorLengthComputeNode::typeName = "vectorlength";
+std::string StepComputeNode::typeName = "step";
+std::string SmoothstepComputeNode::typeName = "smoothstep";
 
 AddComputeNode::AddComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -55,9 +55,9 @@ std::vector<VariantValue> AddComputeNode::evaluate(const std::vector<VariantValu
 }
 
 SubtractComputeNode::SubtractComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -74,9 +74,9 @@ std::vector<VariantValue> SubtractComputeNode::evaluate(const std::vector<Varian
 }
 
 MultiplyComputeNode::MultiplyComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -93,9 +93,9 @@ std::vector<VariantValue> MultiplyComputeNode::evaluate(const std::vector<Varian
 }
 
 DivideComputeNode::DivideComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -112,9 +112,9 @@ std::vector<VariantValue> DivideComputeNode::evaluate(const std::vector<VariantV
 }
 
 ModComputeNode::ModComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -152,9 +152,9 @@ std::vector<VariantValue> ModComputeNode::evaluate(const std::vector<VariantValu
 }
 
 PowComputeNode::PowComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -192,9 +192,9 @@ std::vector<VariantValue> PowComputeNode::evaluate(const std::vector<VariantValu
 }
 
 ExpComputeNode::ExpComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -228,9 +228,9 @@ std::vector<VariantValue> ExpComputeNode::evaluate(const std::vector<VariantValu
 }
 
 LogComputeNode::LogComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -264,9 +264,9 @@ std::vector<VariantValue> LogComputeNode::evaluate(const std::vector<VariantValu
 }
 
 SignComputeNode::SignComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -304,9 +304,9 @@ std::vector<VariantValue> SignComputeNode::evaluate(const std::vector<VariantVal
 }
 
 AbsComputeNode::AbsComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -344,9 +344,9 @@ std::vector<VariantValue> AbsComputeNode::evaluate(const std::vector<VariantValu
 }
 
 MinComputeNode::MinComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -384,9 +384,9 @@ std::vector<VariantValue> MinComputeNode::evaluate(const std::vector<VariantValu
 }
 
 MaxComputeNode::MaxComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -424,9 +424,9 @@ std::vector<VariantValue> MaxComputeNode::evaluate(const std::vector<VariantValu
 }
 
 ClampComputeNode::ClampComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value", "compute_slot_min", "compute_slot_max" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value", "min", "max" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeInt, VariantValue::typeInt, VariantValue::typeInt }, { VariantValue::typeInt } },
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
@@ -464,9 +464,9 @@ std::vector<VariantValue> ClampComputeNode::evaluate(const std::vector<VariantVa
 }
 
 LerpComputeNode::LerpComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b", "compute_slot_factor" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b", "factor" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2, VariantValue::typeFloat }, { VariantValue::typeFloat2 } },
@@ -500,9 +500,9 @@ std::vector<VariantValue> LerpComputeNode::evaluate(const std::vector<VariantVal
 }
 
 FloorComputeNode::FloorComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -536,9 +536,9 @@ std::vector<VariantValue> FloorComputeNode::evaluate(const std::vector<VariantVa
 }
 
 CeilComputeNode::CeilComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -572,9 +572,9 @@ std::vector<VariantValue> CeilComputeNode::evaluate(const std::vector<VariantVal
 }
 
 RoundComputeNode::RoundComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -608,9 +608,9 @@ std::vector<VariantValue> RoundComputeNode::evaluate(const std::vector<VariantVa
 }
 
 SqrtComputeNode::SqrtComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -644,9 +644,9 @@ std::vector<VariantValue> SqrtComputeNode::evaluate(const std::vector<VariantVal
 }
 
 SinComputeNode::SinComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -680,9 +680,9 @@ std::vector<VariantValue> SinComputeNode::evaluate(const std::vector<VariantValu
 }
 
 CosComputeNode::CosComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -716,9 +716,9 @@ std::vector<VariantValue> CosComputeNode::evaluate(const std::vector<VariantValu
 }
 
 AsinComputeNode::AsinComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -752,9 +752,9 @@ std::vector<VariantValue> AsinComputeNode::evaluate(const std::vector<VariantVal
 }
 
 AcosComputeNode::AcosComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -788,9 +788,9 @@ std::vector<VariantValue> AcosComputeNode::evaluate(const std::vector<VariantVal
 }
 
 DotComputeNode::DotComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat } },
@@ -820,9 +820,9 @@ std::vector<VariantValue> DotComputeNode::evaluate(const std::vector<VariantValu
 }
 
 CrossComputeNode::CrossComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_result" },
+	"math",
+	{ "a", "b" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat3, VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } }
 	},
@@ -835,9 +835,9 @@ std::vector<VariantValue> CrossComputeNode::evaluate(const std::vector<VariantVa
 }
 
 NormalizeComputeNode::NormalizeComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_vector" },
-	{ "compute_slot_result" },
+	"math",
+	{ "vector" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
 		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat3 } },
@@ -867,9 +867,9 @@ std::vector<VariantValue> NormalizeComputeNode::evaluate(const std::vector<Varia
 }
 
 VectorLengthComputeNode::VectorLengthComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_vector" },
-	{ "compute_slot_result" },
+	"math",
+	{ "vector" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat2 }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat3 }, { VariantValue::typeFloat } },
@@ -899,9 +899,9 @@ std::vector<VariantValue> VectorLengthComputeNode::evaluate(const std::vector<Va
 }
 
 StepComputeNode::StepComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value", "compute_slot_edge" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value", "edge" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },
@@ -935,9 +935,9 @@ std::vector<VariantValue> StepComputeNode::evaluate(const std::vector<VariantVal
 }
 
 SmoothstepComputeNode::SmoothstepComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_math",
-	{ "compute_slot_value", "compute_slot_edge1", "compute_slot_edge2" },
-	{ "compute_slot_result" },
+	"math",
+	{ "value", "edge1", "edge2" },
+	{ "result" },
 	{
 		Signature{ { VariantValue::typeFloat, VariantValue::typeFloat, VariantValue::typeFloat }, { VariantValue::typeFloat } },
 		Signature{ { VariantValue::typeFloat2, VariantValue::typeFloat2, VariantValue::typeFloat2 }, { VariantValue::typeFloat2 } },

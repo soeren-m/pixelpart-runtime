@@ -2,21 +2,21 @@
 #include <limits>
 
 namespace pixelpart {
-std::string BooleanConstantComputeNode::typeName = "compute_node_boolean";
-std::string IntegerConstantComputeNode::typeName = "compute_node_integer";
-std::string NumberConstantComputeNode::typeName = "compute_node_number";
-std::string Vector2ConstantComputeNode::typeName = "compute_node_vector2";
-std::string Vector3ConstantComputeNode::typeName = "compute_node_vector3";
-std::string Vector4ConstantComputeNode::typeName = "compute_node_vector4";
-std::string ColorConstantComputeNode::typeName = "compute_node_color";
+std::string BooleanConstantComputeNode::typeName = "boolean";
+std::string IntegerConstantComputeNode::typeName = "integer";
+std::string NumberConstantComputeNode::typeName = "number";
+std::string Vector2ConstantComputeNode::typeName = "vector2";
+std::string Vector3ConstantComputeNode::typeName = "vector3";
+std::string Vector4ConstantComputeNode::typeName = "vector4";
+std::string ColorConstantComputeNode::typeName = "color";
 
 BooleanConstantComputeNode::BooleanConstantComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_constant",
+	"constant",
 	{ },
-	{ "compute_slot_value" },
+	{ "value" },
 	{ Signature{ { }, { VariantValue::typeBool } } },
 	{ },
-	{ VariantParameter::boolParameter("compute_param_value", false) }) {
+	{ VariantParameter::boolParameter("value", false) }) {
 
 }
 std::vector<VariantValue> BooleanConstantComputeNode::evaluate(const std::vector<VariantValue>& in) const {
@@ -24,12 +24,12 @@ std::vector<VariantValue> BooleanConstantComputeNode::evaluate(const std::vector
 }
 
 IntegerConstantComputeNode::IntegerConstantComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_constant",
+	"constant",
 	{ },
-	{ "compute_slot_value" },
+	{ "value" },
 	{ Signature{ { }, { VariantValue::typeInt } } },
 	{ },
-	{ VariantParameter::intParameter("compute_param_value", 0, std::numeric_limits<int>::lowest(), std::numeric_limits<int>::max()) }) {
+	{ VariantParameter::intParameter("value", 0, std::numeric_limits<int>::lowest(), std::numeric_limits<int>::max()) }) {
 
 }
 std::vector<VariantValue> IntegerConstantComputeNode::evaluate(const std::vector<VariantValue>& in) const {
@@ -37,12 +37,12 @@ std::vector<VariantValue> IntegerConstantComputeNode::evaluate(const std::vector
 }
 
 NumberConstantComputeNode::NumberConstantComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_constant",
+	"constant",
 	{ },
-	{ "compute_slot_value" },
+	{ "value" },
 	{ Signature{ { }, { VariantValue::typeFloat } } },
 	{ },
-	{ VariantParameter::floatParameter("compute_param_value", 0.0, std::numeric_limits<float>::lowest(), std::numeric_limits<float>::max()) }) {
+	{ VariantParameter::floatParameter("value", 0.0, std::numeric_limits<float>::lowest(), std::numeric_limits<float>::max()) }) {
 
 }
 std::vector<VariantValue> NumberConstantComputeNode::evaluate(const std::vector<VariantValue>& in) const {
@@ -50,12 +50,12 @@ std::vector<VariantValue> NumberConstantComputeNode::evaluate(const std::vector<
 }
 
 Vector2ConstantComputeNode::Vector2ConstantComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_constant",
+	"constant",
 	{ },
-	{ "compute_slot_value" },
+	{ "value" },
 	{ Signature{ { }, { VariantValue::typeFloat2 } } },
 	{ },
-	{ VariantParameter::float2Parameter("compute_param_value", float2_t(0.0), float2_t(std::numeric_limits<float>::lowest()), float2_t(std::numeric_limits<float>::max())) }) {
+	{ VariantParameter::float2Parameter("value", float2_t(0.0), float2_t(std::numeric_limits<float>::lowest()), float2_t(std::numeric_limits<float>::max())) }) {
 
 }
 std::vector<VariantValue> Vector2ConstantComputeNode::evaluate(const std::vector<VariantValue>& in) const {
@@ -63,12 +63,12 @@ std::vector<VariantValue> Vector2ConstantComputeNode::evaluate(const std::vector
 }
 
 Vector3ConstantComputeNode::Vector3ConstantComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_constant",
+	"constant",
 	{ },
-	{ "compute_slot_value" },
+	{ "value" },
 	{ Signature{ { }, { VariantValue::typeFloat3 } } },
 	{ },
-	{ VariantParameter::float3Parameter("compute_param_value", float3_t(0.0), float3_t(std::numeric_limits<float>::lowest()), float3_t(std::numeric_limits<float>::max())) }) {
+	{ VariantParameter::float3Parameter("value", float3_t(0.0), float3_t(std::numeric_limits<float>::lowest()), float3_t(std::numeric_limits<float>::max())) }) {
 
 }
 std::vector<VariantValue> Vector3ConstantComputeNode::evaluate(const std::vector<VariantValue>& in) const {
@@ -76,12 +76,12 @@ std::vector<VariantValue> Vector3ConstantComputeNode::evaluate(const std::vector
 }
 
 Vector4ConstantComputeNode::Vector4ConstantComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_constant",
+	"constant",
 	{ },
-	{ "compute_slot_value" },
+	{ "value" },
 	{ Signature{ { }, { VariantValue::typeFloat4 } } },
 	{ },
-	{ VariantParameter::float4Parameter("compute_param_value", float4_t(0.0), float4_t(std::numeric_limits<float>::lowest()), float4_t(std::numeric_limits<float>::max())) }) {
+	{ VariantParameter::float4Parameter("value", float4_t(0.0), float4_t(std::numeric_limits<float>::lowest()), float4_t(std::numeric_limits<float>::max())) }) {
 
 }
 std::vector<VariantValue> Vector4ConstantComputeNode::evaluate(const std::vector<VariantValue>& in) const {
@@ -89,12 +89,12 @@ std::vector<VariantValue> Vector4ConstantComputeNode::evaluate(const std::vector
 }
 
 ColorConstantComputeNode::ColorConstantComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_constant",
+	"constant",
 	{ },
-	{ "compute_slot_value" },
+	{ "value" },
 	{ Signature{ { }, { VariantValue::typeFloat4 } } },
 	{ },
-	{ VariantParameter::colorParameter("compute_param_value", float4_t(1.0)) }) {
+	{ VariantParameter::colorParameter("value", float4_t(1.0)) }) {
 
 }
 std::vector<VariantValue> ColorConstantComputeNode::evaluate(const std::vector<VariantValue>& in) const {

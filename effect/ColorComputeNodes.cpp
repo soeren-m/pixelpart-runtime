@@ -4,22 +4,22 @@
 #include "../math/Interpolation.h"
 
 namespace pixelpart {
-std::string BlendComputeNode::typeName = "compute_node_blend";
-std::string ColorRampComputeNode::typeName = "compute_node_colorramp";
-std::string BrightnessComputeNode::typeName = "compute_node_brightness";
-std::string ExposureComputeNode::typeName = "compute_node_exposure";
-std::string ContrastComputeNode::typeName = "compute_node_contrast";
-std::string SaturationComputeNode::typeName = "compute_node_saturation";
-std::string PosterizeComputeNode::typeName = "compute_node_posterize";
+std::string BlendComputeNode::typeName = "blend";
+std::string ColorRampComputeNode::typeName = "colorramp";
+std::string BrightnessComputeNode::typeName = "brightness";
+std::string ExposureComputeNode::typeName = "exposure";
+std::string ContrastComputeNode::typeName = "contrast";
+std::string SaturationComputeNode::typeName = "saturation";
+std::string PosterizeComputeNode::typeName = "posterize";
 
 BlendComputeNode::BlendComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_color",
-	{ "compute_slot_a", "compute_slot_b" },
-	{ "compute_slot_color" },
+	"color",
+	{ "a", "b" },
+	{ "color" },
 	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat4 }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue() },
 	{
-		VariantParameter::enumParameter("compute_param_mode", 0, std::vector<std::string>{
+		VariantParameter::enumParameter("mode", 0, std::vector<std::string>{
 			"blend_multiply",
 			"blend_add",
 			"blend_subtract",
@@ -86,12 +86,12 @@ std::vector<VariantValue> BlendComputeNode::evaluate(const std::vector<VariantVa
 }
 
 ColorRampComputeNode::ColorRampComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_color",
-	{ "compute_slot_value" },
-	{ "compute_slot_color" },
+	"color",
+	{ "value" },
+	{ "color" },
 	{ Signature{ { VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue::floatValue(0.0) },
-	{ VariantParameter::gradientParameter("compute_param_gradient", Curve<float4_t>(float4_t(0.5), CurveInterpolation::linear)) }) {
+	{ VariantParameter::gradientParameter("gradient", Curve<float4_t>(float4_t(0.5), CurveInterpolation::linear)) }) {
 
 }
 std::vector<VariantValue> ColorRampComputeNode::evaluate(const std::vector<VariantValue>& in) const {
@@ -101,9 +101,9 @@ std::vector<VariantValue> ColorRampComputeNode::evaluate(const std::vector<Varia
 }
 
 BrightnessComputeNode::BrightnessComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_color",
-	{ "compute_slot_color", "compute_slot_brightness" },
-	{ "compute_slot_color" },
+	"color",
+	{ "color", "brightness" },
+	{ "color" },
 	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::floatValue(0.0) },
 	{ }) {
@@ -118,9 +118,9 @@ std::vector<VariantValue> BrightnessComputeNode::evaluate(const std::vector<Vari
 }
 
 ExposureComputeNode::ExposureComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_color",
-	{ "compute_slot_color", "compute_slot_exposure" },
-	{ "compute_slot_color" },
+	"color",
+	{ "color", "exposure" },
+	{ "color" },
 	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::floatValue(0.0) },
 	{ }) {
@@ -135,9 +135,9 @@ std::vector<VariantValue> ExposureComputeNode::evaluate(const std::vector<Varian
 }
 
 ContrastComputeNode::ContrastComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_color",
-	{ "compute_slot_color", "compute_slot_contrast" },
-	{ "compute_slot_color" },
+	"color",
+	{ "color", "contrast" },
+	{ "color" },
 	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::floatValue(0.0) },
 	{ }) {
@@ -152,9 +152,9 @@ std::vector<VariantValue> ContrastComputeNode::evaluate(const std::vector<Varian
 }
 
 SaturationComputeNode::SaturationComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_color",
-	{ "compute_slot_color", "compute_slot_saturation" },
-	{ "compute_slot_color" },
+	"color",
+	{ "color", "saturation" },
+	{ "color" },
 	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeFloat }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::floatValue(0.0) },
 	{ }) {
@@ -172,9 +172,9 @@ std::vector<VariantValue> SaturationComputeNode::evaluate(const std::vector<Vari
 }
 
 PosterizeComputeNode::PosterizeComputeNode() : ComputeNodeBase(typeName,
-	"compute_category_color",
-	{ "compute_slot_color", "compute_slot_number" },
-	{ "compute_slot_color" },
+	"color",
+	{ "color", "number" },
+	{ "color" },
 	{ Signature{ { VariantValue::typeFloat4, VariantValue::typeInt }, { VariantValue::typeFloat4 } } },
 	{ VariantValue(), VariantValue::intValue(256) },
 	{ }) {
